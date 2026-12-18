@@ -1,0 +1,119 @@
+{
+  "note": "baseline: simulator output for the baseline policy. memory_agent_placeholder: MOCK for the wave chart only.",
+  "baseline": {
+    "seed": 1896,
+    "policy": "baseline",
+    "announced_increase_pct": 8.0,
+    "waves": [
+      {
+        "policy": "baseline",
+        "wave": 1,
+        "accounts": 60,
+        "realization_rate": 0.7386,
+        "exception_rate": 0.65,
+        "avg_exception_pct": 3.0,
+        "trade_rate": 0.0,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17041524.0,
+        "revenue_retained_pct": 1.0591,
+        "increase_intended": 1287264.0,
+        "increase_collected": 950724.0
+      },
+      {
+        "policy": "baseline",
+        "wave": 2,
+        "accounts": 60,
+        "realization_rate": 0.7386,
+        "exception_rate": 0.65,
+        "avg_exception_pct": 3.0,
+        "trade_rate": 0.0,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17041524.0,
+        "revenue_retained_pct": 1.0591,
+        "increase_intended": 1287264.0,
+        "increase_collected": 950724.0
+      },
+      {
+        "policy": "baseline",
+        "wave": 3,
+        "accounts": 60,
+        "realization_rate": 0.7386,
+        "exception_rate": 0.65,
+        "avg_exception_pct": 3.0,
+        "trade_rate": 0.0,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17041524.0,
+        "revenue_retained_pct": 1.0591,
+        "increase_intended": 1287264.0,
+        "increase_collected": 950724.0
+      }
+    ],
+    "learning_curve": [
+      0.7386,
+      0.7386,
+      0.7386
+    ]
+  },
+  "memory_agent_placeholder": {
+    "mock": true,
+    "note": "Placeholder from a test-only policy that reads the hidden planted behaviors. Not the memory agent and not a result. Replace with the stage 6 evaluation output.",
+    "seed": 1896,
+    "policy": "baseline+memory_agent_placeholder",
+    "announced_increase_pct": 8.0,
+    "waves": [
+      {
+        "policy": "baseline",
+        "wave": 1,
+        "accounts": 60,
+        "realization_rate": 0.7386,
+        "exception_rate": 0.65,
+        "avg_exception_pct": 3.0,
+        "trade_rate": 0.0,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17041524.0,
+        "revenue_retained_pct": 1.0591,
+        "increase_intended": 1287264.0,
+        "increase_collected": 950724.0
+      },
+      {
+        "policy": "baseline",
+        "wave": 2,
+        "accounts": 60,
+        "realization_rate": 0.7386,
+        "exception_rate": 0.65,
+        "avg_exception_pct": 3.0,
+        "trade_rate": 0.0,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17041524.0,
+        "revenue_retained_pct": 1.0591,
+        "increase_intended": 1287264.0,
+        "increase_collected": 950724.0
+      },
+      {
+        "policy": "memory_agent_placeholder",
+        "wave": 3,
+        "accounts": 60,
+        "realization_rate": 0.9622,
+        "exception_rate": 0.0,
+        "avg_exception_pct": 0.0,
+        "trade_rate": 0.4,
+        "accounts_lost": 0,
+        "revenue_before": 16090800.0,
+        "revenue_retained": 17329370.0,
+        "revenue_retained_pct": 1.077,
+        "increase_intended": 1287264.0,
+        "increase_collected": 1238570.0
+      }
+    ],
+    "learning_curve": [
+      0.7386,
+      0.7386,
+      0.9622
+    ]
+  }
+}

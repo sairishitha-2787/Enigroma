@@ -1,0 +1,6 @@
+# Stage 1 (simulator, metrics, tests) needs only the standard library and pytest.
+pytest>=8.0
+
+# Uncomment when the owning task starts:
+# hindsight-client      # memory layer (Vedha, M2)
+# streamlit             # interface (Snehitha, F1)

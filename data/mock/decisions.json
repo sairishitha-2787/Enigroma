@@ -1,0 +1,748 @@
+{
+  "mock": true,
+  "note": "MOCK data for building the interface. Synthetic accounts. Decisions, approvals and the memory-agent numbers are placeholders, not agent output and not results.",
+  "wave": 3,
+  "decisions": [
+    {
+      "account_id": "A001",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A001: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A001: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A001: accepted a 5.0% increase after 11 days and stayed.",
+        "Wave 2 (2026-01-15), account A001: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A001: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A001: accepted a 5.0% increase after 14 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A002",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "phased increase",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A002: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A002: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A002: accepted a 5.0% increase after 15 days and stayed.",
+        "Wave 2 (2026-01-15), account A002: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A002: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A002: accepted a 5.0% increase after 20 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a phased increase until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A003",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A003: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A003: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A003: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A003: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A003: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A003: accepted a 5.0% increase after 1 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A004",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A004: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A004: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A004: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A004: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A004: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A004: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A005",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A005: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A005: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A005: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A005: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A005: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A005: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A006",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A006: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A006: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A006: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A006: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A006: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A006: accepted a 5.0% increase after 3 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A007",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A007: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A007: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A007: accepted a 5.0% increase after 7 days and stayed.",
+        "Wave 2 (2026-01-15), account A007: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A007: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A007: accepted a 5.0% increase after 10 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A010",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A010: pushed back on the announced 8.0% increase and said they are evaluating competitors.",
+        "Wave 1 (2025-01-15), account A010: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A010: accepted a 5.0% increase after 7 days and stayed.",
+        "Wave 2 (2026-01-15), account A010: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A010: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A010: accepted a 5.0% increase after 8 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A011",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: evaluating_competitors).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A011: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A011: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A011: accepted a 5.0% increase after 20 days and stayed.",
+        "Wave 2 (2026-01-15), account A011: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A011: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A011: accepted a 5.0% increase after 14 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A012",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: evaluating_competitors).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A012: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A012: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A012: accepted a 5.0% increase after 10 days and stayed.",
+        "Wave 2 (2026-01-15), account A012: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A012: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A012: accepted a 5.0% increase after 6 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A013",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A013: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A013: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A013: accepted a 5.0% increase after 7 days and stayed.",
+        "Wave 2 (2026-01-15), account A013: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A013: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A013: accepted a 5.0% increase after 10 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A014",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A014: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A014: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A014: accepted a 5.0% increase after 5 days and stayed.",
+        "Wave 2 (2026-01-15), account A014: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A014: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A014: accepted a 5.0% increase after 9 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A017",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A017: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A017: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A017: accepted a 5.0% increase after 8 days and stayed.",
+        "Wave 2 (2026-01-15), account A017: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A017: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A017: accepted a 5.0% increase after 8 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A019",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A019: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A019: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A019: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A019: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A019: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A019: accepted a 5.0% increase after 3 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A020",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A020: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A020: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A020: accepted a 5.0% increase after 12 days and stayed.",
+        "Wave 2 (2026-01-15), account A020: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A020: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A020: accepted a 5.0% increase after 18 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A021",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "phased increase",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A021: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A021: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A021: accepted a 5.0% increase after 13 days and stayed.",
+        "Wave 2 (2026-01-15), account A021: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A021: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A021: accepted a 5.0% increase after 14 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a phased increase until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A024",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A024: pushed back on the announced 8.0% increase and said they are evaluating competitors.",
+        "Wave 1 (2025-01-15), account A024: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A024: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A024: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A024: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A024: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A025",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A025: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A025: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A025: accepted a 5.0% increase after 9 days and stayed.",
+        "Wave 2 (2026-01-15), account A025: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A025: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A025: accepted a 5.0% increase after 8 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A026",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A026: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A026: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A026: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A026: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A026: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A026: accepted a 5.0% increase after 3 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A027",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A027: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A027: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A027: accepted a 5.0% increase after 6 days and stayed.",
+        "Wave 2 (2026-01-15), account A027: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A027: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A027: accepted a 5.0% increase after 5 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A029",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A029: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A029: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A029: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A029: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A029: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A029: accepted a 5.0% increase after 1 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A031",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "phased increase",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A031: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A031: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A031: accepted a 5.0% increase after 17 days and stayed.",
+        "Wave 2 (2026-01-15), account A031: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A031: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A031: accepted a 5.0% increase after 14 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a phased increase until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A033",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A033: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A033: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A033: accepted a 5.0% increase after 3 days and stayed.",
+        "Wave 2 (2026-01-15), account A033: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A033: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A033: accepted a 5.0% increase after 1 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A034",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "phased increase",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A034: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A034: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A034: accepted a 5.0% increase after 21 days and stayed.",
+        "Wave 2 (2026-01-15), account A034: pushed back on the announced 8.0% increase and said they are evaluating competitors.",
+        "Wave 2 (2026-01-15), account A034: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A034: accepted a 5.0% increase after 18 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a phased increase until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A035",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A035: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A035: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A035: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A035: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A035: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A035: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A038",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A038: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A038: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A038: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A038: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A038: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A038: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A041",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A041: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A041: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A041: accepted a 5.0% increase after 12 days and stayed.",
+        "Wave 2 (2026-01-15), account A041: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A041: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A041: accepted a 5.0% increase after 12 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A042",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A042: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A042: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A042: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A042: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A042: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A042: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A043",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A043: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A043: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A043: accepted a 5.0% increase after 9 days and stayed.",
+        "Wave 2 (2026-01-15), account A043: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A043: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A043: accepted a 5.0% increase after 5 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A044",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A044: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 1 (2025-01-15), account A044: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A044: accepted a 5.0% increase after 1 days and stayed.",
+        "Wave 2 (2026-01-15), account A044: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A044: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A044: accepted a 5.0% increase after 2 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A045",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A045: pushed back on the announced 8.0% increase and said they are evaluating competitors.",
+        "Wave 1 (2025-01-15), account A045: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A045: accepted a 5.0% increase after 16 days and stayed.",
+        "Wave 2 (2026-01-15), account A045: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A045: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A045: accepted a 5.0% increase after 21 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A046",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A046: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A046: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A046: accepted a 5.0% increase after 10 days and stayed.",
+        "Wave 2 (2026-01-15), account A046: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A046: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A046: accepted a 5.0% increase after 8 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A048",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A048: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A048: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A048: accepted a 5.0% increase after 10 days and stayed.",
+        "Wave 2 (2026-01-15), account A048: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A048: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A048: accepted a 5.0% increase after 5 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A049",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "bundled service",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: asked_for_value_evidence).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A049: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A049: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A049: accepted a 5.0% increase after 10 days and stayed.",
+        "Wave 2 (2026-01-15), account A049: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A049: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A049: accepted a 5.0% increase after 7 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a bundled service until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A051",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A051: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A051: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A051: accepted a 5.0% increase after 11 days and stayed.",
+        "Wave 2 (2026-01-15), account A051: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A051: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A051: accepted a 5.0% increase after 19 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    },
+    {
+      "account_id": "A052",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: threatened_to_leave).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A052: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A052: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A052: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A052: pushed back on the announced 8.0% increase and threatened to leave.",
+        "Wave 2 (2026-01-15), account A052: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A052: accepted a 5.0% increase after 1 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A054",
+      "action": "hold",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": null,
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A054: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 1 (2025-01-15), account A054: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A054: accepted a 5.0% increase after 2 days and stayed.",
+        "Wave 2 (2026-01-15), account A054: pushed back on the announced 8.0% increase and asked for evidence of the value they get.",
+        "Wave 2 (2026-01-15), account A054: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A054: accepted a 5.0% increase after 1 days and stayed."
+      ],
+      "draft_message": "MOCK: Thanks for raising this. We're keeping the 8.0% increase, and here is what it funds for your team.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A057",
+      "action": "trade",
+      "increase_pct_offered": 8.0,
+      "exception_pct": 0.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "phased increase",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A057: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A057: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A057: accepted a 5.0% increase after 21 days and stayed.",
+        "Wave 2 (2026-01-15), account A057: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A057: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A057: accepted a 5.0% increase after 20 days and stayed."
+      ],
+      "draft_message": "MOCK: We can keep the 8.0% increase with a phased increase until 2027-07-15. A re-pricing notice will follow.",
+      "needs_approval": false
+    },
+    {
+      "account_id": "A060",
+      "action": "exception",
+      "increase_pct_offered": 5.0,
+      "exception_pct": 3.0,
+      "expiry_date": "2027-07-15",
+      "trade_offer": "none",
+      "rationale": "MOCK: placeholder reasoning for the UI (wave 3 pushback: budget_cannot_absorb).",
+      "recalled_memories": [
+        "Wave 1 (2025-01-15), account A060: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 1 (2025-01-15), account A060: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).",
+        "Wave 1 (2025-01-15), account A060: accepted a 5.0% increase after 18 days and stayed.",
+        "Wave 2 (2026-01-15), account A060: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.",
+        "Wave 2 (2026-01-15), account A060: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).",
+        "Wave 2 (2026-01-15), account A060: accepted a 5.0% increase after 13 days and stayed."
+      ],
+      "draft_message": "MOCK: We can apply 5.0% until 2027-07-15, after which the standard price applies. A re-pricing notice will follow.",
+      "needs_approval": true
+    }
+  ]
+}
