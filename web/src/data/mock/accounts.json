@@ -1,0 +1,546 @@
+{
+  "note": "Synthetic accounts from the simulator. The planted behavior is hidden on purpose.",
+  "seed": 1896,
+  "accounts": [
+    {
+      "account_id": "A001",
+      "segment": "SMB",
+      "annual_spend": 67200.0,
+      "starting_discount_pct": 16.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-09-23",
+      "support_tickets_12m": 10
+    },
+    {
+      "account_id": "A002",
+      "segment": "Mid-market",
+      "annual_spend": 148700.0,
+      "starting_discount_pct": 15.0,
+      "tenure_years": 2,
+      "contract_end_date": "2027-06-21",
+      "support_tickets_12m": 18
+    },
+    {
+      "account_id": "A003",
+      "segment": "SMB",
+      "annual_spend": 69300.0,
+      "starting_discount_pct": 8.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-03-28",
+      "support_tickets_12m": 21
+    },
+    {
+      "account_id": "A004",
+      "segment": "Enterprise",
+      "annual_spend": 878900.0,
+      "starting_discount_pct": 11.0,
+      "tenure_years": 3,
+      "contract_end_date": "2027-05-21",
+      "support_tickets_12m": 5
+    },
+    {
+      "account_id": "A005",
+      "segment": "SMB",
+      "annual_spend": 67900.0,
+      "starting_discount_pct": 8.5,
+      "tenure_years": 9,
+      "contract_end_date": "2027-06-19",
+      "support_tickets_12m": 22
+    },
+    {
+      "account_id": "A006",
+      "segment": "Enterprise",
+      "annual_spend": 1074100.0,
+      "starting_discount_pct": 17.0,
+      "tenure_years": 1,
+      "contract_end_date": "2027-09-05",
+      "support_tickets_12m": 17
+    },
+    {
+      "account_id": "A007",
+      "segment": "Mid-market",
+      "annual_spend": 141700.0,
+      "starting_discount_pct": 8.0,
+      "tenure_years": 5,
+      "contract_end_date": "2027-04-17",
+      "support_tickets_12m": 22
+    },
+    {
+      "account_id": "A008",
+      "segment": "Mid-market",
+      "annual_spend": 96900.0,
+      "starting_discount_pct": 11.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-02-06",
+      "support_tickets_12m": 23
+    },
+    {
+      "account_id": "A009",
+      "segment": "Mid-market",
+      "annual_spend": 260400.0,
+      "starting_discount_pct": 9.5,
+      "tenure_years": 6,
+      "contract_end_date": "2027-02-21",
+      "support_tickets_12m": 6
+    },
+    {
+      "account_id": "A010",
+      "segment": "Mid-market",
+      "annual_spend": 117400.0,
+      "starting_discount_pct": 2.5,
+      "tenure_years": 4,
+      "contract_end_date": "2027-10-26",
+      "support_tickets_12m": 12
+    },
+    {
+      "account_id": "A011",
+      "segment": "Enterprise",
+      "annual_spend": 301200.0,
+      "starting_discount_pct": 19.5,
+      "tenure_years": 2,
+      "contract_end_date": "2027-10-20",
+      "support_tickets_12m": 6
+    },
+    {
+      "account_id": "A012",
+      "segment": "Enterprise",
+      "annual_spend": 1141800.0,
+      "starting_discount_pct": 19.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-12-14",
+      "support_tickets_12m": 9
+    },
+    {
+      "account_id": "A013",
+      "segment": "Mid-market",
+      "annual_spend": 193600.0,
+      "starting_discount_pct": 2.0,
+      "tenure_years": 5,
+      "contract_end_date": "2027-03-06",
+      "support_tickets_12m": 24
+    },
+    {
+      "account_id": "A014",
+      "segment": "SMB",
+      "annual_spend": 59700.0,
+      "starting_discount_pct": 15.5,
+      "tenure_years": 9,
+      "contract_end_date": "2027-06-25",
+      "support_tickets_12m": 9
+    },
+    {
+      "account_id": "A015",
+      "segment": "Enterprise",
+      "annual_spend": 442400.0,
+      "starting_discount_pct": 20.0,
+      "tenure_years": 1,
+      "contract_end_date": "2027-04-17",
+      "support_tickets_12m": 5
+    },
+    {
+      "account_id": "A016",
+      "segment": "SMB",
+      "annual_spend": 56100.0,
+      "starting_discount_pct": 9.0,
+      "tenure_years": 7,
+      "contract_end_date": "2027-06-21",
+      "support_tickets_12m": 11
+    },
+    {
+      "account_id": "A017",
+      "segment": "Mid-market",
+      "annual_spend": 85300.0,
+      "starting_discount_pct": 7.0,
+      "tenure_years": 3,
+      "contract_end_date": "2027-12-05",
+      "support_tickets_12m": 29
+    },
+    {
+      "account_id": "A018",
+      "segment": "Mid-market",
+      "annual_spend": 148400.0,
+      "starting_discount_pct": 0.0,
+      "tenure_years": 5,
+      "contract_end_date": "2027-09-10",
+      "support_tickets_12m": 11
+    },
+    {
+      "account_id": "A019",
+      "segment": "Mid-market",
+      "annual_spend": 195600.0,
+      "starting_discount_pct": 0.5,
+      "tenure_years": 4,
+      "contract_end_date": "2027-09-27",
+      "support_tickets_12m": 17
+    },
+    {
+      "account_id": "A020",
+      "segment": "SMB",
+      "annual_spend": 61600.0,
+      "starting_discount_pct": 1.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-08-14",
+      "support_tickets_12m": 15
+    },
+    {
+      "account_id": "A021",
+      "segment": "Mid-market",
+      "annual_spend": 182000.0,
+      "starting_discount_pct": 2.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-02-01",
+      "support_tickets_12m": 14
+    },
+    {
+      "account_id": "A022",
+      "segment": "Mid-market",
+      "annual_spend": 278600.0,
+      "starting_discount_pct": 8.5,
+      "tenure_years": 8,
+      "contract_end_date": "2027-08-20",
+      "support_tickets_12m": 16
+    },
+    {
+      "account_id": "A023",
+      "segment": "SMB",
+      "annual_spend": 69600.0,
+      "starting_discount_pct": 13.5,
+      "tenure_years": 5,
+      "contract_end_date": "2027-08-24",
+      "support_tickets_12m": 5
+    },
+    {
+      "account_id": "A024",
+      "segment": "Mid-market",
+      "annual_spend": 93100.0,
+      "starting_discount_pct": 18.0,
+      "tenure_years": 2,
+      "contract_end_date": "2027-11-10",
+      "support_tickets_12m": 10
+    },
+    {
+      "account_id": "A025",
+      "segment": "SMB",
+      "annual_spend": 66800.0,
+      "starting_discount_pct": 14.0,
+      "tenure_years": 1,
+      "contract_end_date": "2027-09-22",
+      "support_tickets_12m": 11
+    },
+    {
+      "account_id": "A026",
+      "segment": "SMB",
+      "annual_spend": 78600.0,
+      "starting_discount_pct": 16.5,
+      "tenure_years": 8,
+      "contract_end_date": "2027-09-11",
+      "support_tickets_12m": 30
+    },
+    {
+      "account_id": "A027",
+      "segment": "SMB",
+      "annual_spend": 76000.0,
+      "starting_discount_pct": 4.0,
+      "tenure_years": 7,
+      "contract_end_date": "2027-11-24",
+      "support_tickets_12m": 8
+    },
+    {
+      "account_id": "A028",
+      "segment": "Enterprise",
+      "annual_spend": 918700.0,
+      "starting_discount_pct": 14.0,
+      "tenure_years": 10,
+      "contract_end_date": "2027-04-24",
+      "support_tickets_12m": 9
+    },
+    {
+      "account_id": "A029",
+      "segment": "SMB",
+      "annual_spend": 23100.0,
+      "starting_discount_pct": 17.0,
+      "tenure_years": 2,
+      "contract_end_date": "2027-09-12",
+      "support_tickets_12m": 28
+    },
+    {
+      "account_id": "A030",
+      "segment": "Mid-market",
+      "annual_spend": 103000.0,
+      "starting_discount_pct": 9.0,
+      "tenure_years": 10,
+      "contract_end_date": "2027-05-09",
+      "support_tickets_12m": 1
+    },
+    {
+      "account_id": "A031",
+      "segment": "Enterprise",
+      "annual_spend": 978300.0,
+      "starting_discount_pct": 9.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-03-10",
+      "support_tickets_12m": 23
+    },
+    {
+      "account_id": "A032",
+      "segment": "SMB",
+      "annual_spend": 61200.0,
+      "starting_discount_pct": 16.5,
+      "tenure_years": 1,
+      "contract_end_date": "2027-06-13",
+      "support_tickets_12m": 19
+    },
+    {
+      "account_id": "A033",
+      "segment": "Enterprise",
+      "annual_spend": 722000.0,
+      "starting_discount_pct": 17.5,
+      "tenure_years": 3,
+      "contract_end_date": "2027-05-22",
+      "support_tickets_12m": 24
+    },
+    {
+      "account_id": "A034",
+      "segment": "SMB",
+      "annual_spend": 47200.0,
+      "starting_discount_pct": 2.0,
+      "tenure_years": 10,
+      "contract_end_date": "2027-06-26",
+      "support_tickets_12m": 18
+    },
+    {
+      "account_id": "A035",
+      "segment": "SMB",
+      "annual_spend": 27300.0,
+      "starting_discount_pct": 14.5,
+      "tenure_years": 9,
+      "contract_end_date": "2027-04-21",
+      "support_tickets_12m": 9
+    },
+    {
+      "account_id": "A036",
+      "segment": "Enterprise",
+      "annual_spend": 558400.0,
+      "starting_discount_pct": 18.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-09-27",
+      "support_tickets_12m": 16
+    },
+    {
+      "account_id": "A037",
+      "segment": "SMB",
+      "annual_spend": 53900.0,
+      "starting_discount_pct": 15.0,
+      "tenure_years": 9,
+      "contract_end_date": "2027-06-01",
+      "support_tickets_12m": 2
+    },
+    {
+      "account_id": "A038",
+      "segment": "SMB",
+      "annual_spend": 57100.0,
+      "starting_discount_pct": 2.0,
+      "tenure_years": 6,
+      "contract_end_date": "2027-09-18",
+      "support_tickets_12m": 24
+    },
+    {
+      "account_id": "A039",
+      "segment": "SMB",
+      "annual_spend": 36600.0,
+      "starting_discount_pct": 12.5,
+      "tenure_years": 7,
+      "contract_end_date": "2027-02-21",
+      "support_tickets_12m": 10
+    },
+    {
+      "account_id": "A040",
+      "segment": "SMB",
+      "annual_spend": 38200.0,
+      "starting_discount_pct": 12.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-11-12",
+      "support_tickets_12m": 4
+    },
+    {
+      "account_id": "A041",
+      "segment": "Mid-market",
+      "annual_spend": 233900.0,
+      "starting_discount_pct": 9.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-06-01",
+      "support_tickets_12m": 29
+    },
+    {
+      "account_id": "A042",
+      "segment": "Enterprise",
+      "annual_spend": 972100.0,
+      "starting_discount_pct": 4.5,
+      "tenure_years": 5,
+      "contract_end_date": "2027-04-04",
+      "support_tickets_12m": 15
+    },
+    {
+      "account_id": "A043",
+      "segment": "Mid-market",
+      "annual_spend": 257700.0,
+      "starting_discount_pct": 13.5,
+      "tenure_years": 4,
+      "contract_end_date": "2027-04-29",
+      "support_tickets_12m": 6
+    },
+    {
+      "account_id": "A044",
+      "segment": "Enterprise",
+      "annual_spend": 1172500.0,
+      "starting_discount_pct": 9.5,
+      "tenure_years": 5,
+      "contract_end_date": "2027-02-14",
+      "support_tickets_12m": 14
+    },
+    {
+      "account_id": "A045",
+      "segment": "Mid-market",
+      "annual_spend": 160300.0,
+      "starting_discount_pct": 4.0,
+      "tenure_years": 4,
+      "contract_end_date": "2027-09-24",
+      "support_tickets_12m": 6
+    },
+    {
+      "account_id": "A046",
+      "segment": "Mid-market",
+      "annual_spend": 299000.0,
+      "starting_discount_pct": 1.0,
+      "tenure_years": 5,
+      "contract_end_date": "2027-04-03",
+      "support_tickets_12m": 17
+    },
+    {
+      "account_id": "A047",
+      "segment": "Mid-market",
+      "annual_spend": 101400.0,
+      "starting_discount_pct": 7.0,
+      "tenure_years": 2,
+      "contract_end_date": "2027-02-14",
+      "support_tickets_12m": 21
+    },
+    {
+      "account_id": "A048",
+      "segment": "Enterprise",
+      "annual_spend": 393500.0,
+      "starting_discount_pct": 13.5,
+      "tenure_years": 3,
+      "contract_end_date": "2027-09-07",
+      "support_tickets_12m": 8
+    },
+    {
+      "account_id": "A049",
+      "segment": "SMB",
+      "annual_spend": 20700.0,
+      "starting_discount_pct": 0.5,
+      "tenure_years": 6,
+      "contract_end_date": "2027-03-28",
+      "support_tickets_12m": 0
+    },
+    {
+      "account_id": "A050",
+      "segment": "Mid-market",
+      "annual_spend": 251600.0,
+      "starting_discount_pct": 17.5,
+      "tenure_years": 4,
+      "contract_end_date": "2027-11-20",
+      "support_tickets_12m": 15
+    },
+    {
+      "account_id": "A051",
+      "segment": "SMB",
+      "annual_spend": 59800.0,
+      "starting_discount_pct": 8.0,
+      "tenure_years": 8,
+      "contract_end_date": "2027-10-10",
+      "support_tickets_12m": 7
+    },
+    {
+      "account_id": "A052",
+      "segment": "Mid-market",
+      "annual_spend": 235900.0,
+      "starting_discount_pct": 18.5,
+      "tenure_years": 2,
+      "contract_end_date": "2027-05-03",
+      "support_tickets_12m": 3
+    },
+    {
+      "account_id": "A053",
+      "segment": "SMB",
+      "annual_spend": 61100.0,
+      "starting_discount_pct": 7.5,
+      "tenure_years": 5,
+      "contract_end_date": "2027-04-22",
+      "support_tickets_12m": 26
+    },
+    {
+      "account_id": "A054",
+      "segment": "Mid-market",
+      "annual_spend": 262600.0,
+      "starting_discount_pct": 6.0,
+      "tenure_years": 9,
+      "contract_end_date": "2027-03-02",
+      "support_tickets_12m": 13
+    },
+    {
+      "account_id": "A055",
+      "segment": "Enterprise",
+      "annual_spend": 1140600.0,
+      "starting_discount_pct": 2.5,
+      "tenure_years": 4,
+      "contract_end_date": "2027-11-29",
+      "support_tickets_12m": 12
+    },
+    {
+      "account_id": "A056",
+      "segment": "SMB",
+      "annual_spend": 56900.0,
+      "starting_discount_pct": 13.0,
+      "tenure_years": 1,
+      "contract_end_date": "2027-11-06",
+      "support_tickets_12m": 11
+    },
+    {
+      "account_id": "A057",
+      "segment": "Mid-market",
+      "annual_spend": 163900.0,
+      "starting_discount_pct": 11.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-06-23",
+      "support_tickets_12m": 29
+    },
+    {
+      "account_id": "A058",
+      "segment": "SMB",
+      "annual_spend": 68900.0,
+      "starting_discount_pct": 11.0,
+      "tenure_years": 7,
+      "contract_end_date": "2027-07-02",
+      "support_tickets_12m": 25
+    },
+    {
+      "account_id": "A059",
+      "segment": "SMB",
+      "annual_spend": 69900.0,
+      "starting_discount_pct": 18.5,
+      "tenure_years": 10,
+      "contract_end_date": "2027-10-04",
+      "support_tickets_12m": 22
+    },
+    {
+      "account_id": "A060",
+      "segment": "SMB",
+      "annual_spend": 30600.0,
+      "starting_discount_pct": 17.0,
+      "tenure_years": 6,
+      "contract_end_date": "2027-03-25",
+      "support_tickets_12m": 28
+    }
+  ]
+}

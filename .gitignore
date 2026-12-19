@@ -24,3 +24,7 @@ Thumbs.db
 # Generated run output (mock data in data/mock/ is committed)
 data/runs/
 *.log
+
+# Web front end
+node_modules/
+*.tsbuildinfo

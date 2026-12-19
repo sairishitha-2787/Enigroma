@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+:root {
+  /* Anchored to Not Tonight (#0D0819) for true quiet-luxury depth */
+  --bg-void: #0D0819;
+  --bg-secondary: #120C21;
+  --bg-surface: #150F24;
+  --bg-elevated: #1A122C;
+
+  /* Restrained brand accents from palette */
+  --purple-primary: #4B135B;
+  --purple-accent: #702B7C;
+  --warm-accent: #270205;
+  --warm-highlight: #340B01;
+
+  /* Editorial text hierarchy */
+  --text-primary: #FCF9FC;
+  --text-secondary: #E2D9E5;
+  --text-muted: #C2B5CA;
+
+  /* Whisper-thin hairlines instead of heavy neon borders */
+  --border-subtle: rgba(244, 237, 245, 0.08);
+  --border-soft: rgba(180, 165, 185, 0.14);
+  --border-active: rgba(52, 11, 1, 0.42);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: "Lora", Georgia, serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: "Lora", Georgia, serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.56;
+    letter-spacing: 0.005em;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.014em;
+    line-height: 1.18;
+  }
+
+  h1 {
+    font-weight: 400;
+    letter-spacing: -0.026em;
+    line-height: 1.06;
+  }
+
+  em, .italic {
+    font-family: "Lora", Georgia, serif;
+    font-style: italic;
+  }
+
+  h1 em, h2 em, h3 em, .font-serif-editorial em {
+    font-family: "Lora", Georgia, serif;
+    font-style: italic;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: "Lora", Georgia, serif;
+  }
+}
+
+/* Display brand title — Berkshire Swash ONLY for the Enigroma wordmark */
+.font-brand {
+  font-family: "Berkshire Swash", "Lora", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.font-editorial {
+  font-family: "Lora", Georgia, serif;
+}
+
+/* Subtle seamless dropdown styling — single crisp custom chevron, zero native arrow */
+select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B4A5B9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.85rem center !important;
+  padding-right: 2.25rem !important;
+  cursor: pointer;
+}
+select::picker-icon {
+  display: none !important;
+}
+select::-ms-expand {
+  display: none !important;
+}
+
+/* Subtle soft italic margin notes unified cleanly in Lora */
+.font-annotation {
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.015em;
+}
+
+/* Delicate archival film/paper grain texture (tactile letterpress feel) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.048;
+  mix-blend-mode: overlay;
+}
+
+/* Gentle hand-drawn style editorial underline accent */
+.editorial-underline {
+  position: relative;
+  display: inline-block;
+}
+.editorial-underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 195, 199, 0.36) 0%,
+    rgba(112, 43, 124, 0.48) 58%,
+    transparent 100%
+  );
+  transform: rotate(-0.6deg);
+}
+
+/* Subtle tactile press feedback on interactive buttons */
+button:not(:disabled):active {
+  transform: scale(0.988);
+}
+
+/* Multi-dimensional quiet-luxury Bento surfaces — seamless edges, zero rigid flat outlines */
+.bento-panel,
+.bento-panel-dominant {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 0%;
+  border: 0;
+  transform: translate3d(0, 0, 0);
+  backdrop-filter: blur(24px) saturate(142%);
+  -webkit-backdrop-filter: blur(24px) saturate(142%);
+  transition:
+    box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 480ms ease;
+}
+
+/* Luminous glass-edge refraction that fades seamlessly into darkness */
+.bento-panel::after,
+.bento-panel-dominant::after,
+.bento-nav-card::after,
+.glass-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    148deg,
+    rgba(244, 237, 245, 0.13) 0%,
+    rgba(196, 168, 206, 0.045) 36%,
+    rgba(112, 43, 124, 0.02) 70%,
+    rgba(39, 2, 5, 0.14) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-panel:hover::after,
+.bento-panel-dominant:hover::after,
+.bento-nav-card:hover::after,
+.glass-pill:hover::after {
+  opacity: 1;
+}
+
+.bento-panel {
+  background:
+    radial-gradient(130% 100% at 8% 0%, rgba(248, 242, 249, 0.05) 0%, transparent 52%),
+    radial-gradient(110% 85% at 96% 100%, rgba(39, 2, 5, 0.28) 0%, transparent 62%),
+    linear-gradient(158deg, rgba(24, 15, 38, 0.62) 0%, rgba(13, 8, 25, 0.72) 100%);
+  box-shadow:
+    0 24px 64px rgba(3, 1, 10, 0.5),
+    inset 0 1px 0 rgba(248, 242, 249, 0.14),
+    inset 0 -1px 0 rgba(39, 2, 5, 0.18);
+}
+
+.bento-panel:hover {
+  box-shadow:
+    0 28px 72px rgba(3, 1, 10, 0.58),
+    0 6px 24px rgba(112, 43, 124, 0.16),
+    inset 0 1px 0 rgba(248, 242, 249, 0.22),
+    inset 0 -1px 0 rgba(39, 2, 5, 0.26);
+}
+
+.bento-panel-dominant {
+  background:
+    radial-gradient(120% 92% at 8% 0%, rgba(248, 242, 249, 0.065) 0%, transparent 54%),
+    radial-gradient(96% 86% at 92% 100%, rgba(39, 2, 5, 0.34) 0%, transparent 66%),
+    radial-gradient(75% 65% at 62% 18%, rgba(112, 43, 124, 0.14) 0%, transparent 64%),
+    linear-gradient(155deg, rgba(26, 16, 42, 0.68) 0%, rgba(15, 9, 28, 0.74) 62%, rgba(13, 8, 25, 0.8) 100%);
+  box-shadow:
+    0 32px 80px rgba(2, 1, 9, 0.56),
+    inset 0 1px 0 rgba(248, 242, 249, 0.18),
+    inset 0 -1px 0 rgba(112, 43, 124, 0.14);
+}
+
+/* Softly tapering organic rule (replaces rigid full-width divider lines) */
+.soft-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 237, 245, 0.1) 20%,
+    rgba(244, 237, 245, 0.1) 80%,
+    transparent 100%
+  );
+}
+
+/* Subtle cursor-reactive velvet sheen layered inside Bento cards */
+.bento-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(112, 43, 124, 0.13) 0%,
+    rgba(52, 11, 1, 0.08) 44%,
+    transparent 76%
+  );
+  z-index: 0;
+}
+
+.bento-spotlight:hover::before {
+  opacity: 1;
+}
+
+.bento-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Seamless chromatic depth variants for Bento navigation overlay */
+.bento-nav-card {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  --mx: 50%;
+  --my: 0%;
+  transform: translate3d(0, 0, 0);
+  backdrop-filter: blur(26px) saturate(126%);
+  -webkit-backdrop-filter: blur(26px) saturate(126%);
+  box-shadow:
+    0 18px 46px rgba(2, 1, 8, 0.5),
+    inset 0 1px 0 rgba(244, 237, 245, 0.08);
+  transition:
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-nav-card:hover {
+  transform: translate3d(0, -3px, 0) scale(1.006);
+  box-shadow:
+    0 28px 60px rgba(2, 1, 8, 0.64),
+    0 0 40px rgba(75, 19, 91, 0.18),
+    inset 0 1px 0 rgba(244, 237, 245, 0.13);
+}
+
+.bento-nav-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    340px circle at var(--mx) var(--my),
+    rgba(244, 237, 245, 0.075) 0%,
+    rgba(112, 43, 124, 0.13) 46%,
+    transparent 76%
+  );
+}
+
+.bento-nav-card:hover::before {
+  opacity: 1;
+}
+
+.bento-nav-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Unified cohesive button family — muted nocturnal velvet with beveled pearl catchlights */
+.btn-seamless {
+  border: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgba(248, 242, 249, 0.06) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(38, 22, 56, 0.5) 0%, rgba(20, 12, 32, 0.6) 100%);
+  color: #EAE1ED;
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 218, 238, 0.17),
+    inset 0 1px 0 rgba(248, 242, 249, 0.15),
+    0 6px 18px rgba(3, 1, 10, 0.3);
+  transition:
+    background 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 240ms ease,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-seamless:hover {
+  color: #FCF9FC;
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgba(248, 242, 249, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(54, 31, 78, 0.62) 0%, rgba(28, 16, 44, 0.72) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(236, 224, 240, 0.3),
+    inset 0 1px 0 rgba(248, 242, 249, 0.24),
+    0 10px 24px rgba(3, 1, 10, 0.44);
+}
+
+.btn-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(125% 110% at 22% 0%, rgba(238, 220, 236, 0.19) 0%, transparent 56%),
+    linear-gradient(155deg, #52205C 0%, #381242 58%, #260A29 100%);
+  color: #FCF9FC;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  box-shadow:
+    0 12px 30px rgba(2, 0, 8, 0.62),
+    0 0 22px rgba(75, 19, 91, 0.34),
+    inset 0 0 0 1px rgba(238, 224, 232, 0.46),
+    inset 0 1px 0 rgba(255, 250, 252, 0.42);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 260ms ease;
+}
+.btn-primary-action:hover {
+  background:
+    radial-gradient(125% 110% at 22% 0%, rgba(248, 234, 246, 0.26) 0%, transparent 58%),
+    linear-gradient(155deg, #5F266B 0%, #42164E 58%, #2F0D33 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 36px rgba(2, 0, 8, 0.68),
+    0 0 28px rgba(112, 43, 124, 0.42),
+    inset 0 0 0 1px rgba(248, 238, 246, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-danger-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(125% 110% at 22% 0%, rgba(240, 206, 212, 0.14) 0%, transparent 56%),
+    linear-gradient(155deg, #461319 0%, #2E090D 58%, #220306 100%);
+  color: #F8EBED;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  box-shadow:
+    0 10px 26px rgba(2, 0, 8, 0.58),
+    0 0 18px rgba(39, 2, 5, 0.44),
+    inset 0 0 0 1px rgba(228, 192, 198, 0.38),
+    inset 0 1px 0 rgba(252, 230, 234, 0.3);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 260ms ease;
+}
+.btn-danger-action:hover {
+  background:
+    radial-gradient(125% 110% at 22% 0%, rgba(250, 218, 224, 0.2) 0%, transparent 58%),
+    linear-gradient(155deg, #561820 0%, #3B0C11 58%, #2B0509 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 30px rgba(2, 0, 8, 0.64),
+    inset 0 0 0 1px rgba(244, 214, 220, 0.52),
+    inset 0 1px 0 rgba(255, 238, 242, 0.36);
+}
+
+/* Single seamless liquid-glass floating swipe bar */
+.glass-pill {
+  position: relative;
+  border: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 20, 50, 0.82) 0%,
+    rgba(14, 9, 26, 0.9) 100%
+  );
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  box-shadow:
+    0 22px 58px rgba(2, 1, 8, 0.7),
+    0 2px 12px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 1px rgba(248, 242, 249, 0.14),
+    inset 0 1px 0 rgba(248, 242, 249, 0.24);
+}
+
+/* Seamless floating dialog shell */
+.nav-dialog-shell {
+  position: relative;
+  border: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(22, 14, 38, 0.72) 0%,
+    rgba(13, 8, 25, 0.82) 100%
+  );
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  box-shadow:
+    0 36px 96px rgba(2, 1, 8, 0.76),
+    inset 0 1px 0 rgba(244, 237, 245, 0.12);
+}
+
+.nav-dialog-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(244, 237, 245, 0.16) 0%,
+    rgba(112, 43, 124, 0.06) 45%,
+    rgba(52, 11, 1, 0.08) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Ultra-subtle hairline divider */
+.hairline-cosmic {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(52, 11, 1, 0.45) 0%,
+    rgba(112, 43, 124, 0.35) 48%,
+    transparent 100%
+  );
+}
+
+/* Minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0819;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 165, 185, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 11, 1, 0.45);
+}
+
+/* Expressive, organic 3D wingbeat keyframes for the photographic butterfly */
+@keyframes wing-glide-left {
+  0%, 100% {
+    transform: rotateY(3deg) rotateZ(0deg) translateZ(0);
+  }
+  42% {
+    transform: rotateY(56deg) rotateZ(4deg) translateZ(0);
+  }
+  68% {
+    transform: rotateY(14deg) rotateZ(1deg) translateZ(0);
+  }
+}
+
+@keyframes wing-glide-right {
+  0%, 100% {
+    transform: rotateY(-3deg) rotateZ(0deg) translateZ(0);
+  }
+  42% {
+    transform: rotateY(-56deg) rotateZ(-4deg) translateZ(0);
+  }
+  68% {
+    transform: rotateY(-14deg) rotateZ(-1deg) translateZ(0);
+  }
+}
+
+@keyframes wing-rest-left {
+  0%, 100% {
+    transform: rotateY(2deg) rotateZ(0deg) translateZ(0);
+  }
+  18% {
+    transform: rotateY(38deg) rotateZ(2.5deg) translateZ(0);
+  }
+  34% {
+    transform: rotateY(8deg) rotateZ(0.5deg) translateZ(0);
+  }
+  52% {
+    transform: rotateY(28deg) rotateZ(1.8deg) translateZ(0);
+  }
+  72% {
+    transform: rotateY(4deg) rotateZ(0deg) translateZ(0);
+  }
+}
+
+@keyframes wing-rest-right {
+  0%, 100% {
+    transform: rotateY(-2deg) rotateZ(0deg) translateZ(0);
+  }
+  18% {
+    transform: rotateY(-38deg) rotateZ(-2.5deg) translateZ(0);
+  }
+  34% {
+    transform: rotateY(-8deg) rotateZ(-0.5deg) translateZ(0);
+  }
+  52% {
+    transform: rotateY(-28deg) rotateZ(-1.8deg) translateZ(0);
+  }
+  72% {
+    transform: rotateY(-4deg) rotateZ(0deg) translateZ(0);
+  }
+}
+
+/* Buoyant figure-eight hover drift when resting on landing page */
+@keyframes butterfly-hover {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(12px, -18px, 0) rotate(3.2deg);
+  }
+  50% {
+    transform: translate3d(-4px, -6px, 0) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(-14px, 12px, 0) rotate(-3.4deg);
+  }
+}
+
+.wing-half-left {
+  transform-origin: 49.03% 45%;
+  clip-path: inset(0 50.97% 0 0);
+  will-change: transform;
+}
+
+.wing-half-right {
+  transform-origin: 49.03% 45%;
+  clip-path: inset(0 0 0 49.03%);
+  will-change: transform;
+}
+
+.wing-glide-left {
+  animation: wing-glide-left 0.72s cubic-bezier(0.42, 0.08, 0.52, 0.94) infinite;
+}
+.wing-glide-right {
+  animation: wing-glide-right 0.72s cubic-bezier(0.42, 0.08, 0.52, 0.94) infinite;
+}
+.wing-rest-left {
+  animation: wing-rest-left 3.9s cubic-bezier(0.4, 0.05, 0.55, 0.95) infinite;
+}
+.wing-rest-right {
+  animation: wing-rest-right 3.9s cubic-bezier(0.4, 0.05, 0.55, 0.95) infinite;
+}
+
+.butterfly-hover-drift {
+  animation: butterfly-hover 8.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Very slow, calm atmospheric breath (barely perceptible) */
+@keyframes mist-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.4%, -1.2%, 0) scale(1.03); }
+}
+
+.nebula-drift-a {
+  animation: mist-drift 38s ease-in-out infinite;
+}
+
+/* Quiet skeleton fallback (no flashy sweep) */
+.skeleton-surface {
+  background: rgba(244, 237, 245, 0.05);
+}
+
+/* Subtle hairline progress animation for explicit re-index only */
+@keyframes hairline-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.hairline-progress-bar {
+  animation: hairline-progress 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wing-glide-left,
+  .wing-glide-right,
+  .wing-rest-left,
+  .wing-rest-right,
+  .butterfly-hover-drift,
+  .nebula-drift-a,
+  .hairline-progress-bar {
+    animation: none !important;
+  }
+  .bento-nav-card:hover {
+    transform: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 1.5px solid rgba(212, 195, 199, 0.72);
+  outline-offset: 2px;
+}
