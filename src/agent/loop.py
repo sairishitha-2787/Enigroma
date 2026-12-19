@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import sys
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -80,6 +83,34 @@ class LLMConfig:
         return cls(base_url=base_url, api_key=api_key, model=model)
 
 
+RATE_LIMIT_RETRIES = 5
+RATE_LIMIT_DEFAULT_WAIT = 20.0
+RATE_LIMIT_PAD = 3.0
+_sleep = time.sleep  # patched in tests
+
+
+def _error_text(exc: urllib.error.HTTPError) -> str:
+    try:
+        return exc.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+
+
+def _rate_limit_wait(headers: Any, body_text: str) -> float:
+    """Seconds to wait after a 429: retry-after header, else 'try again in Xs', else default; plus pad."""
+    value = headers.get("retry-after") if headers is not None else None
+    if value:
+        try:
+            return float(value) + RATE_LIMIT_PAD
+        except ValueError:
+            pass
+    m = re.search(r"try again in\s+(?:(\d+)m)?\s*([\d.]+)\s*(ms|s)\b", body_text, re.IGNORECASE)
+    if m:
+        secs = float(m.group(2)) / (1000 if m.group(3).lower() == "ms" else 1)
+        return int(m.group(1) or 0) * 60 + secs + RATE_LIMIT_PAD
+    return RATE_LIMIT_DEFAULT_WAIT + RATE_LIMIT_PAD
+
+
 def call_llm(
     messages: list[dict[str, str]],
     config: LLMConfig | None = None,
@@ -102,16 +133,37 @@ def call_llm(
         headers={
             "Authorization": f"Bearer {cfg.api_key}",
             "Content-Type": "application/json",
+            # Groq's Cloudflare front end returns 403 (error 1010) for the default Python-urllib agent.
+            "User-Agent": "enigroma-eval/1.0",
         },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"LLM request failed with HTTP {exc.code}") from None
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"LLM request failed: {exc.reason}") from None
+    attempt = 0
+    while True:
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429:
+                raise RuntimeError(f"LLM request failed with HTTP {exc.code}") from None
+            text = _error_text(exc)
+            if "tokens per day" in text.lower() or "(tpd)" in text.lower():
+                raise RuntimeError("LLM request failed with HTTP 429 (tokens per day limit)") from None
+            attempt += 1
+            if attempt > RATE_LIMIT_RETRIES:
+                raise RuntimeError(
+                    f"LLM request failed with HTTP 429 after {RATE_LIMIT_RETRIES} retries"
+                ) from None
+            wait = _rate_limit_wait(exc.headers, text)
+            print(
+                f"rate limited, waiting {wait:g}s (attempt {attempt}/{RATE_LIMIT_RETRIES})",
+                file=sys.stderr,
+                flush=True,
+            )
+            _sleep(wait)
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"LLM request failed: {exc.reason}") from None
 
     try:
         content = body["choices"][0]["message"]["content"]
