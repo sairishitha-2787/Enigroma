@@ -89,10 +89,15 @@ def main() -> None:
         texts.setdefault(e.account_id, []).append(e.to_retain_text())
     wave3 = run.waves[2]
     pushbacks = [e for e in wave3.events if e.event_type == "pushback"]
-    decisions = [
-        mock_decision(by_id[e.account_id], e.reason or "", texts.get(e.account_id, []), n)
-        for n, e in enumerate(pushbacks)
-    ]
+    # n counts within each behavior, so flight risks alternate exception / phased trade
+    # however many are left after the refusals in waves 1 and 2.
+    seen: dict[str, int] = {}
+    decisions = []
+    for e in pushbacks:
+        acc = by_id[e.account_id]
+        n = seen.get(acc.planted_behavior, 0)
+        seen[acc.planted_behavior] = n + 1
+        decisions.append(mock_decision(acc, e.reason or "", texts.get(e.account_id, []), n))
     _write("decisions.json", {"mock": True, "note": MOCK_NOTE, "wave": 3,
                               "decisions": [d.to_dict() for d in decisions]})
 

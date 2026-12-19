@@ -10,7 +10,8 @@ Everything here is illustrative and synthetic. None of it describes real custome
 
 - 60 accounts, seeded generator.
 - Behavior shares 35 / 25 / 20 / 20%: exactly 21 quiet accepters, 15 bluffers, 12 flight risks, 12 value responders, shuffled by the seed.
-- Announced increase 8%. Baseline concedes 3 points to any account that pushes back.
+- Announced increase 8%. Baseline concedes 3 points to any account that pushes back (in waves 1 and 2 it also
+  refuses a seeded share of pushbacks; see D22 and D23).
 - Waves 1 and 2 run the baseline; wave 3 runs baseline and memory agent on the same accounts.
 
 ## Open choices
@@ -38,11 +39,20 @@ Everything here is illustrative and synthetic. None of it describes real custome
 | D19 | Baseline exception expiry | Lasts until the next wave (12 months) |
 | D20 | Approval limit | Exceptions above 2.0 points need a manager |
 | D21 | Mock decision expiry | 6 months after the wave |
+| D22 | Baseline refusals in the history waves | Each pushback has a 25% chance, drawn from the seed, of a refusal: the baseline holds the full 8% (`increase_held`). Every other pushback gets the 3-point exception. Config: `BASELINE_REFUSAL_SHARE` |
+| D23 | Waves with refusals | Waves 1 and 2 only. Wave 3 keeps the brief's baseline, which concedes 3 points on every pushback. Config: `BASELINE_REFUSAL_WAVES` |
 
-## Something to decide early
+## Decided on Dec 19: the baseline refuses some pushbacks in waves 1 and 2
 
-The baseline concedes to every pushback, so in waves 1 and 2 nobody is ever refused. Memory therefore
-never sees how an account reacts to a firm "no". What it can learn from is the pushback reason (D10) and
-how fast the account accepts (D11). If the team wants stayed-after-refusal learning (stretch X2) to have
-real signal, one option is to let the baseline refuse a share of pushbacks in wave 2. Decide this before
-M3 retains the events.
+Before this change the baseline conceded to every pushback, so memory never saw how an account reacts
+to a firm "no". Now a seeded share of pushbacks in waves 1 and 2 is refused (D22, D23), and accounts
+react by the existing rules: bluffers accept the full 8% (D12), flight risks leave (D13), and value
+responders stay at 6% (D14). The refusal draw uses its own random stream per seed, wave and account,
+so it does not change pushback reasons or response times, and the same seed gives the same refusals.
+
+What this changes:
+
+- Refused flight risks leave, so waves 2 and 3 have fewer accounts than 60 (D17).
+- Memory retains `increase_held` events and what came after them, which is the signal for
+  stayed-after-refusal learning (stretch X2).
+- Set `BASELINE_REFUSAL_SHARE = 0.0` to get the old behavior back.

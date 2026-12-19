@@ -91,7 +91,9 @@ Draft value rules (checked by `validate_decision()` in `src/contracts.py`):
 - `trade`: trade_offer is not "none", expiry_date required.
 - `needs_approval` is true when exception_pct is above the approval limit (draft: 2.0 points).
 
-The baseline policy returns the same format with an empty `recalled_memories`.
+The baseline policy returns the same format with an empty `recalled_memories`. In waves 1 and 2 it holds
+(action `hold`, event `increase_held`) on a seeded share of pushbacks and gives the 3-point exception on
+the rest; in wave 3 it always gives the exception (`docs/DEFAULTS.md`, D22 and D23). No contract fields changed.
 
 ## Agent and policy signature
 

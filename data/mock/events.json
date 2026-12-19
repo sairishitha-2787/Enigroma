@@ -119,16 +119,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A003",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A003: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A003: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A003-03",
@@ -141,10 +141,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 1,
-      "retain_text": "Wave 1 (2025-01-15), account A003: accepted a 5.0% increase after 1 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A003: accepted a 8.0% increase after 1 days and stayed."
     },
     {
       "event_id": "W1-A004-01",
@@ -215,16 +215,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A005",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A005: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A005: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A005-03",
@@ -237,10 +237,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 2,
-      "retain_text": "Wave 1 (2025-01-15), account A005: accepted a 5.0% increase after 2 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A005: accepted a 8.0% increase after 2 days and stayed."
     },
     {
       "event_id": "W1-A006-01",
@@ -439,32 +439,32 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A011",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A011: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A011: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A011-03",
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A011",
-      "event_type": "increase_accepted",
+      "event_type": "account_lost",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": null,
       "expiry_date": null,
       "days_to_respond": 20,
-      "retain_text": "Wave 1 (2025-01-15), account A011: accepted a 5.0% increase after 20 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A011: left after 20 days after the seller's response to the 8.0% increase."
     },
     {
       "event_id": "W1-A012-01",
@@ -727,16 +727,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A019",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A019: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A019: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A019-03",
@@ -749,10 +749,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 1,
-      "retain_text": "Wave 1 (2025-01-15), account A019: accepted a 5.0% increase after 1 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A019: accepted a 8.0% increase after 1 days and stayed."
     },
     {
       "event_id": "W1-A020-01",
@@ -1239,16 +1239,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A033",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A033: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A033: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A033-03",
@@ -1261,10 +1261,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 3,
-      "retain_text": "Wave 1 (2025-01-15), account A033: accepted a 5.0% increase after 3 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A033: accepted a 8.0% increase after 3 days and stayed."
     },
     {
       "event_id": "W1-A034-01",
@@ -1287,32 +1287,32 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A034",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A034: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A034: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A034-03",
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A034",
-      "event_type": "increase_accepted",
+      "event_type": "account_lost",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": null,
       "expiry_date": null,
       "days_to_respond": 21,
-      "retain_text": "Wave 1 (2025-01-15), account A034: accepted a 5.0% increase after 21 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A034: left after 21 days after the seller's response to the 8.0% increase."
     },
     {
       "event_id": "W1-A035-01",
@@ -1543,16 +1543,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A042",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A042: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A042: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A042-03",
@@ -1565,10 +1565,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 1,
-      "retain_text": "Wave 1 (2025-01-15), account A042: accepted a 5.0% increase after 1 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A042: accepted a 8.0% increase after 1 days and stayed."
     },
     {
       "event_id": "W1-A043-01",
@@ -1735,16 +1735,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A046",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A046: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A046: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A046-03",
@@ -1757,10 +1757,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 6.0,
       "expiry_date": null,
       "days_to_respond": 10,
-      "retain_text": "Wave 1 (2025-01-15), account A046: accepted a 5.0% increase after 10 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A046: accepted a 6.0% increase after 10 days and stayed."
     },
     {
       "event_id": "W1-A047-01",
@@ -1799,16 +1799,16 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A048",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A048: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A048: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A048-03",
@@ -1821,10 +1821,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 6.0,
       "expiry_date": null,
       "days_to_respond": 10,
-      "retain_text": "Wave 1 (2025-01-15), account A048: accepted a 5.0% increase after 10 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A048: accepted a 6.0% increase after 10 days and stayed."
     },
     {
       "event_id": "W1-A049-01",
@@ -2183,32 +2183,32 @@
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A060",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2026-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 1 (2025-01-15), account A060: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy)."
+      "retain_text": "Wave 1 (2025-01-15), account A060: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W1-A060-03",
       "wave": 1,
       "date": "2025-01-15",
       "account_id": "A060",
-      "event_type": "increase_accepted",
+      "event_type": "account_lost",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": null,
       "expiry_date": null,
       "days_to_respond": 18,
-      "retain_text": "Wave 1 (2025-01-15), account A060: accepted a 5.0% increase after 18 days and stayed."
+      "retain_text": "Wave 1 (2025-01-15), account A060: left after 18 days after the seller's response to the 8.0% increase."
     },
     {
       "event_id": "W2-A001-01",
@@ -2231,32 +2231,32 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A001",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A001: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A001: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A001-03",
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A001",
-      "event_type": "increase_accepted",
+      "event_type": "account_lost",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": null,
       "expiry_date": null,
       "days_to_respond": 14,
-      "retain_text": "Wave 2 (2026-01-15), account A001: accepted a 5.0% increase after 14 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A001: left after 14 days after the seller's response to the 8.0% increase."
     },
     {
       "event_id": "W2-A002-01",
@@ -2627,54 +2627,6 @@
       "retain_text": "Wave 2 (2026-01-15), account A010: accepted a 5.0% increase after 8 days and stayed."
     },
     {
-      "event_id": "W2-A011-01",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A011",
-      "event_type": "pushback",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": "threatened_to_leave",
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": null,
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A011: pushed back on the announced 8.0% increase and threatened to leave."
-    },
-    {
-      "event_id": "W2-A011-02",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A011",
-      "event_type": "exception_granted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 3.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A011: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
-    },
-    {
-      "event_id": "W2-A011-03",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A011",
-      "event_type": "increase_accepted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": 5.0,
-      "expiry_date": null,
-      "days_to_respond": 14,
-      "retain_text": "Wave 2 (2026-01-15), account A011: accepted a 5.0% increase after 14 days and stayed."
-    },
-    {
       "event_id": "W2-A012-01",
       "wave": 2,
       "date": "2026-01-15",
@@ -2695,16 +2647,16 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A012",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A012: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A012: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A012-03",
@@ -2717,10 +2669,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 6.0,
       "expiry_date": null,
       "days_to_respond": 6,
-      "retain_text": "Wave 2 (2026-01-15), account A012: accepted a 5.0% increase after 6 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A012: accepted a 6.0% increase after 6 days and stayed."
     },
     {
       "event_id": "W2-A013-01",
@@ -2791,16 +2743,16 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A014",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A014: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A014: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A014-03",
@@ -2813,10 +2765,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 6.0,
       "expiry_date": null,
       "days_to_respond": 9,
-      "retain_text": "Wave 2 (2026-01-15), account A014: accepted a 5.0% increase after 9 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A014: accepted a 6.0% increase after 9 days and stayed."
     },
     {
       "event_id": "W2-A015-01",
@@ -3159,16 +3111,16 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A025",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A025: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A025: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A025-03",
@@ -3181,10 +3133,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 6.0,
       "expiry_date": null,
       "days_to_respond": 8,
-      "retain_text": "Wave 2 (2026-01-15), account A025: accepted a 5.0% increase after 8 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A025: accepted a 6.0% increase after 8 days and stayed."
     },
     {
       "event_id": "W2-A026-01",
@@ -3475,54 +3427,6 @@
       "retain_text": "Wave 2 (2026-01-15), account A033: accepted a 5.0% increase after 1 days and stayed."
     },
     {
-      "event_id": "W2-A034-01",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A034",
-      "event_type": "pushback",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": "evaluating_competitors",
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": null,
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A034: pushed back on the announced 8.0% increase and said they are evaluating competitors."
-    },
-    {
-      "event_id": "W2-A034-02",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A034",
-      "event_type": "exception_granted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 3.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A034: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
-    },
-    {
-      "event_id": "W2-A034-03",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A034",
-      "event_type": "increase_accepted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": 5.0,
-      "expiry_date": null,
-      "days_to_respond": 18,
-      "retain_text": "Wave 2 (2026-01-15), account A034: accepted a 5.0% increase after 18 days and stayed."
-    },
-    {
       "event_id": "W2-A035-01",
       "wave": 2,
       "date": "2026-01-15",
@@ -3751,16 +3655,16 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A042",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A042: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A042: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A042-03",
@@ -3773,10 +3677,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 2,
-      "retain_text": "Wave 2 (2026-01-15), account A042: accepted a 5.0% increase after 2 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A042: accepted a 8.0% increase after 2 days and stayed."
     },
     {
       "event_id": "W2-A043-01",
@@ -4167,16 +4071,16 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A052",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A052: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A052: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A052-03",
@@ -4189,10 +4093,10 @@
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": 8.0,
       "expiry_date": null,
       "days_to_respond": 1,
-      "retain_text": "Wave 2 (2026-01-15), account A052: accepted a 5.0% increase after 1 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A052: accepted a 8.0% increase after 1 days and stayed."
     },
     {
       "event_id": "W2-A053-01",
@@ -4311,32 +4215,32 @@
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A057",
-      "event_type": "exception_granted",
+      "event_type": "increase_held",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
-      "exception_pct": 3.0,
+      "exception_pct": 0.0,
       "trade_offer": "none",
       "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
+      "expiry_date": null,
       "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A057: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
+      "retain_text": "Wave 2 (2026-01-15), account A057: seller held the full 8.0% increase with no concession (baseline policy)."
     },
     {
       "event_id": "W2-A057-03",
       "wave": 2,
       "date": "2026-01-15",
       "account_id": "A057",
-      "event_type": "increase_accepted",
+      "event_type": "account_lost",
       "announced_increase_pct": 8.0,
       "policy": "baseline",
       "reason": null,
       "exception_pct": 0.0,
       "trade_offer": "none",
-      "final_increase_pct": 5.0,
+      "final_increase_pct": null,
       "expiry_date": null,
       "days_to_respond": 20,
-      "retain_text": "Wave 2 (2026-01-15), account A057: accepted a 5.0% increase after 20 days and stayed."
+      "retain_text": "Wave 2 (2026-01-15), account A057: left after 20 days after the seller's response to the 8.0% increase."
     },
     {
       "event_id": "W2-A058-01",
@@ -4369,54 +4273,6 @@
       "expiry_date": null,
       "days_to_respond": 5,
       "retain_text": "Wave 2 (2026-01-15), account A059: accepted a 8.0% increase after 5 days and stayed."
-    },
-    {
-      "event_id": "W2-A060-01",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A060",
-      "event_type": "pushback",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": "budget_cannot_absorb",
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": null,
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A060: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year."
-    },
-    {
-      "event_id": "W2-A060-02",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A060",
-      "event_type": "exception_granted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 3.0,
-      "trade_offer": "none",
-      "final_increase_pct": null,
-      "expiry_date": "2027-01-15",
-      "days_to_respond": null,
-      "retain_text": "Wave 2 (2026-01-15), account A060: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy)."
-    },
-    {
-      "event_id": "W2-A060-03",
-      "wave": 2,
-      "date": "2026-01-15",
-      "account_id": "A060",
-      "event_type": "increase_accepted",
-      "announced_increase_pct": 8.0,
-      "policy": "baseline",
-      "reason": null,
-      "exception_pct": 0.0,
-      "trade_offer": "none",
-      "final_increase_pct": 5.0,
-      "expiry_date": null,
-      "days_to_respond": 13,
-      "retain_text": "Wave 2 (2026-01-15), account A060: accepted a 5.0% increase after 13 days and stayed."
     }
   ]
 }
