@@ -1,6 +1,7 @@
-﻿# Secrets
+# Secrets
 .env
 .env.*
+*.env
 !.env.example
 
 # Python
@@ -21,8 +22,12 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Generated run output (mock data in data/mock/ is committed)
+# Generated run output (data/mock/ and data/eval_wave3.json are committed)
 data/runs/
+data/integration_run/
+data/approvals.json
+data/audit_log.jsonl
+data/concession_ledger.json
 *.log
 
 # Eval resume scratch file
