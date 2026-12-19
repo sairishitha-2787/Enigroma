@@ -17,7 +17,7 @@ All data is synthetic. The customer behaviors in the simulator are illustrative,
 | 2 | Memory layer, Hindsight (M1 to M5) | Vedha | Stubs in `src/memory/` |
 | 3 | Agent (A1 to A5) | Karthik | A1 prompt and schema in review |
 | 4 | Approval and audit log (B1 to B5) | Samith | B1 to B3 and B5 in review, check passes |
-| 5 | Interface (F1 to F5) | Snehitha | F1 shell in review, reads `data/mock/` |
+| 5 | Interface (F1 to F5) | Snehitha | F1 shell, F2 memory panel, F3 proposal view and approve button, F4 wave chart in review; proposals are still mock until A2 |
 | 6 | Evaluation (E1, E2) | Rishitha | Not started |
 
 ## Setup

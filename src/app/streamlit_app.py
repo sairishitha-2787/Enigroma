@@ -1,10 +1,11 @@
-"""Enigroma interface shell (task F1, owner: Snehitha).
+"""Enigroma interface (tasks F1 to F4, owner: Snehitha).
 
     pip install -r requirements.txt
     streamlit run src/app/streamlit_app.py
 
-Reads data/mock/ through src/app/data.py. The account list is built (F1). The proposal
-view, approve button and wave chart are placeholders for F2 to F4.
+Pages: account list (F1), memory panel (F2), proposal view with the approve button (F3),
+approval queue and audit log (F3), and the wave chart (F4). Layout only: the logic is in
+src/app/data.py and src/app/views.py, which the tests cover without Streamlit.
 Synthetic data only.
 """
 
@@ -17,10 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import streamlit as st  # noqa: E402
 
-from src.app import data  # noqa: E402
+from src.app import data, views  # noqa: E402
+from src.approval.queue import ApprovalError  # noqa: E402
+from src.simulator import config  # noqa: E402
 
-PAGES = ["Accounts", "Proposals", "Approvals", "Wave chart"]
-NEXT_TASK = {"Proposals": "F2", "Approvals": "F3", "Wave chart": "F4"}
+PAGES = ["Accounts", "Memory", "Proposals", "Approvals", "Wave chart"]
 
 
 @st.cache_data
@@ -29,6 +31,33 @@ def _load():
     events = data.load_events()
     decisions, mock = data.load_decisions()
     return accounts, events, decisions, mock
+
+
+@st.cache_data
+def _baseline(seed: int):
+    return views.baseline_run_metrics(seed)
+
+
+@st.cache_resource
+def _memory_ready(seed: int):
+    return views.ensure_memory(seed)
+
+
+def _service(decisions, mock):
+    """One approval store per browser session, kept in memory (nothing is written to disk)."""
+    if "approval_service" not in st.session_state:
+        st.session_state["approval_service"] = views.build_approval_service(decisions, mock=mock)
+    return st.session_state["approval_service"]
+
+
+def _pick_account(accounts, key: str, ids: list[str] | None = None) -> str:
+    """Account picker shared across pages through session state."""
+    options = ids or [a["account_id"] for a in accounts]
+    current = st.session_state.get("account")
+    index = options.index(current) if current in options else 0
+    choice = st.selectbox("Account", options, index=index, key=key)
+    st.session_state["account"] = choice
+    return choice
 
 
 def accounts_page(accounts, events, decisions, mock) -> None:
@@ -50,7 +79,7 @@ def accounts_page(accounts, events, decisions, mock) -> None:
     if not rows:
         return
     st.subheader("Account detail")
-    choice = st.selectbox("Account", [r["Account"] for r in rows])
+    choice = _pick_account(accounts, "accounts_pick", [r["Account"] for r in rows])
     acc = next(a for a in accounts if a["account_id"] == choice)
     left, right = st.columns([1, 2])
     with left:
@@ -62,16 +91,112 @@ def accounts_page(accounts, events, decisions, mock) -> None:
             st.write("No events in waves 1 and 2.")
         for e in history:
             st.write(f"- {e['retain_text']}")
-        proposal = next((d for d in decisions if d["account_id"] == choice), None)
-        if proposal:
-            st.markdown("**Wave 3 proposal**" + (" (MOCK)" if mock else ""))
-            st.write(f"{proposal['action']}: {proposal['increase_pct_offered']:.1f}% offered, "
-                     f"{proposal['exception_pct']:.1f} points off, expires {proposal['expiry_date'] or 'n/a'}")
+        st.caption("Open the Memory and Proposals pages to see this account's recall and wave 3 proposal.")
 
 
-def placeholder_page(name: str) -> None:
-    st.header(name)
-    st.info(f"Not built yet: task {NEXT_TASK[name]}. Mock data for it is in data/mock/.")
+def memory_page(accounts) -> None:
+    st.header("Memory")
+    status = _memory_ready(config.DEFAULT_SEED)
+    st.caption(f"Memory backend: {status.get('backend')}. Holds waves 1 and 2 only; "
+               "wave 3 is never retained before its decisions.")
+    account_id = _pick_account(accounts, "memory_pick")
+    panel = views.memory_panel(account_id)
+    if panel["error"]:
+        st.error(f"Memory recall failed: {panel['error']}")
+        return
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Recalled memories")
+        if not panel["memories"]:
+            st.write("Nothing recalled for this account.")
+        for m in panel["memories"]:
+            st.write(f"- {m}")
+    with right:
+        st.subheader("Account profile")
+        st.text(panel["profile"] or "No profile.")
+
+
+def proposals_page(accounts, decisions, mock) -> None:
+    st.header("Proposals")
+    if mock:
+        st.info("These wave 3 proposals are MOCK placeholders until the agent loop (A2) exists.")
+    if not decisions:
+        st.write("No proposals yet.")
+        return
+    svc = _service(decisions, mock)
+    ids = [d["account_id"] for d in decisions]
+    account_id = _pick_account(accounts, "proposal_pick", ids)
+    decision = next(d for d in decisions if d["account_id"] == account_id)
+    view = views.proposal_view(decision, views.proposal_status(svc, account_id), mock)
+
+    st.subheader(f"{view['account_id']}: {view['summary']}")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Action", view["label"])
+    c2.metric("Expires", view["expiry"])
+    c3.metric("Needs approval", "Yes" if view["needs_approval"] else "No")
+    c4.metric("Status", view["status"].replace("_", " "))
+
+    st.markdown("**Rationale**")
+    st.write(view["rationale"] or "None given.")
+    st.markdown("**Draft message to the customer**")
+    st.text(view["draft_message"] or "None given.")
+    with st.expander(f"Recalled memories cited ({len(view['recalled_memories'])})"):
+        for m in view["recalled_memories"]:
+            st.write(f"- {m}")
+
+    if views.pending_approval_id(svc, account_id):
+        st.markdown("**Manager approval**")
+        approver = st.text_input("Approver name", key=f"approver_{account_id}")
+        comment = st.text_input("Comment (optional)", key=f"comment_{account_id}")
+        b1, b2 = st.columns(2)
+        if b1.button("Approve", key=f"approve_{account_id}", type="primary"):
+            try:
+                views.approve_proposal(svc, account_id, approver, comment)
+                st.success("Approved and executed. The audit log below has the entries.")
+            except ApprovalError as exc:
+                st.error(str(exc))
+        if b2.button("Reject", key=f"reject_{account_id}"):
+            try:
+                views.reject_proposal(svc, account_id, approver, comment)
+                st.warning("Rejected. Nothing was executed.")
+            except ApprovalError as exc:
+                st.error(str(exc))
+    elif view["needs_approval"]:
+        st.caption("This exception already has a manager decision.")
+    else:
+        st.caption("Within the approval limit, so it was executed without a manager.")
+
+    st.markdown("**Audit log for this account**")
+    st.dataframe(views.audit_rows(svc, account_id), hide_index=True)
+
+
+def approvals_page(decisions, mock) -> None:
+    st.header("Approvals")
+    if mock:
+        st.info("Built from the MOCK proposals. Approvals here last for this browser session.")
+    svc = _service(decisions, mock)
+    st.subheader("Approval queue")
+    st.dataframe(views.queue_rows(svc), hide_index=True)
+    st.subheader("Audit log")
+    st.dataframe(views.audit_rows(svc), hide_index=True)
+
+
+def wave_chart_page() -> None:
+    st.header("Wave chart: realization rate by wave")
+    baseline = _baseline(config.DEFAULT_SEED)
+    memory, note = views.load_memory_agent_results()
+    chart = views.wave_chart_data(baseline, memory)
+    series = [k for k in chart if k != "Wave"]
+    st.line_chart(chart, x="Wave", y=series, color=[views.SERIES_COLORS[s] for s in series])
+    st.caption("Y axis: realization rate in percent (increase collected / increase intended). "
+               f"Baseline: simulator output, seed {baseline.seed}, "
+               f"{baseline.announced_increase_pct:.1f}% announced increase. Synthetic data.")
+    if memory is None:
+        st.warning(note)
+    else:
+        st.caption(note)
+    st.subheader("Numbers behind the chart")
+    st.dataframe(views.wave_table_rows(baseline, memory), hide_index=True)
 
 
 def main() -> None:
@@ -80,12 +205,18 @@ def main() -> None:
     st.caption("Price-increase agent with memory, by Artemis 1896. All data is synthetic.")
     accounts, events, decisions, mock = _load()
     if mock:
-        st.warning("Showing MOCK data from data/mock/. Decisions and approvals are placeholders, not agent output.")
+        st.warning("Decisions and approvals are MOCK placeholders from data/mock/, not agent output.")
     page = st.sidebar.radio("Page", PAGES)
     if page == "Accounts":
         accounts_page(accounts, events, decisions, mock)
+    elif page == "Memory":
+        memory_page(accounts)
+    elif page == "Proposals":
+        proposals_page(accounts, decisions, mock)
+    elif page == "Approvals":
+        approvals_page(decisions, mock)
     else:
-        placeholder_page(page)
+        wave_chart_page()
 
 
 main()
