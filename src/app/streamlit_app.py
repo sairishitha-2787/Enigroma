@@ -80,7 +80,8 @@ def accounts_page(accounts, events, decisions, mock) -> None:
     c1, c2, c3 = st.columns(3)
     c1.metric("Accounts", summary["accounts"])
     c2.metric("Annual spend (synthetic)", f"${summary['total_spend']:,.0f}")
-    c3.metric("Segments", ", ".join(f"{k} {v}" for k, v in summary["by_segment"].items()))
+    by_segment = summary["by_segment"]
+    c3.metric(" / ".join(by_segment), " / ".join(str(v) for v in by_segment.values()))
 
     f1, f2 = st.columns([2, 1])
     segments = f1.multiselect("Segment", sorted(summary["by_segment"]), default=sorted(summary["by_segment"]))
@@ -166,13 +167,16 @@ def proposals_page(accounts, decisions, mock, source) -> None:
         account_id = _pick_account(accounts, "proposal_pick", ids)
     decision = next(d for d in decisions if d["account_id"] == account_id)
     view = views.proposal_view(decision, views.proposal_status(svc, account_id), mock)
+    flash = st.session_state.pop("flash", None)
+    if flash and flash[0] == account_id:
+        getattr(st, flash[1])(flash[2])
 
     st.subheader(f"{view['account_id']}: {view['summary']}")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Action", view["label"])
     c2.metric("Expires", view["expiry"])
     c3.metric("Needs approval", "Yes" if view["needs_approval"] else "No")
-    c4.metric("Status", view["status"].replace("_", " "))
+    c4.metric("Status", "pending" if view["status"] == "pending_approval" else view["status"])
 
     st.markdown("**Rationale**")
     st.write(view["rationale"] or "None given.")
@@ -190,13 +194,15 @@ def proposals_page(accounts, decisions, mock, source) -> None:
         if b1.button("Approve", key=f"approve_{account_id}", type="primary"):
             try:
                 views.approve_proposal(svc, account_id, approver, comment)
-                st.success("Approved and executed. The audit log below has the entries.")
+                st.session_state["flash"] = (account_id, "success", "Approved and executed. The audit log below has the entries.")
+                st.rerun()  # redraw so the status and buttons reflect the decision
             except ApprovalError as exc:
                 st.error(str(exc))
         if b2.button("Reject", key=f"reject_{account_id}"):
             try:
                 views.reject_proposal(svc, account_id, approver, comment)
-                st.warning("Rejected. Nothing was executed.")
+                st.session_state["flash"] = (account_id, "warning", "Rejected. Nothing was executed.")
+                st.rerun()
             except ApprovalError as exc:
                 st.error(str(exc))
     elif view["needs_approval"]:

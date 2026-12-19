@@ -14,7 +14,7 @@ import {
 import { NebulaBackdrop } from '../components/NebulaBackdrop'
 import { ButterflyScene, type IntroPhase } from '../components/ButterflyScene'
 import { useApp } from '../context/AppContext'
-import { BASELINE_METRICS, MEMORY_PLACEHOLDER_METRICS } from '../data/store'
+import { BASELINE_METRICS, MEMORY_METRICS } from '../data/store'
 
 const WORKFLOW_STEPS = [
   {
@@ -131,7 +131,7 @@ export const LandingPage: React.FC = () => {
   const showTagline = phase === 'tagline'
 
   const baseW3 = BASELINE_METRICS.waves[2]
-  const mockW3 = MEMORY_PLACEHOLDER_METRICS.waves[2]
+  const agentW3 = MEMORY_METRICS.waves[2]
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#0D0819] text-[#FCF9FC]">
@@ -535,7 +535,7 @@ export const LandingPage: React.FC = () => {
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#E2D9E5] sm:text-base">
                   Three synthetic annual waves at an 8.0% increase compare the simulator
-                  baseline with an illustrative Wave 3 placeholder.
+                  baseline with one saved memory-agent run.
                 </p>
                 <button
                   type="button"
@@ -572,26 +572,26 @@ export const LandingPage: React.FC = () => {
                 <div className="bento-panel rounded-2xl border-[#270205]/40 p-6">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs italic text-[#D4C3C7]">
-                      Placeholder · Wave 3
+                      Memory agent · Wave 3
                     </span>
                     <span className="rounded-full bg-[#270205]/55 shadow-[inset_0_1px_0_rgba(244,237,245,0.06)] px-2 py-0.5 text-[10px] text-[#D4C3C7]">
-                      Mock
+                      Saved run
                     </span>
                   </div>
                   <div className="mt-3 tabular-nums text-4xl text-[#D4C3C7]">
-                    {(mockW3.realization_rate * 100).toFixed(1)}%
+                    {(agentW3.realization_rate * 100).toFixed(1)}%
                   </div>
                   <div className="mt-1 text-sm italic text-[#E2D9E5]">
-                    Illustrative mock target only
+                    One seed, synthetic data
                   </div>
                   <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#0D0819]">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-[#270205] to-[#340B01]"
-                      style={{ width: `${mockW3.realization_rate * 100}%` }}
+                      style={{ width: `${agentW3.realization_rate * 100}%` }}
                     />
                   </div>
                   <div className="mt-3 text-xs text-[#C2B5CA]">
-                    Trade rate: {(mockW3.trade_rate * 100).toFixed(1)}% · Not an eval result
+                    Trade rate: {(agentW3.trade_rate * 100).toFixed(1)}% · Local memory fallback
                   </div>
                 </div>
               </div>

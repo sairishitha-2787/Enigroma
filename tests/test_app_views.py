@@ -189,11 +189,15 @@ def test_within_limit_proposals_need_no_button(service):
 
 
 def _run_app(monkeypatch, **kwargs):
-    from tests.fake_streamlit import FakeStreamlit
+    from tests.fake_streamlit import FakeStreamlit, Rerun
 
     fake = FakeStreamlit(**kwargs)
     monkeypatch.setitem(sys.modules, "streamlit", fake)
-    runpy.run_path(str(APP), run_name="__main__")
+    try:
+        runpy.run_path(str(APP), run_name="__main__")
+    except Rerun:  # a button asked for a redraw: clicks do not repeat, session state stays
+        fake.buttons, fake.calls = set(), []
+        runpy.run_path(str(APP), run_name="__main__")
     return fake
 
 
@@ -230,6 +234,7 @@ def test_approve_button_on_the_proposals_page(monkeypatch):
     assert "Approved and executed" in fake.text_of("success")
     svc = state["approval_service"]
     assert views.proposal_status(svc, account_id) == "executed"
+    assert not fake.called("button"), "the redrawn page must not still offer Approve or Reject"
 
 
 # -- F3: saved agent decisions ----------------------------------------------------

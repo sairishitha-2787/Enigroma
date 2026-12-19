@@ -7,6 +7,10 @@ import types
 from typing import Any
 
 
+class Rerun(Exception):
+    """What st.rerun() does: stop this pass so the script can be run again."""
+
+
 class FakeStreamlit(types.ModuleType):
     def __init__(self, page: str = "Accounts", inputs: dict[str, str] | None = None,
                  buttons: set[str] | None = None, session_state: dict[str, Any] | None = None) -> None:
@@ -23,6 +27,9 @@ class FakeStreamlit(types.ModuleType):
         return fn if fn is not None else (lambda f: f)
 
     cache_resource = cache_data
+
+    def rerun(self):
+        raise Rerun
 
     # layout
     def columns(self, spec, **_):

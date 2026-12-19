@@ -107,7 +107,7 @@ export const EditorialDumbbellChart: React.FC<EditorialDumbbellChartProps> = ({ 
 
                   {/* Main whisper track */}
                   <div className="relative h-[1px] w-full bg-[#FCF9FC]/[0.14]">
-                    {/* Animated gap bridge connecting baseline → mock agent */}
+                    {/* Animated gap bridge connecting baseline → memory agent */}
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
@@ -131,7 +131,7 @@ export const EditorialDumbbellChart: React.FC<EditorialDumbbellChartProps> = ({ 
                       }}
                     />
 
-                    {/* Baseline hollow dot — label ALWAYS below track so it never collides with mock dot */}
+                    {/* Baseline hollow dot — label ALWAYS below track so it never collides with agent dot */}
                     <motion.div
                       initial={{ opacity: 0, scale: 0.4 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -144,7 +144,7 @@ export const EditorialDumbbellChart: React.FC<EditorialDumbbellChartProps> = ({ 
                       </span>
                     </motion.div>
 
-                    {/* Memory Agent (mock) filled warm-rim pearl dot — label ALWAYS above track */}
+                    {/* Memory Agent filled warm-rim pearl dot — label ALWAYS above track */}
                     <motion.div
                       initial={{ opacity: 0, scale: 0.4 }}
                       animate={{ opacity: 1, scale: 1 }}

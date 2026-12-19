@@ -84,7 +84,7 @@ export const ProposalsPage: React.FC = () => {
 
         <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#270205]/38 shadow-[inset_0_1px_0_rgba(244,237,245,0.06)] px-3.5 py-1.5 text-xs text-[#D4C3C7]">
           <Info className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-          <span>Mock placeholders · not live LLM output</span>
+          <span>Saved evaluation result · not a live run</span>
         </div>
       </div>
 

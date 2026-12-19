@@ -79,9 +79,16 @@ def _click(verb: str, approver: str) -> tuple[AppTest, str]:
     return at, account
 
 
+def _decided(at: AppTest, status: str) -> None:
+    shown = next(m.value for m in at.metric if m.label == "Status")
+    assert shown == status, f"status still shows {shown!r} after the decision"
+    assert not [b for b in at.button if b.label in ("Approve", "Reject")], "buttons still shown"
+
+
 def approve_button() -> str:
     at, account = _click("approve", "Stage check manager")
     assert any("Approved and executed" in s.value for s in at.success), "approval not confirmed"
+    _decided(at, "executed")
     at, _ = _click("approve", "")
     assert at.error, "approval went through without an approver name"
     return f"{account} approved and executed; blocked without a name"
@@ -90,6 +97,7 @@ def approve_button() -> str:
 def reject_button() -> str:
     at, account = _click("reject", "Stage check manager")
     assert any("Rejected" in w.value for w in at.warning), "rejection not confirmed"
+    _decided(at, "rejected")
     return f"{account} rejected, nothing executed"
 
 

@@ -17,7 +17,7 @@ All data is synthetic. The customer behaviors in the simulator are illustrative,
 | 2 | Memory layer, Hindsight (M1 to M5) | Vedha | Stubs in `src/memory/` |
 | 3 | Agent (A1 to A5) | Karthik | A1 prompt and schema in review |
 | 4 | Approval and audit log (B1 to B5) | Samith | B1 to B3 and B5 in review, check passes |
-| 5 | Interface (F1 to F5) | Snehitha | F1 shell, F2 memory panel, F3 proposal view and approve button, F4 wave chart in review; proposals are still mock until A2 |
+| 5 | Interface (F1 to F5) | Snehitha | F1 to F5 built and tested; `scripts/stage5_check.py` passes; web interface in `web/` |
 | 6 | Evaluation (E1, E2) | Rishitha | `scripts/run_eval.py` built and tested; waits on the agent loop (A2) for real results |
 
 ## Setup
@@ -39,7 +39,8 @@ python scripts/stage1_check.py      # stage 1 check: baseline metrics, same seed
 python scripts/stage1_check.py --seed 7 --json
 python scripts/stage4_check.py      # stage 4 check: approvals and audit log
 python scripts/stage5_check.py      # stage 5 check: every interface screen, and whether results are loaded
-streamlit run src/app/streamlit_app.py   # interface
+streamlit run src/app/streamlit_app.py --server.address 127.0.0.1   # interface
+cd web && npm install && npm run dev       # web interface (reads data/eval_wave3.json)
 python scripts/make_mock_data.py    # rewrite data/mock/ from the simulator
 ```
 

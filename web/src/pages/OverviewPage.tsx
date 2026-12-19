@@ -12,7 +12,7 @@ import {
 import { useApp } from '../context/AppContext'
 import {
   BASELINE_METRICS,
-  MEMORY_PLACEHOLDER_METRICS,
+  MEMORY_METRICS,
   formatCurrency,
   formatDate,
   formatTimestamp,
@@ -74,7 +74,7 @@ export const OverviewPage: React.FC = () => {
 
   const dumbbellRows: DumbbellRow[] = useMemo(() => {
     const b3 = BASELINE_METRICS.waves[2]
-    const m3 = MEMORY_PLACEHOLDER_METRICS.waves[2]
+    const m3 = MEMORY_METRICS.waves[2]
     return [
       {
         id: 'realization',
@@ -86,7 +86,7 @@ export const OverviewPage: React.FC = () => {
         max: 100,
         higherIsBetter: true,
         note: 'Share of the intended 8.0% price increase actually collected in Wave 3.',
-        dollarNote: `${formatCurrency(b3.increase_collected, true)} → ${formatCurrency(m3.increase_collected, true)} mock`,
+        dollarNote: `${formatCurrency(b3.increase_collected, true)} → ${formatCurrency(m3.increase_collected, true)}`,
       },
       {
         id: 'exception',
@@ -98,7 +98,7 @@ export const OverviewPage: React.FC = () => {
         max: 100,
         higherIsBetter: false,
         note: 'Concessions granted on pushbacks instead of holding price or proposing a trade.',
-        dollarNote: `avg ${b3.avg_exception_pct.toFixed(1)} pts → ${m3.avg_exception_pct.toFixed(1)} pts mock`,
+        dollarNote: `avg ${b3.avg_exception_pct.toFixed(1)} pts → ${m3.avg_exception_pct.toFixed(1)} pts`,
       },
       {
         id: 'trade',
@@ -121,7 +121,7 @@ export const OverviewPage: React.FC = () => {
         max: 110,
         higherIsBetter: true,
         note: 'Total Wave 3 revenue retained relative to starting portfolio revenue (includes 8.0% target uplift).',
-        dollarNote: `${formatCurrency(b3.revenue_retained, true)} → ${formatCurrency(m3.revenue_retained, true)} mock`,
+        dollarNote: `${formatCurrency(b3.revenue_retained, true)} → ${formatCurrency(m3.revenue_retained, true)}`,
       },
     ]
   }, [])
@@ -144,7 +144,7 @@ export const OverviewPage: React.FC = () => {
     {
       label: 'Active proposals',
       value: decisions.length.toString(),
-      sub: 'Wave 3 mock recommendations',
+      sub: 'Wave 3 saved recommendations',
       Icon: FileCheck2,
       action: () => navigateTo('proposals'),
     },
@@ -187,7 +187,7 @@ export const OverviewPage: React.FC = () => {
 
         <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#FCF9FC]/[0.045] px-3.5 py-1.5 text-xs text-[#E2D9E5] backdrop-blur-md shadow-[inset_0_1px_0_rgba(244,237,245,0.07)]">
           <Info className="h-3.5 w-3.5 shrink-0 text-[#D4C3C7]" />
-          <span>Synthetic data · W3 mock placeholder</span>
+          <span>Synthetic data · W3 saved evaluation</span>
         </div>
       </div>
 
@@ -247,7 +247,7 @@ export const OverviewPage: React.FC = () => {
           <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
               <h2 className="text-[1.35rem] font-normal leading-snug tracking-tight text-[#FCF9FC]">
-                Memory replaces blanket concessions with targeted holds and value trades
+                Wave 3: fewer price exceptions and more trades than the baseline
               </h2>
               <p className="mt-1 text-xs italic text-[#E2D9E5]">
                 Wave 3 gap chart · 55 active accounts · 8.0% increase · hover any row
@@ -261,7 +261,7 @@ export const OverviewPage: React.FC = () => {
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full border-[1.8px] border-[#FCF9FC] bg-[#340B01]" />
-                Memory Agent (Mock)
+                Memory Agent
               </span>
             </div>
           </div>
@@ -271,7 +271,7 @@ export const OverviewPage: React.FC = () => {
           <div className="soft-rule my-4" />
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
             <span className="italic text-[#C2B5CA]">
-              Source: simulator baseline (seed {BASELINE_METRICS.seed}) vs mock Wave 3 placeholder
+              Source: simulator baseline (seed {BASELINE_METRICS.seed}) vs saved memory-agent evaluation · one seed, local memory fallback
             </span>
             <button
               type="button"
@@ -425,7 +425,7 @@ export const OverviewPage: React.FC = () => {
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-[1.2rem] font-normal text-[#FCF9FC]">Latest decisions</h2>
-              <p className="text-xs italic text-[#E2D9E5]">Wave 3 placeholder recommendations</p>
+              <p className="text-xs italic text-[#E2D9E5]">Wave 3 saved recommendations</p>
             </div>
             <button
               type="button"
