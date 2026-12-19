@@ -1,5 +1,29 @@
-"""Approval queue and audit log (tasks B1 to B5, owner: Samith). Empty until B1.
+"""Approval queue, audit log and concession ledger (tasks B1 to B5, owner: Samith).
 
 Contract: ApprovalRecord and AuditLogEntry in src/contracts.py.
 Rule: no exception is executed without an approved ApprovalRecord, and every proposal is logged.
+
+- queue.py    B1: ApprovalQueue (pending -> approved or rejected)
+- audit.py    B2: AuditLog (append-only, LOG-000001 ...)
+- ledger.py   B3: ConcessionLedger (size, reason, expiry, outcome)
+- service.py  ApprovalService: the workflow and the local JSON store
+- checks.py   B5: check_stage4(), used by scripts/stage4_check.py
 """
+
+from src.approval.audit import AuditLog
+from src.approval.checks import check_stage4
+from src.approval.ledger import ConcessionEntry, ConcessionLedger
+from src.approval.queue import ApprovalError, ApprovalQueue
+from src.approval.service import ApprovalRequired, ApprovalService, decision_ref
+
+__all__ = [
+    "ApprovalError",
+    "ApprovalQueue",
+    "ApprovalRequired",
+    "ApprovalService",
+    "AuditLog",
+    "ConcessionEntry",
+    "ConcessionLedger",
+    "check_stage4",
+    "decision_ref",
+]
