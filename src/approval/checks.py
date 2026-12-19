@@ -13,13 +13,15 @@ problems. An empty list means stage 4 passes:
 5. An exception above the approval limit was approved by a manager, not by the system.
 6. No decision is executed twice, and nothing is executed after a rejection unless it was
    proposed again.
+7. The decision in every approval record is valid, including needs_approval matching the
+   approval limit (validate_decision()).
 """
 
 from __future__ import annotations
 
 from typing import Any, Iterable
 
-from src.contracts import ApprovalRecord, AuditLogEntry
+from src.contracts import ApprovalRecord, AuditLogEntry, validate_decision
 from src.simulator import config
 
 
@@ -89,6 +91,9 @@ def check_stage4(
     for aid, rec in recs.items():
         if aid not in requested_ids:
             problems.append(f"{aid} has no 'approval_requested' entry in the log")
+        if isinstance(rec.get("decision"), dict):
+            for p in validate_decision(rec["decision"], approval_limit_pts=approval_limit_pts):
+                problems.append(f"{aid}: decision is invalid: {p}")
 
     for ref in expected_refs or ():
         if ref not in seen:

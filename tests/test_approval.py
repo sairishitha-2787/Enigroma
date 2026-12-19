@@ -108,10 +108,25 @@ def test_small_exception_gets_a_system_approval_record(svc):
     assert rec.approver.startswith("system") and svc.status(ref) == "executed"
 
 
-def test_decision_marked_needs_approval_waits_even_under_limit(svc):
-    d = {**decision(exc=1.0), "needs_approval": True}
-    ref = svc.propose(d, wave=3)
-    assert svc.status(ref) == "pending_approval"
+def test_decision_with_wrong_needs_approval_is_refused(svc):
+    with pytest.raises(ValueError, match="needs_approval"):
+        svc.propose({**decision(exc=1.0), "needs_approval": True}, wave=3)
+    with pytest.raises(ValueError, match="needs_approval"):
+        svc.propose({**decision(exc=3.0), "needs_approval": False}, wave=3)
+    assert len(svc.audit) == 0 and len(svc.queue) == 0
+
+
+def test_service_uses_its_own_limit():
+    svc = ApprovalService(None, approval_limit_pts=3.0, clock=clock())
+    ref = svc.propose({**decision(exc=3.0), "needs_approval": False}, wave=3)
+    assert svc.status(ref) == "executed"
+
+
+def test_stage4_catches_invalid_decision_in_approval_record():
+    rec = {"approval_id": "APR-W3-A001", "decision_ref": "W3-A001", "status": "pending", "approver": None,
+           "decision": {**decision("A001", exc=3.0), "needs_approval": False}}
+    log = [_entry(1, "W3-A001", "proposed", 3.0), _entry(2, "W3-A001", "approval_requested", 3.0, "APR-W3-A001")]
+    assert any("needs_approval must be true" in p for p in check_stage4([rec], log))
 
 
 def test_cannot_decide_twice_or_propose_twice(svc):

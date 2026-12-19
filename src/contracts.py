@@ -162,11 +162,25 @@ class Decision(_Base):
 DECISION_KEYS: tuple[str, ...] = tuple(f.name for f in fields(Decision))
 
 
-def validate_decision(data: dict[str, Any], announced_increase_pct: float = 8.0) -> list[str]:
+def validate_decision(
+    data: dict[str, Any],
+    announced_increase_pct: float = 8.0,
+    approval_limit_pts: float | None = None,
+) -> list[str]:
     """Return a list of problems with a decision dict. Empty list means valid.
 
     Karthik's A3 retry loop can call this on the model's parsed JSON.
+
+    needs_approval must be true exactly when exception_pct is above the approval limit.
+    The limit defaults to APPROVAL_LIMIT_PTS in src/simulator/config.py (2.0 points), the
+    one value the approval queue also uses. Holds and trades with no exception therefore
+    have needs_approval false.
     """
+    if approval_limit_pts is None:
+        # Imported here: src.simulator imports this module, so a top-level import would loop.
+        from src.simulator.config import APPROVAL_LIMIT_PTS
+
+        approval_limit_pts = APPROVAL_LIMIT_PTS
     problems: list[str] = []
     missing = [k for k in DECISION_KEYS if k not in data]
     extra = [k for k in data if k not in DECISION_KEYS]
@@ -200,6 +214,13 @@ def validate_decision(data: dict[str, Any], announced_increase_pct: float = 8.0)
         problems.append("recalled_memories must be a list of strings")
     if not isinstance(data["needs_approval"], bool):
         problems.append("needs_approval must be true or false")
+    elif not problems:
+        should = data["exception_pct"] > approval_limit_pts
+        if data["needs_approval"] != should:
+            problems.append(
+                f"needs_approval must be {str(should).lower()} when exception_pct is "
+                f"{data['exception_pct']} (approval limit {approval_limit_pts} points)"
+            )
     return problems
 
 

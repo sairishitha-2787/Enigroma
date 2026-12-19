@@ -89,7 +89,9 @@ Draft value rules (checked by `validate_decision()` in `src/contracts.py`):
 - `hold`: exception_pct 0, trade_offer "none", expiry_date may be null.
 - `exception`: exception_pct above 0, expiry_date required (sunset by default).
 - `trade`: trade_offer is not "none", expiry_date required.
-- `needs_approval` is true when exception_pct is above the approval limit (draft: 2.0 points).
+- `needs_approval` is true exactly when exception_pct is above the approval limit (draft: 2.0 points,
+  `APPROVAL_LIMIT_PTS` in `src/simulator/config.py`), so it is false for every hold and for a trade with no exception.
+  `validate_decision()` rejects a decision where it does not match.
 
 The baseline policy returns the same format with an empty `recalled_memories`. In waves 1 and 2 it holds
 (action `hold`, event `increase_held`) on a seeded share of pushbacks and gives the 3-point exception on

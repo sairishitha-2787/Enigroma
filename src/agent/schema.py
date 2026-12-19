@@ -59,21 +59,12 @@ def check_decision(
     approval_limit_pts: float = config.APPROVAL_LIMIT_PTS,
     account_id: str | None = None,
 ) -> list[str]:
-    """validate_decision() plus the rules it leaves to the caller.
-
-    - needs_approval must be true exactly when exception_pct is above the approval limit.
-    - account_id must match the account the prompt was about, when given.
+    """validate_decision() (which also checks needs_approval against the approval limit),
+    plus: account_id must match the account the prompt was about, when given.
     """
-    problems = validate_decision(data, announced_increase_pct)
+    problems = validate_decision(data, announced_increase_pct, approval_limit_pts)
     if problems:
         return problems
-    if isinstance(data["exception_pct"], (int, float)) and isinstance(data["needs_approval"], bool):
-        should = data["exception_pct"] > approval_limit_pts
-        if data["needs_approval"] != should:
-            problems.append(
-                f"needs_approval must be {str(should).lower()} when exception_pct is "
-                f"{data['exception_pct']} (approval limit {approval_limit_pts} points)"
-            )
     if account_id is not None and data["account_id"] != account_id:
         problems.append(f"account_id must be {account_id!r}")
     return problems
