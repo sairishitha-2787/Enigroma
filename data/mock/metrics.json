@@ -9,52 +9,52 @@
         "policy": "baseline",
         "wave": 1,
         "accounts": 60,
-        "realization_rate": 0.7386,
-        "exception_rate": 0.65,
+        "realization_rate": 0.7765,
+        "exception_rate": 0.4833,
         "avg_exception_pct": 3.0,
         "trade_rate": 0.0,
-        "accounts_lost": 0,
+        "accounts_lost": 3,
         "revenue_before": 16090800.0,
-        "revenue_retained": 17041524.0,
-        "revenue_retained_pct": 1.0591,
+        "revenue_retained": 16711306.0,
+        "revenue_retained_pct": 1.0386,
         "increase_intended": 1287264.0,
-        "increase_collected": 950724.0
+        "increase_collected": 999506.0
       },
       {
         "policy": "baseline",
         "wave": 2,
-        "accounts": 60,
-        "realization_rate": 0.7386,
-        "exception_rate": 0.65,
+        "accounts": 57,
+        "realization_rate": 0.771,
+        "exception_rate": 0.5088,
         "avg_exception_pct": 3.0,
         "trade_rate": 0.0,
-        "accounts_lost": 0,
-        "revenue_before": 16090800.0,
-        "revenue_retained": 17041524.0,
-        "revenue_retained_pct": 1.0591,
-        "increase_intended": 1287264.0,
-        "increase_collected": 950724.0
+        "accounts_lost": 2,
+        "revenue_before": 15711800.0,
+        "revenue_retained": 16449842.0,
+        "revenue_retained_pct": 1.047,
+        "increase_intended": 1256944.0,
+        "increase_collected": 969142.0
       },
       {
         "policy": "baseline",
         "wave": 3,
-        "accounts": 60,
-        "realization_rate": 0.7386,
-        "exception_rate": 0.65,
+        "accounts": 55,
+        "realization_rate": 0.743,
+        "exception_rate": 0.6182,
         "avg_exception_pct": 3.0,
         "trade_rate": 0.0,
         "accounts_lost": 0,
-        "revenue_before": 16090800.0,
-        "revenue_retained": 17041524.0,
-        "revenue_retained_pct": 1.0591,
-        "increase_intended": 1287264.0,
-        "increase_collected": 950724.0
+        "revenue_before": 15480700.0,
+        "revenue_retained": 16400919.0,
+        "revenue_retained_pct": 1.0594,
+        "increase_intended": 1238456.0,
+        "increase_collected": 920219.0
       }
     ],
     "learning_curve": [
-      0.7386,
-      0.7386,
-      0.7386
+      0.7765,
+      0.771,
+      0.743
     ]
   },
   "memory_agent_placeholder": {
@@ -68,52 +68,52 @@
         "policy": "baseline",
         "wave": 1,
         "accounts": 60,
-        "realization_rate": 0.7386,
-        "exception_rate": 0.65,
+        "realization_rate": 0.7765,
+        "exception_rate": 0.4833,
         "avg_exception_pct": 3.0,
         "trade_rate": 0.0,
-        "accounts_lost": 0,
+        "accounts_lost": 3,
         "revenue_before": 16090800.0,
-        "revenue_retained": 17041524.0,
-        "revenue_retained_pct": 1.0591,
+        "revenue_retained": 16711306.0,
+        "revenue_retained_pct": 1.0386,
         "increase_intended": 1287264.0,
-        "increase_collected": 950724.0
+        "increase_collected": 999506.0
       },
       {
         "policy": "baseline",
         "wave": 2,
-        "accounts": 60,
-        "realization_rate": 0.7386,
-        "exception_rate": 0.65,
+        "accounts": 57,
+        "realization_rate": 0.771,
+        "exception_rate": 0.5088,
         "avg_exception_pct": 3.0,
         "trade_rate": 0.0,
-        "accounts_lost": 0,
-        "revenue_before": 16090800.0,
-        "revenue_retained": 17041524.0,
-        "revenue_retained_pct": 1.0591,
-        "increase_intended": 1287264.0,
-        "increase_collected": 950724.0
+        "accounts_lost": 2,
+        "revenue_before": 15711800.0,
+        "revenue_retained": 16449842.0,
+        "revenue_retained_pct": 1.047,
+        "increase_intended": 1256944.0,
+        "increase_collected": 969142.0
       },
       {
         "policy": "memory_agent_placeholder",
         "wave": 3,
-        "accounts": 60,
-        "realization_rate": 0.9622,
+        "accounts": 55,
+        "realization_rate": 0.9705,
         "exception_rate": 0.0,
         "avg_exception_pct": 0.0,
-        "trade_rate": 0.4,
+        "trade_rate": 0.3455,
         "accounts_lost": 0,
-        "revenue_before": 16090800.0,
-        "revenue_retained": 17329370.0,
-        "revenue_retained_pct": 1.077,
-        "increase_intended": 1287264.0,
-        "increase_collected": 1238570.0
+        "revenue_before": 15480700.0,
+        "revenue_retained": 16682664.0,
+        "revenue_retained_pct": 1.0776,
+        "increase_intended": 1238456.0,
+        "increase_collected": 1201964.0
       }
     ],
     "learning_curve": [
-      0.7386,
-      0.7386,
-      0.9622
+      0.7765,
+      0.771,
+      0.9705
     ]
   }
 }

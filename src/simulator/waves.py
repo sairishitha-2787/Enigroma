@@ -5,7 +5,10 @@ back get a Decision from the policy, then respond. Every step emits an Event in 
 K1 format. Accounts that leave are not in later waves.
 
 Waves 1 and 2 run with the baseline policy; their events are what memory retains.
-In wave 3 the baseline and the memory agent handle the same accounts.
+In those waves the baseline holds the full increase on a seeded share of pushbacks
+(config.BASELINE_REFUSAL_SHARE), so memory sees how accounts react to a refusal.
+In wave 3 the baseline concedes on every pushback, and it and the memory agent handle
+the same accounts.
 """
 
 from __future__ import annotations
@@ -46,6 +49,57 @@ def baseline_policy(account: dict[str, Any], pushback: Event, wave: int, announc
     )
 
 
+def baseline_hold(account: dict[str, Any], pushback: Event, wave: int, announced: float) -> Decision:
+    """No memory: hold the full increase with no concession (a refusal)."""
+    return Decision(
+        account_id=account["account_id"],
+        action="hold",
+        increase_pct_offered=announced,
+        exception_pct=0.0,
+        expiry_date=None,
+        trade_offer="none",
+        rationale="Baseline policy (no memory): seeded refusal, holds the full increase.",
+        recalled_memories=[],
+        draft_message=(
+            f"Thanks for your feedback on the {announced:.1f}% increase. We're keeping the "
+            f"{announced:.1f}% increase at your renewal."
+        ),
+        needs_approval=False,
+    )
+
+
+def baseline_refuses(
+    seed: int,
+    wave: int,
+    account_id: str,
+    share: float = config.BASELINE_REFUSAL_SHARE,
+    waves: tuple[int, ...] = config.BASELINE_REFUSAL_WAVES,
+) -> bool:
+    """Whether the baseline refuses this account's pushback in this wave.
+
+    Its own random stream (seed, wave, account), so it never shifts the customer randomness.
+    """
+    if wave not in waves or share <= 0:
+        return False
+    return random.Random(f"{seed}-{wave}-{account_id}-refusal").random() < share
+
+
+def make_baseline_policy(
+    seed: int = config.DEFAULT_SEED,
+    refusal_share: float = config.BASELINE_REFUSAL_SHARE,
+    refusal_waves: tuple[int, ...] = config.BASELINE_REFUSAL_WAVES,
+) -> Policy:
+    """The baseline used by run_simulation: refuses a seeded share of pushbacks in
+    refusal_waves and concedes BASELINE_CONCESSION_PTS on every other pushback."""
+
+    def policy(account: dict[str, Any], pushback: Event, wave: int, announced: float) -> Decision:
+        if baseline_refuses(seed, wave, account["account_id"], refusal_share, refusal_waves):
+            return baseline_hold(account, pushback, wave, announced)
+        return baseline_policy(account, pushback, wave, announced)
+
+    return policy
+
+
 def _add_months(iso: str, months: int) -> str:
     y, m, d = (int(x) for x in iso.split("-"))
     m += months
@@ -71,11 +125,13 @@ def _account_rng(seed: int, wave: int, account_id: str) -> random.Random:
 def run_wave(
     accounts: list[Account],
     wave: int,
-    policy: Policy = baseline_policy,
+    policy: Policy | None = None,
     policy_name: str = "baseline",
     seed: int = config.DEFAULT_SEED,
     announced: float = config.ANNOUNCED_INCREASE_PCT,
 ) -> WaveResult:
+    if policy is None:
+        policy = make_baseline_policy(seed)
     result = WaveResult(wave=wave, policy=policy_name)
     day = config.WAVE_DATES.get(wave, _add_months(config.WAVE_DATES[1], 12 * (wave - 1)))
 
@@ -164,11 +220,12 @@ def run_simulation(
     the same announced increase on the same base (open default, see docs/DEFAULTS.md).
     """
     policies = policies or {}
+    baseline = make_baseline_policy(seed)
     accounts = generate_accounts(seed)
     remaining = list(accounts)
     results: list[WaveResult] = []
     for w in waves:
-        name, pol = policies.get(w, ("baseline", baseline_policy))
+        name, pol = policies.get(w, ("baseline", baseline))
         res = run_wave(remaining, w, pol, name, seed, announced)
         results.append(res)
         lost = {o.account_id for o in res.outcomes if not o.stayed}

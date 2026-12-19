@@ -11,6 +11,12 @@ NUM_ACCOUNTS = 60
 ANNOUNCED_INCREASE_PCT = 8.0
 BASELINE_CONCESSION_PTS = 3.0
 
+# Baseline refusals in the history waves (open defaults D22, D23).
+# In these waves the baseline holds the full increase on a share of pushbacks, picked by the seed,
+# so memory sees how accounts react to a firm "no". Wave 3 keeps the brief's baseline (always concede).
+BASELINE_REFUSAL_SHARE = 0.25       # chance that a pushback is refused (about 1 in 4)
+BASELINE_REFUSAL_WAVES = (1, 2)     # waves where the baseline may refuse
+
 # Planted behavior counts: exact counts from the brief's shares (35/25/20/20 of 60).
 BEHAVIOR_COUNTS = {
     "quiet_accepter": 21,
