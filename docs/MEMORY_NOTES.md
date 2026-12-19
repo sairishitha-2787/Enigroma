@@ -140,3 +140,9 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
   - `W1-A003-01` and `W1-A003-02` **succeeded**.
   - `W1-A003-03` failed with `HTTP 500` wrapping Groq `429` (`Limit 8000 TPM, Used 7378, Requested 3922. Please try again in 24.75s`).
   - **Cost estimate for 267 events**: ~3,922 tokens/retain × 267 ≈ 1.05M tokens (~5.2× Groq's 200k TPD free daily limit) and ~134 minutes at 2 retains/min (8,000 TPM).
+- **Subset run (`python scripts/stage2_check.py --backend hindsight --accounts A003,A011,A017`, elapsed `512.5s`)**:
+  - **Retain**: Retained all **15 events** (`A003`, `A011`, `A017`) with 30s pacing and `429` retry/backoff.
+  - **Recall**: All 3 accounts returned non-empty, account-isolated results (`A003`: 6, `A011`: 3, `A017`: 6). Unlike `LocalBackend` (which returns exact `Event.to_retain_text()` lines), Hindsight returned **rewritten fact lines** with `| When: ... | Involving: ...` metadata.
+  - **`account_profile(A017)`**: `Parsed 0 event line(s); 6 unparsed line(s) listed verbatim.` under `Other recalled memory:`.
+  - **`reflect_wave(2, account_ids=['A003', 'A011', 'A017'])`**: Failed with `HTTP 500` wrapping Groq `429` (`Limit 8000 TPM, Used 5545, Requested 5118. Please try again in 19.9725s`).
+  - **Known limitation (Groq free tier)**: ~3,900 tokens/retain, 8,000 TPM, ~200,000 TPD (~50 retains/day). The full 267-event retain was **NOT** run.

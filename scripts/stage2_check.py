@@ -120,9 +120,17 @@ def main(argv: list[str] | None = None) -> int:
     ]
     check(f"account_profile works for all {len(all_target_accounts)} accounts", len(bad_profiles) == 0, f"bad={bad_profiles}")
 
-    # Reflect on wave 2
+    # Reflect on wave 2 (restricted to wanted_accounts if --accounts is set)
     try:
-        reflection = reflect_wave(2, bank=args.bank)
+        try:
+            reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
+        except Exception as exc:
+            if "429" in str(exc) or "rate limit" in str(exc).lower():
+                import time
+                time.sleep(25)
+                reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
+            else:
+                raise
         if "local" in status["backend"].lower():
             print("reflect from local fallback, not Hindsight:")
         else:

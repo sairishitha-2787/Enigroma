@@ -358,3 +358,24 @@ def test_retain_events_retries_429_with_retry_after_and_pacing(monkeypatch):
     evs = [_event("W1-A017-01", "A017"), _event("W1-A017-02", "A017", event_type="increase_held", reason=None)]
     assert retain_events(evs, bank="demo-bank") == 2
     assert fake_client.retain.call_count == 4
+
+
+def test_retain_events_retries_http_500_wrapping_429_try_again_in(monkeypatch):
+    class _Fake500RateLimit(Exception):
+        status = 500
+        body = '{"detail":"Rate limit reached ... Please try again in 3.0s."}'
+
+    fake_client = MagicMock()
+    fake_client.retain.side_effect = [_Fake500RateLimit("Internal Server Error"), None]
+    slept: list[float] = []
+
+    monkeypatch.setenv("MEMORY_BACKEND", "hindsight")
+    monkeypatch.setenv("HINDSIGHT_BANK_ID", "demo-bank")
+    monkeypatch.setenv("MEMORY_RETAIN_DELAY_SECONDS", "0")
+    monkeypatch.setattr(hm, "_hindsight_backend", HindsightBackend(client=fake_client))
+    monkeypatch.setattr(hm.time, "sleep", lambda s: slept.append(s))
+
+    ev = _event("W1-A017-01", "A017")
+    assert retain_events([ev], bank="demo-bank") == 1
+    assert fake_client.retain.call_count == 2
+    assert slept == [5.0]
