@@ -1,4 +1,4 @@
-# Secrets
+﻿# Secrets
 .env
 .env.*
 !.env.example
@@ -24,6 +24,9 @@ Thumbs.db
 # Generated run output (mock data in data/mock/ is committed)
 data/runs/
 *.log
+
+# Eval resume scratch file
+data/.eval_progress.jsonl
 
 # Web front end
 node_modules/

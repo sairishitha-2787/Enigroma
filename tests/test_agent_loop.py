@@ -317,3 +317,87 @@ def test_no_retry_on_transport_or_config_error(exc_factory):
     with pytest.raises(type(exc_factory())):
         policy(acc.public_dict(), pb, wave=3, announced_pct=8.0)
     assert attempts == 1
+
+
+# -- 429 retry ------------------------------------------------------------------------
+
+
+def _http_429(headers=None, body=b""):
+    import email.message
+    import io
+
+    msg = email.message.Message()
+    for k, v in (headers or {}).items():
+        msg[k] = v
+    return urllib.error.HTTPError("https://example.invalid", 429, "Too Many Requests", msg, io.BytesIO(body))
+
+
+def _ok_response():
+    import io
+
+    class R(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    return R(json.dumps({"choices": [{"message": {"content": "{}"}}]}).encode())
+
+
+CFG = LLMConfig(base_url="https://example.invalid", api_key="sk-secret-test-key", model="m")
+
+
+def test_429_waits_and_retries_using_retry_after(monkeypatch, capsys):
+    from src.agent import loop
+
+    errors = [_http_429({"retry-after": "4"}), _http_429(body=b'{"error":{"message":"Please try again in 1.5s."}}'),
+              _http_429()]
+    waits = []
+
+    def fake_urlopen(req, timeout=None):
+        if errors:
+            raise errors.pop(0)
+        return _ok_response()
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(loop, "_sleep", waits.append)
+    assert call_llm([{"role": "user", "content": "x"}], config=CFG) == "{}"
+    assert waits == [7.0, 4.5, 23.0]
+    err = capsys.readouterr().err
+    assert "rate limited, waiting 7s (attempt 1/5)" in err
+    assert "attempt 3/5" in err
+
+
+def test_429_gives_up_after_five_retries_without_leaking_key(monkeypatch):
+    from src.agent import loop
+
+    n = []
+
+    def fake_urlopen(req, timeout=None):
+        n.append(1)
+        raise _http_429({"retry-after": "1"})
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(loop, "_sleep", lambda s: None)
+    with pytest.raises(RuntimeError) as ei:
+        call_llm([{"role": "user", "content": "x"}], config=CFG)
+    assert len(n) == 6
+    assert "429" in str(ei.value)
+    assert "sk-secret" not in str(ei.value)
+
+
+def test_429_tokens_per_day_fails_without_retrying(monkeypatch):
+    from src.agent import loop
+
+    n = []
+
+    def fake_urlopen(req, timeout=None):
+        n.append(1)
+        raise _http_429(body=b'{"error":{"message":"Rate limit reached on tokens per day (TPD). Please try again in 7m."}}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(loop, "_sleep", lambda s: pytest.fail("should not wait"))
+    with pytest.raises(RuntimeError, match="tokens per day"):
+        call_llm([{"role": "user", "content": "x"}], config=CFG)
+    assert len(n) == 1

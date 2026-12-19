@@ -21,8 +21,10 @@ STANDIN = "tests.eval_standin:make_standin"
 
 
 @pytest.fixture(autouse=True)
-def local_memory(monkeypatch):
+def local_memory(monkeypatch, tmp_path):
     monkeypatch.setenv("MEMORY_BACKEND", "local")
+    # Never touch the real progress file: stand-in decisions must not be reused by a real run.
+    monkeypatch.setattr(run_eval, "PROGRESS_FILE", tmp_path / ".eval_progress.jsonl")
     eval_standin.RECALLED.clear()
     yield
 
@@ -97,3 +99,63 @@ def test_skip_retain_refused_for_local(tmp_path):
     out = tmp_path / "e.json"
     assert run_eval.main(["--agent", STANDIN, "--skip-retain", "--out", str(out)]) == 1
     assert not out.exists()
+
+
+# -- progress saving / resume ---------------------------------------------------------
+
+
+def test_resume_reuses_saved_decisions_and_matches_full_run(tmp_path, monkeypatch):
+    prog = tmp_path / "progress.jsonl"
+    out1, out2 = tmp_path / "a.json", tmp_path / "b.json"
+    assert run_eval.main(["--agent", STANDIN, "--out", str(out1), "--progress-file", str(prog)]) == 0
+    saved = prog.read_text().splitlines()
+    assert "settings" in json.loads(saved[0])
+    n = len(saved) - 1
+    assert n > 0
+
+    calls = []
+    real = run_eval.load_agent(STANDIN)
+
+    def counting(*a):
+        calls.append(1)
+        return real(*a)
+
+    monkeypatch.setattr(run_eval, "load_agent", lambda spec: counting)
+    assert run_eval.main(["--agent", STANDIN, "--out", str(out2), "--progress-file", str(prog)]) == 0
+    assert calls == []  # every decision came from the progress file
+    a, b = json.loads(out1.read_text()), json.loads(out2.read_text())
+    assert a["memory_agent"] == b["memory_agent"]
+    assert a["memory_agent_decisions"] == b["memory_agent_decisions"]
+
+
+def test_resume_after_failure_only_calls_model_for_missing_accounts(tmp_path, monkeypatch):
+    prog = tmp_path / "progress.jsonl"
+    real = run_eval.load_agent(STANDIN)
+    calls = []
+
+    def flaky(account, *a):
+        calls.append(account["account_id"])
+        if len(calls) == 4:
+            raise RuntimeError("LLM request failed with HTTP 429")
+        return real(account, *a)
+
+    monkeypatch.setattr(run_eval, "load_agent", lambda spec: flaky)
+    assert run_eval.main(["--agent", STANDIN, "--out", str(tmp_path / "x.json"), "--progress-file", str(prog)]) == 1
+    assert len(prog.read_text().splitlines()) - 1 == 3  # three finished decisions kept
+    first_three = calls[:3]
+
+    calls.clear()
+    monkeypatch.setattr(run_eval, "load_agent", lambda spec: lambda acc, *a: (calls.append(acc["account_id"]), real(acc, *a))[1])
+    assert run_eval.main(["--agent", STANDIN, "--out", str(tmp_path / "y.json"), "--progress-file", str(prog)]) == 0
+    assert not set(first_three) & set(calls)
+
+
+def test_fresh_deletes_progress_and_settings_mismatch_warns(tmp_path, capsys):
+    prog = tmp_path / "progress.jsonl"
+    prog.write_text(json.dumps({"settings": {"seed": 7, "announced": 99.0, "LLM_MODEL": "other"}}) + "\n")
+    assert run_eval.main(["--agent", STANDIN, "--no-save", "--progress-file", str(prog)]) == 0
+    assert "WARNING" in capsys.readouterr().err
+
+    assert run_eval.main(["--agent", STANDIN, "--no-save", "--fresh", "--progress-file", str(prog)]) == 0
+    assert "WARNING" not in capsys.readouterr().err
+    assert json.loads(prog.read_text().splitlines()[0])["settings"]["seed"] == 1896
