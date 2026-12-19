@@ -1,0 +1,19 @@
+Source: self-hosted Hindsight, subset of 10 accounts, 2026-12-19
+
+=== recall_account ===
+Wave 1 (2025-01-15), account A006: pushed back on the announced 8.0% increase and threatened to leave.
+Wave 2 (2026-01-15), account A006: pushed back on the announced 8.0% increase and threatened to leave.
+Wave 2 (2026-01-15), account A006: accepted a 5.0% increase after 3 days and stayed.
+Wave 1 (2025-01-15), account A006: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2026-01-15 (baseline policy).
+Wave 1 (2025-01-15), account A006: accepted a 5.0% increase after 2 days and stayed.
+Wave 2 (2026-01-15), account A006: seller granted a 3.0-point exception (5.0% instead of 8.0%), expires 2027-01-15 (baseline policy).
+
+=== account_profile ===
+Account A006 profile (from Hindsight)
+Parsed 6 event line(s); 0 unparsed line(s) listed verbatim.
+Pushbacks (2): Wave 1: threatened to leave; Wave 2: threatened to leave
+Refusals (0): none
+Concessions: Wave 1: 3.0-point exception (expires 2026-01-15); Wave 2: 3.0-point exception (expires 2027-01-15)
+Trades: none
+Response: Wave 1: accepted 5.0% after 2 days; Wave 2: accepted 5.0% after 3 days
+What it did after each: Wave 1: pushback (threatened to leave) -> 3.0-point exception (expires 2026-01-15) -> accepted 5.0% after 2 days; Wave 2: pushback (threatened to leave) -> 3.0-point exception (expires 2027-01-15) -> accepted 5.0% after 3 days
