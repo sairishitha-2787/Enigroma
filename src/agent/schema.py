@@ -12,6 +12,7 @@ Standard library only. No model calls here.
 
 from __future__ import annotations
 
+from datetime import date
 import json
 import re
 from typing import Any
@@ -37,14 +38,54 @@ DECISION_JSON_SCHEMA: dict[str, Any] = {
             "description": "ISO date. Null only when action is hold.",
         },
         "trade_offer": {"type": "string", "enum": list(TRADE_OFFERS)},
-        "rationale": {"type": "string", "description": "Short. Cites the recalled memories used."},
+        "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": r"\S",
+            "description": "Short. Cites the recalled memories used.",
+        },
         "recalled_memories": {"type": "array", "items": {"type": "string"}},
-        "draft_message": {"type": "string", "description": "Message to the customer, in the seller's voice."},
+        "draft_message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": r"\S",
+            "description": "Message to the customer, in the seller's voice.",
+        },
         "needs_approval": {"type": "boolean"},
+    },
+    "if": {
+        "properties": {"action": {"const": "hold"}},
+        "required": ["action"],
+    },
+    "then": {
+        "properties": {"expiry_date": {"type": "null"}},
+    },
+    "else": {
+        "properties": {
+            "expiry_date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            }
+        },
     },
 }
 
 _FENCE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.DOTALL)
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _reject_non_finite_json(constant: str) -> Any:
+    raise ValueError(f"non-standard JSON constant {constant!r} is not allowed")
+
+
+def _is_valid_iso_date(value: Any) -> bool:
+    if not isinstance(value, str) or not _ISO_DATE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def extract_json_text(text: str) -> str:
@@ -60,13 +101,25 @@ def check_decision(
     account_id: str | None = None,
 ) -> list[str]:
     """validate_decision() (which also checks needs_approval against the approval limit),
-    plus: account_id must match the account the prompt was about, when given.
+    plus: account_id match, non-empty rationale/draft_message, string recalled_memories,
+    and ISO calendar date validation for expiry_date (null only for hold).
     """
     problems = validate_decision(data, announced_increase_pct, approval_limit_pts)
-    if problems:
-        return problems
-    if account_id is not None and data["account_id"] != account_id:
+    if account_id is not None and "account_id" in data and data["account_id"] != account_id:
         problems.append(f"account_id must be {account_id!r}")
+    for key in ("rationale", "draft_message"):
+        if key in data and (not isinstance(data[key], str) or not data[key].strip()):
+            problems.append(f"{key} must be a non-empty string")
+    memories = data.get("recalled_memories")
+    if isinstance(memories, list) and any(not isinstance(m, str) for m in memories):
+        problems.append("recalled_memories must contain only strings")
+    if "expiry_date" in data:
+        exp = data["expiry_date"]
+        if data.get("action") == "hold":
+            if exp is not None:
+                problems.append("hold must have expiry_date null")
+        elif exp is not None and not _is_valid_iso_date(exp):
+            problems.append("expiry_date must be a valid YYYY-MM-DD date")
     return problems
 
 
@@ -82,9 +135,11 @@ def parse_decision(
     loop can send the problems back with build_retry_prompt() in src/agent/prompts.py.
     """
     try:
-        data = json.loads(extract_json_text(text))
+        data = json.loads(extract_json_text(text), parse_constant=_reject_non_finite_json)
     except json.JSONDecodeError as exc:
         return None, [f"reply is not valid JSON: {exc.msg} (line {exc.lineno}, column {exc.colno})"]
+    except ValueError as exc:
+        return None, [f"reply is not valid JSON: {exc}"]
     if not isinstance(data, dict):
         return None, ["reply must be one JSON object"]
     return data, check_decision(data, announced_increase_pct, approval_limit_pts, account_id)
