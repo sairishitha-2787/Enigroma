@@ -227,3 +227,38 @@ def test_approve_button_on_the_proposals_page(monkeypatch):
     assert "Approved and executed" in fake.text_of("success")
     svc = state["approval_service"]
     assert views.proposal_status(svc, account_id) == "executed"
+
+
+# -- F3: saved agent decisions ----------------------------------------------------
+
+
+def _saved(tmp_path, **changes):
+    decision = {
+        "account_id": "A003", "action": "hold", "increase_pct_offered": 8.0, "exception_pct": 0.0,
+        "expiry_date": None, "trade_offer": "none", "rationale": "test", "recalled_memories": [],
+        "draft_message": "test", "needs_approval": False,
+    }
+    payload = {"announced_increase_pct": 8.0, "memory_backend": "local fallback, not Hindsight",
+               "memory_agent_decisions": [decision], **changes}
+    path = tmp_path / "eval.json"
+    path.write_text(json.dumps(payload))
+    return path
+
+
+def test_saved_proposals_are_loaded_and_labelled(tmp_path):
+    decisions, note = views.load_saved_proposals(_saved(tmp_path))
+    assert [d["account_id"] for d in decisions] == ["A003"]
+    assert "not a live run" in note and "local fallback, not Hindsight" in note
+
+
+@pytest.mark.parametrize("changes", [
+    {"mock": True},
+    {"memory_agent_decisions": []},
+    {"memory_agent_decisions": [{"account_id": "A003"}]},
+])
+def test_saved_proposals_refuse_unusable_files(tmp_path, changes):
+    assert views.load_saved_proposals(_saved(tmp_path, **changes))[0] is None
+
+
+def test_saved_proposals_missing_file(tmp_path):
+    assert views.load_saved_proposals(tmp_path / "nope.json")[0] is None

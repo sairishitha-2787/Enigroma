@@ -29,8 +29,16 @@ PAGES = ["Accounts", "Memory", "Proposals", "Approvals", "Wave chart"]
 def _load():
     accounts = data.load_accounts()
     events = data.load_events()
+    return accounts, events
+
+
+def _proposals():
+    """Saved agent decisions when the evaluation file has them, else the labelled mock ones."""
+    saved, note = views.load_saved_proposals()
+    if saved is not None:
+        return saved, False, note
     decisions, mock = data.load_decisions()
-    return accounts, events, decisions, mock
+    return decisions, mock, note
 
 
 @st.cache_data
@@ -119,7 +127,7 @@ def memory_page(accounts) -> None:
 def proposals_page(accounts, decisions, mock) -> None:
     st.header("Proposals")
     if mock:
-        st.info("These wave 3 proposals are MOCK placeholders until the agent loop (A2) exists.")
+        st.info("These wave 3 proposals are MOCK placeholders, not agent output.")
     if not decisions:
         st.write("No proposals yet.")
         return
@@ -203,9 +211,12 @@ def main() -> None:
     st.set_page_config(page_title="Enigroma", layout="wide")
     st.title("Enigroma")
     st.caption("Price-increase agent with memory, by Artemis 1896. All data is synthetic.")
-    accounts, events, decisions, mock = _load()
+    accounts, events = _load()
+    decisions, mock, note = _proposals()
     if mock:
-        st.warning("Decisions and approvals are MOCK placeholders from data/mock/, not agent output.")
+        st.warning(f"Decisions and approvals are MOCK placeholders from data/mock/, not agent output: {note}.")
+    else:
+        st.caption(note)
     page = st.sidebar.radio("Page", PAGES)
     if page == "Accounts":
         accounts_page(accounts, events, decisions, mock)
