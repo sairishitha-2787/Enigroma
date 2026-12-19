@@ -30,7 +30,9 @@ import argparse
 import importlib
 import inspect
 import json
+import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -46,6 +48,7 @@ from src.simulator import config
 from src.simulator.waves import Policy, SimulationRun, WaveResult, run_simulation, run_wave
 
 RESULTS_FILE = ROOT / "data" / "eval_wave3.json"
+PROGRESS_FILE = ROOT / "data" / ".eval_progress.jsonl"
 MEMORY_AGENT = "memory_agent"
 EVAL_WAVE = 3
 MEMORY_WAVES = (1, 2)
@@ -108,6 +111,85 @@ def checked(policy: Policy, announced: float, log: list[dict[str, Any]]) -> Poli
         return decision
 
     return wrapped
+
+
+# -- progress saving (resume after a failure) -------------------------------------------
+
+
+class Progress:
+    """Scratch file of finished decisions: first line is the run settings, then one decision per line.
+
+    Key: account id, wave, pushback event id. Reused decisions skip the model call.
+    """
+
+    def __init__(self, path: Path, settings: dict[str, Any]):
+        self.path = path
+        self.saved: dict[str, dict[str, Any]] = {}
+        self.reused = 0
+        self.computed = 0
+        self.warning = ""
+        if path.exists():
+            lines = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+            old = lines[0].get("settings", {}) if lines else {}
+            diff = [k for k in settings if k in old and old[k] != settings[k]]
+            if diff:
+                self.warning = (
+                    "WARNING: saved decisions in the progress file were made with a different "
+                    + ", ".join(f"{k} ({old[k]!r} vs now {settings[k]!r})" for k in diff)
+                    + ". Use --fresh to start over."
+                )
+            for rec in lines[1:]:
+                self.saved[rec["key"]] = rec["decision"]
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"settings": settings}) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def key(account_id: str, wave: int, event_id: str) -> str:
+        return f"{account_id}|{wave}|{event_id}"
+
+    def get(self, key: str) -> dict[str, Any] | None:
+        return self.saved.get(key)
+
+    def put(self, key: str, decision: dict[str, Any]) -> None:
+        self.saved[key] = decision
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": key, "decision": decision}) + "\n")
+
+
+def resumable(policy: Policy, progress: Progress, total: int, every: int = 5) -> Policy:
+    """Reuse saved decisions, save new ones, and print progress every `every` accounts."""
+    start = time.monotonic()
+    done = 0
+
+    def wrapped(account: dict[str, Any], pushback: Event, wave: int, ann: float) -> Decision:
+        nonlocal done
+        key = Progress.key(account["account_id"], wave, pushback.event_id)
+        saved = progress.get(key)
+        if saved is not None:
+            decision = Decision.from_dict(saved)
+            progress.reused += 1
+        else:
+            decision = policy(account, pushback, wave, ann)
+            if isinstance(decision, Decision):
+                progress.put(key, decision.to_dict())
+            progress.computed += 1
+        done += 1
+        if done % every == 0 or done == total:
+            print(f"progress: {done}/{total} accounts, {(time.monotonic() - start) / 60:.1f} min elapsed",
+                  file=sys.stderr, flush=True)
+        return decision
+
+    return wrapped
+
+
+def _llm_model() -> str:
+    try:
+        from src.agent.loop import _load_dotenv
+        _load_dotenv()
+    except Exception:
+        pass
+    return os.environ.get("LLM_MODEL", "")
 
 
 # -- memory -------------------------------------------------------------------------
@@ -173,6 +255,7 @@ def evaluate_seed(
     agent: Policy,
     announced: float = config.ANNOUNCED_INCREASE_PCT,
     retain: bool = True,
+    progress: Progress | None = None,
 ) -> dict[str, Any]:
     baseline_run = run_simulation(seed=seed, announced=announced)
 
@@ -188,6 +271,8 @@ def evaluate_seed(
 
     retained = prepare_memory(early.memory_events(MEMORY_WAVES), retain)
     decisions: list[dict[str, Any]] = []
+    if progress is not None:
+        agent = resumable(agent, progress, len(remaining))
     mem_w3 = run_wave(remaining, EVAL_WAVE, checked(agent, announced, decisions), MEMORY_AGENT, seed, announced)
     memory_run = SimulationRun(seed=seed, accounts=early.accounts, waves=[*early.waves, mem_w3])
 
@@ -267,20 +352,42 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-retain", action="store_true",
                         help="Hindsight only: the bank already holds this seed's waves 1-2 events")
     parser.add_argument("--no-save", action="store_true", help="print the comparison, write nothing")
+    parser.add_argument("--fresh", action="store_true",
+                        help=f"delete the progress file ({PROGRESS_FILE.name}) and start over")
+    parser.add_argument("--progress-file", type=Path, default=PROGRESS_FILE, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     seeds = args.seeds or [config.DEFAULT_SEED]
+    started = time.monotonic()
+
+    if args.fresh and args.progress_file.exists():
+        args.progress_file.unlink()
+    progress = Progress(args.progress_file, {
+        "seed": seeds[0] if len(seeds) == 1 else seeds,
+        "announced": args.announced,
+        "LLM_MODEL": _llm_model(),
+    })
+    if progress.warning:
+        print(progress.warning, file=sys.stderr, flush=True)
+    if progress.saved:
+        print(f"progress file has {len(progress.saved)} saved decisions", file=sys.stderr, flush=True)
 
     try:
         agent = load_agent(args.agent)
         backend = backend_label()
         if not isinstance(memory._get_backend(), memory.LocalBackend) and len(seeds) > 1:
             raise EvalError("with Hindsight, run one seed per bank so seeds do not share memories")
-        results = [evaluate_seed(s, agent, args.announced, retain=not args.skip_retain) for s in seeds]
+        results = [evaluate_seed(s, agent, args.announced, retain=not args.skip_retain, progress=progress)
+                   for s in seeds]
         if backend_label() != backend:
             raise EvalError("the memory backend changed during the run")
     except EvalError as exc:
-        print(f"Evaluation stopped, nothing saved: {exc}", file=sys.stderr)
+        print(f"Evaluation stopped: {exc}", file=sys.stderr)
+        print(f"Results file not written. {len(progress.saved)} decisions are saved in "
+              f"{args.progress_file} and will be reused on the next run.", file=sys.stderr)
         return 1
+    finally:
+        print(f"model decisions this run: {progress.computed}, reused from progress file: {progress.reused}, "
+              f"elapsed: {(time.monotonic() - started) / 60:.1f} min", file=sys.stderr, flush=True)
 
     payload = build_payload(results, args.agent, backend, args.announced)
     print(format_comparison(payload))

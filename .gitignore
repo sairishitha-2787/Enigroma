@@ -24,3 +24,6 @@ Thumbs.db
 # Generated run output (mock data in data/mock/ is committed)
 data/runs/
 *.log
+
+# Eval resume scratch file
+data/.eval_progress.jsonl
