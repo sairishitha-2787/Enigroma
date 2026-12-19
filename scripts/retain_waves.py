@@ -22,6 +22,13 @@ from src.memory.hindsight_memory import bank_id, memory_status, retain_events
 from src.simulator import config
 from src.simulator.waves import run_simulation
 
+# Fixed 10-account demo set: 3 refused-and-stayed, 3 refused-and-left, 4 conceded.
+DEMO_SET_ACCOUNTS: tuple[str, ...] = (
+    "A003", "A005", "A012",  # refused-and-stayed
+    "A011", "A034", "A057",  # refused-and-left
+    "A017", "A002", "A004", "A006",  # conceded
+)
+
 
 def retain_wave(events: list[Event], bank: str | None = None) -> int:
     """Retain events from a completed wave (e.g., AFTER wave 3 finishes).
@@ -53,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Comma-separated account IDs to retain (default: all 60)",
     )
+    parser.add_argument(
+        "--demo-set",
+        action="store_true",
+        help="Use the fixed 10-account demo set",
+    )
     args = parser.parse_args(argv)
 
     if args.backend is not None:
@@ -61,7 +73,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         run = run_simulation(seed=args.seed)
         events = run.memory_events()
-        if args.accounts:
+        if args.demo_set:
+            wanted = set(DEMO_SET_ACCOUNTS)
+            events = [ev for ev in events if ev.account_id in wanted]
+            print(f"Demo set ({len(DEMO_SET_ACCOUNTS)}): {', '.join(DEMO_SET_ACCOUNTS)}")
+        elif args.accounts:
             wanted = {a.strip() for a in args.accounts.split(",") if a.strip()}
             events = [ev for ev in events if ev.account_id in wanted]
         distinct_accounts = len({ev.account_id for ev in events})

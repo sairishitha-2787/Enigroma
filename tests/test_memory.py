@@ -119,6 +119,7 @@ def test_hindsight_backend_passes_exact_kwargs_and_isolates_accounts():
         query="pushback history",
         tags=["account:A017"],
         tags_match="any",
+        include_chunks=True,
     )
     assert recalled == ["Wave 1 (2025-01-15), account A017: pushed back."]
 
@@ -133,6 +134,9 @@ def test_hindsight_backend_passes_exact_kwargs_and_isolates_accounts():
         ),
         tags=["account:A017"],
         tags_match="any",
+        budget="low",
+        max_tokens=256,
+        exclude_mental_models=True,
     )
     assert reflected == "Wave 1 reflection summary."
 
@@ -358,3 +362,61 @@ def test_retain_events_retries_429_with_retry_after_and_pacing(monkeypatch):
     evs = [_event("W1-A017-01", "A017"), _event("W1-A017-02", "A017", event_type="increase_held", reason=None)]
     assert retain_events(evs, bank="demo-bank") == 2
     assert fake_client.retain.call_count == 4
+
+
+def test_retain_events_retries_http_500_wrapping_429_try_again_in(monkeypatch):
+    class _Fake500RateLimit(Exception):
+        status = 500
+        body = '{"detail":"Rate limit reached ... Please try again in 3.0s."}'
+
+    fake_client = MagicMock()
+    fake_client.retain.side_effect = [_Fake500RateLimit("Internal Server Error"), None]
+    slept: list[float] = []
+
+    monkeypatch.setenv("MEMORY_BACKEND", "hindsight")
+    monkeypatch.setenv("HINDSIGHT_BANK_ID", "demo-bank")
+    monkeypatch.setenv("MEMORY_RETAIN_DELAY_SECONDS", "0")
+    monkeypatch.setattr(hm, "_hindsight_backend", HindsightBackend(client=fake_client))
+    monkeypatch.setattr(hm.time, "sleep", lambda s: slept.append(s))
+
+    ev = _event("W1-A017-01", "A017")
+    assert retain_events([ev], bank="demo-bank") == 1
+    assert fake_client.retain.call_count == 2
+    assert slept == [5.0]
+
+
+def test_recall_and_reflect_retry_rate_limit_and_fail_fast_on_402(monkeypatch):
+    class _Fake500RateLimit(Exception):
+        status = 500
+        body = '{"detail":"Rate limit reached ... Please try again in 2.0s."}'
+
+    class _Fake402(Exception):
+        status = 402
+
+    fake_client = MagicMock()
+    fake_client.recall.side_effect = [
+        _Fake500RateLimit("Internal Server Error"),
+        SimpleNamespace(
+            results=[SimpleNamespace(text="Account A017 pushed back.", tags=["account:A017"], chunk_id=None)],
+            chunks={},
+        ),
+    ]
+    fake_client.reflect.side_effect = [
+        _Fake500RateLimit("Internal Server Error"),
+        SimpleNamespace(text="Wave 2 reflection."),
+    ]
+    slept: list[float] = []
+
+    monkeypatch.setenv("MEMORY_BACKEND", "hindsight")
+    monkeypatch.setenv("HINDSIGHT_BANK_ID", "demo-bank")
+    monkeypatch.setattr(hm, "_hindsight_backend", HindsightBackend(client=fake_client))
+    monkeypatch.setattr(hm.time, "sleep", lambda s: slept.append(s))
+
+    assert hm.recall_account("A017") == ["Account A017 pushed back."]
+    assert hm.reflect_wave(2, account_ids=["A017"]) == "Wave 2 reflection."
+    assert slept == [4.0, 4.0]
+
+    fake_client.recall.side_effect = _Fake402("Payment Required")
+    with pytest.raises(RuntimeError) as exc_info:
+        hm.recall_account("A017")
+    assert "402" in str(exc_info.value)

@@ -21,9 +21,10 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from src.agent.prompts import build_decision_prompt, build_retry_prompt
+from src.agent.resistance import build_resistance_advice
 from src.agent.schema import parse_decision
 from src.contracts import Decision, Event
-from src.memory.hindsight_memory import recall_account
+from src.memory.hindsight_memory import account_profile, recall_account
 from src.simulator.waves import Policy
 
 ENV_LLM_BASE_URL = "LLM_BASE_URL"
@@ -198,6 +199,12 @@ def make_memory_agent_policy(
             limit=recall_limit,
             bank=bank,
         )
+        profile_text = account_profile(account_public["account_id"], bank=bank)
+        resistance_advice = build_resistance_advice(
+            account_public["account_id"],
+            memories,
+            profile_text=profile_text,
+        )
         prompt = build_decision_prompt(
             account_public,
             pushback,
@@ -205,6 +212,7 @@ def make_memory_agent_policy(
             wave=wave,
             announced_pct=announced_pct,
         )
+        prompt.user = f"{prompt.user.rstrip()}\n\n{resistance_advice}\n"
         llm = client or call_llm
         messages = prompt.messages()
         problems: list[str] = []

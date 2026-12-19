@@ -1,4 +1,4 @@
-# Secrets
+﻿# Secrets
 .env
 .env.*
 !.env.example
@@ -27,3 +27,7 @@ data/runs/
 
 # Eval resume scratch file
 data/.eval_progress.jsonl
+
+# Web front end
+node_modules/
+*.tsbuildinfo
