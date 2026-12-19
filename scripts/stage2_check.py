@@ -115,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"reflect from {status['backend']}:")
         print(f"  {reflection}")
         check("reflect_wave(2) returned non-empty text", bool(reflection.strip()))
+        check("reflect_wave(2) mentions refused accounts", "refused" in reflection.lower())
     except Exception as exc:
         check("reflect_wave(2) returned non-empty text", False, str(exc))
 

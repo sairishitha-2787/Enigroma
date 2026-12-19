@@ -126,8 +126,10 @@ def test_hindsight_backend_passes_exact_kwargs_and_isolates_accounts():
     fake_client.reflect.assert_called_once_with(
         bank_id="demo-bank",
         query=(
-            "What did wave 1 teach about how accounts negotiate: "
-            "which pushback reasons went with which concessions and which outcomes?"
+            "What did wave 1 teach about how accounts negotiate? "
+            "For accounts the seller refused (held the full increase with no concession), "
+            "report whether they stayed or left, grouped by pushback reason and by how many "
+            "days they took to respond, and compare that with accounts that received a concession."
         ),
         tags=["account:A017"],
         tags_match="any",
@@ -266,3 +268,63 @@ def test_account_profile_unparsed_lines_from_fake_hindsight(monkeypatch):
     assert "0 event line(s); 1 unparsed line(s) listed verbatim." in prof
     assert "Other recalled memory:" in prof
     assert "Account A017 previously asked for value evidence and got 3 points." in prof
+
+
+def test_x2_refusal_profiles_and_reflect_counts(monkeypatch):
+    monkeypatch.setenv("MEMORY_BACKEND", "local")
+    hm._local_backend.clear_bank()
+
+    run = run_simulation(waves=(1, 2))
+    evs = run.memory_events()
+    retain_events(evs)
+
+    # Find refused-and-stayed, refused-and-left, and conceded accounts
+    by_wave_acc: dict[tuple[int, str], list[Event]] = {}
+    for e in evs:
+        by_wave_acc.setdefault((e.wave, e.account_id), []).append(e)
+
+    refused_stayed = next(
+        aid
+        for (_, aid), group in by_wave_acc.items()
+        if any(e.event_type == "increase_held" for e in group)
+        and any(e.event_type == "increase_accepted" for e in group)
+    )
+    refused_left = next(
+        aid
+        for (_, aid), group in by_wave_acc.items()
+        if any(e.event_type == "increase_held" for e in group)
+        and any(e.event_type == "account_lost" for e in group)
+    )
+    conceded = next(
+        aid
+        for (_, aid), group in by_wave_acc.items()
+        if any(e.event_type == "exception_granted" for e in group)
+    )
+
+    p_stayed = hm.account_profile(refused_stayed)
+    assert "Refusals (" in p_stayed and "-> refused -> accepted" in p_stayed
+    assert "1 days" not in p_stayed
+    p_left = hm.account_profile(refused_left)
+    assert "Refusals (" in p_left and "-> refused -> left" in p_left
+    p_conceded = hm.account_profile(conceded)
+    assert "Concessions:" in p_conceded
+
+    # reflect_wave(2) deterministic & matches independent simulator counts
+    r1 = reflect_wave(2)
+    r2 = reflect_wave(2)
+    assert r1 == r2
+    assert "local fallback, not hindsight" in r1.lower()
+    assert "refused=" in r1
+
+    w2_held_threat = sum(
+        1
+        for (w, _), group in by_wave_acc.items()
+        if w == 2
+        and any(e.event_type == "pushback" and e.reason == "threatened_to_leave" for e in group)
+        and any(e.event_type == "increase_held" for e in group)
+    )
+    assert f"Reason threatened_to_leave: refused={w2_held_threat} (" in r1
+
+    forbidden = set(BEHAVIORS) | {"planted_behavior"}
+    for word in forbidden:
+        assert word not in r1

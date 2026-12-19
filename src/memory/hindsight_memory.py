@@ -130,19 +130,49 @@ class LocalBackend:
         if not items:
             return f"Local fallback, not Hindsight: no events recorded for wave {wave}."
 
-        type_counts = Counter(ev.event_type for ev in items)
-        reason_counts = Counter(ev.reason for ev in items if ev.reason)
-        accounts = {ev.account_id for ev in items}
+        by_acc: dict[str, list[Event]] = {}
+        for ev in items:
+            by_acc.setdefault(ev.account_id, []).append(ev)
+
+        stats: dict[str, dict[str, dict[str, Any]]] = {}
+        for acc_evs in by_acc.values():
+            pb = next((e for e in acc_evs if e.event_type == "pushback"), None)
+            if pb is None:
+                continue
+            reason = pb.reason or "unknown"
+            bucket = stats.setdefault(
+                reason,
+                {
+                    "refused": {"stayed": 0, "left": 0, "days": []},
+                    "conceded": {"stayed": 0, "left": 0, "days": []},
+                },
+            )
+            is_refused = any(e.event_type == "increase_held" for e in acc_evs)
+            group = bucket["refused"] if is_refused else bucket["conceded"]
+            outcome_ev = next(
+                (e for e in acc_evs if e.event_type in ("increase_accepted", "account_lost")),
+                None,
+            )
+            if outcome_ev is not None:
+                if outcome_ev.event_type == "increase_accepted":
+                    group["stayed"] += 1
+                else:
+                    group["left"] += 1
+                if outcome_ev.days_to_respond is not None:
+                    group["days"].append(outcome_ev.days_to_respond)
+
+        def _fmt_group(g: dict[str, Any]) -> str:
+            total = g["stayed"] + g["left"]
+            avg = f"{sum(g['days']) / len(g['days']):.1f}d" if g["days"] else "n/a"
+            return f"{total} (stayed={g['stayed']}, left={g['left']}, avg_days={avg})"
 
         parts = [
-            f"Local fallback, not Hindsight: wave {wave} summary across {len(accounts)} account(s) and {len(items)} event(s).",
-            "Event counts: " + ", ".join(f"{k}={v}" for k, v in sorted(type_counts.items())) + ".",
+            f"Local fallback, not Hindsight: wave {wave} summary across {len(by_acc)} account(s) and {len(items)} event(s)."
         ]
-        if reason_counts:
+        for reason in sorted(stats):
+            r = stats[reason]
             parts.append(
-                "Pushback reasons: "
-                + ", ".join(f"{k}={v}" for k, v in sorted(reason_counts.items()))
-                + "."
+                f"Reason {reason}: refused={_fmt_group(r['refused'])}; conceded={_fmt_group(r['conceded'])}."
             )
         return " ".join(parts)
 
@@ -227,8 +257,10 @@ class HindsightBackend:
         resolved_bank = self._require_bank(bank)
         client = self._get_client()
         query = (
-            f"What did wave {wave} teach about how accounts negotiate: "
-            "which pushback reasons went with which concessions and which outcomes?"
+            f"What did wave {wave} teach about how accounts negotiate? "
+            "For accounts the seller refused (held the full increase with no concession), "
+            "report whether they stayed or left, grouped by pushback reason and by how many "
+            "days they took to respond, and compare that with accounts that received a concession."
         )
         kwargs: dict[str, Any] = {
             "bank_id": resolved_bank,
@@ -467,6 +499,7 @@ def profile_from_memories(
     ]
 
     pushback_parts: list[str] = []
+    refusal_parts: list[str] = []
     concession_parts: list[str] = []
     trade_parts: list[str] = []
     response_parts: list[str] = []
@@ -476,12 +509,18 @@ def profile_from_memories(
         w = waves[wave]
         if w["pushbacks"]:
             pushback_parts.append(f"Wave {wave}: {', '.join(w['pushbacks'])}")
+        if w["held"]:
+            refusal_parts.append(f"Wave {wave}: held full increase")
         if w["concessions"]:
             concession_parts.append(f"Wave {wave}: {', '.join(w['concessions'])}")
         if w["trades"]:
             trade_parts.append(f"Wave {wave}: {', '.join(w['trades'])}")
 
-        days_str = f" after {w['days']} days" if w["days"] is not None else ""
+        if w["days"] is not None:
+            unit = "day" if str(w["days"]) == "1" else "days"
+            days_str = f" after {w['days']} {unit}"
+        else:
+            days_str = ""
         if w["outcome"]:
             response_parts.append(f"Wave {wave}: {w['outcome']}{days_str}")
 
@@ -491,15 +530,19 @@ def profile_from_memories(
         elif w["trades"]:
             step_move = f"trade ({', '.join(w['trades'])})"
         elif w["held"]:
-            step_move = "held full increase"
+            step_move = "refused"
         else:
             step_move = "no concession"
         step_out = f"{w['outcome']}{days_str}" if w["outcome"] else "pending"
         after_parts.append(f"Wave {wave}: {step_pb} -> {step_move} -> {step_out}")
 
     total_pb = sum(len(w["pushbacks"]) for w in waves.values())
+    total_refusals = sum(1 for w in waves.values() if w["held"])
     lines.append(
         f"Pushbacks ({total_pb}): " + ("; ".join(pushback_parts) if pushback_parts else "none")
+    )
+    lines.append(
+        f"Refusals ({total_refusals}): " + ("; ".join(refusal_parts) if refusal_parts else "none")
     )
     lines.append(
         "Concessions: " + ("; ".join(concession_parts) if concession_parts else "none")
