@@ -26,7 +26,7 @@ from typing import Any
 
 from src.approval.queue import ApprovalError
 from src.approval.service import ApprovalService, decision_ref
-from src.contracts import RunMetrics
+from src.contracts import RunMetrics, validate_decision
 from src.simulator import config
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -185,6 +185,32 @@ def memory_panel(account_id: str, limit: int = 20) -> dict[str, Any]:
 
 
 # -- F3: proposal view and approve button -----------------------------------------
+
+
+def load_saved_proposals(path: Path | str = RESULTS_FILE) -> tuple[list[dict[str, Any]] | None, str]:
+    """The memory agent's wave 3 decisions from the evaluation file, and a note on their source.
+
+    Returns (None, reason) when the file is missing, unreadable, marked mock, has no decisions
+    or has an invalid one, so the app keeps showing its labelled MOCK proposals.
+    """
+    p = Path(path)
+    if not p.exists():
+        return None, f"no results file yet ({_rel(p)})"
+    try:
+        payload = json.loads(p.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, f"could not read {_rel(p)} ({exc})"
+    if not isinstance(payload, dict) or _is_mock(payload):
+        return None, f"{_rel(p)} is marked mock or is not a results file"
+    decisions = payload.get("memory_agent_decisions")
+    if not isinstance(decisions, list) or not decisions:
+        return None, f"{_rel(p)} holds no memory agent decisions"
+    announced = payload.get("announced_increase_pct", config.ANNOUNCED_INCREASE_PCT)
+    for d in decisions:
+        if not isinstance(d, dict) or validate_decision(d, announced):
+            return None, f"{_rel(p)} has an invalid decision"
+    backend = payload.get("memory_backend") or "not recorded"
+    return decisions, f"Saved result from the wave 3 evaluation (memory: {backend}), not a live run."
 
 
 def proposal_view(decision: dict[str, Any], status: str = "", mock: bool = False) -> dict[str, Any]:
