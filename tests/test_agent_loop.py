@@ -232,3 +232,88 @@ def test_api_key_never_included_in_exception_messages(monkeypatch):
 
     assert "401" in str(exc_info.value)
     assert secret not in str(exc_info.value)
+
+
+def test_retry_succeeds_after_invalid_json_and_preserves_context():
+    acc = _sample_account("A017")
+    pb = _sample_pushback("A017")
+    calls: list[list[dict[str, str]]] = []
+    bad_reply = "not valid json"
+
+    def fake_client(messages: list[dict[str, str]]) -> str:
+        calls.append(messages)
+        if len(calls) == 1:
+            return bad_reply
+        return _valid_decision_json("A017")
+
+    policy = make_memory_agent_policy(client=fake_client, max_retries=2)
+    decision = policy(acc.public_dict(), pb, wave=3, announced_pct=8.0)
+
+    assert len(calls) == 2
+    assert validate_decision(decision.to_dict(), announced_increase_pct=8.0) == []
+    retry_msgs = calls[1]
+    assert [m["role"] for m in retry_msgs] == ["system", "user", "assistant", "user"]
+    assert retry_msgs[0]["content"] == calls[0][0]["content"]
+    assert retry_msgs[1]["content"] == calls[0][1]["content"]
+    assert retry_msgs[2]["content"] == bad_reply
+    assert "not valid JSON" in retry_msgs[3]["content"]
+
+
+def test_retry_exhausted_raises_value_error_with_attempt_count():
+    acc = _sample_account("A017")
+    pb = _sample_pushback("A017")
+    attempts = 0
+
+    def fake_client(_messages: list[dict[str, str]]) -> str:
+        nonlocal attempts
+        attempts += 1
+        return "not valid json"
+
+    policy = make_memory_agent_policy(client=fake_client, max_retries=2)
+    with pytest.raises(ValueError, match="Invalid decision for A017 after 3 attempts"):
+        policy(acc.public_dict(), pb, wave=3, announced_pct=8.0)
+    assert attempts == 3
+
+
+def test_zero_retries_calls_client_once():
+    acc = _sample_account("A017")
+    pb = _sample_pushback("A017")
+    attempts = 0
+
+    def fake_client(_messages: list[dict[str, str]]) -> str:
+        nonlocal attempts
+        attempts += 1
+        return "not valid json"
+
+    policy = make_memory_agent_policy(client=fake_client, max_retries=0)
+    with pytest.raises(ValueError, match="Invalid decision for A017 after 1 attempts"):
+        policy(acc.public_dict(), pb, wave=3, announced_pct=8.0)
+    assert attempts == 1
+
+
+def test_negative_max_retries_rejected():
+    with pytest.raises(ValueError, match="max_retries must be >= 0"):
+        make_memory_agent_policy(client=lambda _msgs: _valid_decision_json("A017"), max_retries=-1)
+
+
+@pytest.mark.parametrize(
+    "exc_factory",
+    [
+        lambda: RuntimeError("LLM request failed with HTTP 503"),
+        lambda: ValueError("Missing required LLM configuration: LLM_API_KEY"),
+    ],
+)
+def test_no_retry_on_transport_or_config_error(exc_factory):
+    acc = _sample_account("A017")
+    pb = _sample_pushback("A017")
+    attempts = 0
+
+    def fake_client(_messages: list[dict[str, str]]) -> str:
+        nonlocal attempts
+        attempts += 1
+        raise exc_factory()
+
+    policy = make_memory_agent_policy(client=fake_client, max_retries=2)
+    with pytest.raises(type(exc_factory())):
+        policy(acc.public_dict(), pb, wave=3, announced_pct=8.0)
+    assert attempts == 1

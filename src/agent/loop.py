@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from src.agent.prompts import build_decision_prompt
+from src.agent.prompts import build_decision_prompt, build_retry_prompt
 from src.agent.schema import parse_decision
 from src.contracts import Decision, Event
 from src.memory.hindsight_memory import recall_account
@@ -26,6 +26,7 @@ from src.simulator.waves import Policy
 ENV_LLM_BASE_URL = "LLM_BASE_URL"
 ENV_LLM_API_KEY = "LLM_API_KEY"
 ENV_LLM_MODEL = "LLM_MODEL"
+DEFAULT_MAX_RETRIES = 2
 
 
 class LLMClient(Protocol):
@@ -124,8 +125,11 @@ def make_memory_agent_policy(
     client: LLMClient | None = None,
     bank: str | None = None,
     recall_limit: int = 10,
+    max_retries: int = DEFAULT_MAX_RETRIES,
 ) -> Policy:
     """Build a simulator-compatible Policy backed by memory recall and an LLM."""
+    if max_retries < 0:
+        raise ValueError("max_retries must be >= 0")
 
     def policy(
         account_public: dict[str, Any],
@@ -150,16 +154,29 @@ def make_memory_agent_policy(
             announced_pct=announced_pct,
         )
         llm = client or call_llm
-        raw_reply = llm(prompt.messages())
-        data, problems = parse_decision(
-            raw_reply,
-            announced_increase_pct=announced_pct,
-            approval_limit_pts=prompt.approval_limit_pts,
-            account_id=prompt.account_id,
+        messages = prompt.messages()
+        problems: list[str] = []
+        total_attempts = max_retries + 1
+        for attempt in range(total_attempts):
+            raw_reply = llm(messages)
+            data, problems = parse_decision(
+                raw_reply,
+                announced_increase_pct=announced_pct,
+                approval_limit_pts=prompt.approval_limit_pts,
+                account_id=prompt.account_id,
+            )
+            if not problems and data is not None:
+                return Decision.from_dict(data)
+            if attempt < max_retries:
+                messages = [
+                    {"role": "system", "content": prompt.system},
+                    {"role": "user", "content": prompt.user},
+                    {"role": "assistant", "content": raw_reply},
+                    {"role": "user", "content": build_retry_prompt(raw_reply, problems)},
+                ]
+        raise ValueError(
+            f"Invalid decision for {prompt.account_id} after {total_attempts} attempts: {problems}"
         )
-        if problems or data is None:
-            raise ValueError(f"Invalid decision for {prompt.account_id}: {problems}")
-        return Decision.from_dict(data)
 
     return policy
 
