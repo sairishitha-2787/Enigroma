@@ -107,10 +107,10 @@ Verified against the installed `hindsight-client` package (`1.3.3`).
 ## Real Hindsight run
 
 - **Date**: 2026-12-19
-- **Bank**: `artemis-demo-1` (`https://api.hindsight.ai`)
+- **Bank**: `artemis-demo-1` (`https://api.hindsight.vectorize.io`)
 - **Result**: **BLOCKED / FAILED (HTTP 402 Payment Required)**
-  - `retain_events` authenticated successfully and reached `artemis-demo-1`, but failed on the first event (`W1-A001-01`) after 3 attempts with `(402) Payment Required: {"detail":"Insufficient credits. Please add credits to continue."}` (account credit balance is `$0.00`).
-  - `recall_account` and `reflect_wave` were not reached.
+  - `retain_events` authenticated successfully and reached `artemis-demo-1`, but failed fast on the first event (`W1-A001-01`) with `RuntimeError: Retain failed for event W1-A001-01 with HTTP 402 (non-retryable).` (`Insufficient credits. Please add credits to continue.`, balance `$0.00`).
+  - `recall_account`, `account_profile`, and `reflect_wave` were not reached.
   - Differs from `LocalBackend` (`local fallback, not Hindsight`), which runs in-memory without credits or network.
 
 ## M4 research
