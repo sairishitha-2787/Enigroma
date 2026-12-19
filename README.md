@@ -38,6 +38,7 @@ pytest                              # all tests
 python scripts/stage1_check.py      # stage 1 check: baseline metrics, same seed gives same numbers
 python scripts/stage1_check.py --seed 7 --json
 python scripts/stage4_check.py      # stage 4 check: approvals and audit log
+python scripts/stage5_check.py      # stage 5 check: every interface screen, and whether results are loaded
 streamlit run src/app/streamlit_app.py   # interface
 python scripts/make_mock_data.py    # rewrite data/mock/ from the simulator
 ```
