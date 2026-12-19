@@ -152,3 +152,10 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
   - **`account_profile(A017)`**: `Parsed 6 event line(s); 0 unparsed line(s) listed verbatim.`
   - **`reflect_wave(2, account_ids=['A003', 'A011', 'A017'])`**: Failed after 7 attempts (`HTTP 500` wrapping Groq `429` rate limit).
   - **Not verified**: The full 267-event retain was **NOT** run.
+- **Low-cost `reflect_wave(2, account_ids=["A003"])` attempt** (`budget="low"`, `max_tokens=256`, `exclude_mental_models=True`, after 90s wait):
+  - Failed after 7 attempts with `HTTP 500` wrapping Groq `429` (`scope=reflect_tool_call`, `Limit 8000 TPM, Used 7281, Requested 4584`).
+
+## Known limitations
+
+- `reflect_wave` works as a function (and is verified on `LocalBackend` and with a fake `Hindsight` client), but could not be verified on the Groq free tier due to the 8,000 tokens-per-minute (TPM) limit (`reflect_tool_call` exceeds 8,000 TPM even for a single account with `budget="low"`).
+- The live agent path uses `recall_account` and `account_profile` only.

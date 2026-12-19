@@ -272,6 +272,9 @@ class HindsightBackend:
         kwargs: dict[str, Any] = {
             "bank_id": resolved_bank,
             "query": query,
+            "budget": "low",
+            "max_tokens": 256,
+            "exclude_mental_models": True,
         }
         if account_ids:
             kwargs["tags"] = [f"account:{aid}" for aid in account_ids]

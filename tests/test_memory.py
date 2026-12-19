@@ -134,6 +134,9 @@ def test_hindsight_backend_passes_exact_kwargs_and_isolates_accounts():
         ),
         tags=["account:A017"],
         tags_match="any",
+        budget="low",
+        max_tokens=256,
+        exclude_mental_models=True,
     )
     assert reflected == "Wave 1 reflection summary."
 
