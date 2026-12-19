@@ -111,7 +111,7 @@ class ApprovalService:
             rec = self.queue.request(decision_ref=ref, account_id=d["account_id"], wave=wave,
                                      decision=d, requested_at=self.clock(), comment="within approval limit")
             self._log("system", "approval_requested", ref, rec.approval_id)
-            self.queue.approve(rec.approval_id, SYSTEM_APPROVER, self.clock())
+            self.queue.approve(rec.approval_id, SYSTEM_APPROVER, decided_at=self.clock())
             self._log("system", "approved", ref, rec.approval_id,
                       note=f"exception at or under {self.approval_limit_pts:.1f} points")
             self.execute(ref)
@@ -125,13 +125,13 @@ class ApprovalService:
 
     def approve(self, approval_id: str, approver: str, comment: str = "") -> None:
         """A manager approves a pending exception; it is then executed."""
-        rec = self.queue.approve(approval_id, approver, self.clock(), comment)
+        rec = self.queue.approve(approval_id, approver, comment=comment, decided_at=self.clock())
         self._log("manager", "approved", rec.decision_ref, approval_id, note=f"{approver}: {comment}".rstrip(": "))
         self.execute(rec.decision_ref)
 
     def reject(self, approval_id: str, approver: str, comment: str = "") -> None:
         """A manager rejects a pending exception. Nothing is executed; propose again to retry."""
-        rec = self.queue.reject(approval_id, approver, self.clock(), comment)
+        rec = self.queue.reject(approval_id, approver, comment=comment, decided_at=self.clock())
         self.proposals[rec.decision_ref]["status"] = "rejected"
         self._log("manager", "rejected", rec.decision_ref, approval_id, note=f"{approver}: {comment}".rstrip(": "))
 

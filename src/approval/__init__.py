@@ -13,7 +13,12 @@ Rule: no exception is executed without an approved ApprovalRecord, and every pro
 from src.approval.audit import AuditLog
 from src.approval.checks import check_stage4
 from src.approval.ledger import ConcessionEntry, ConcessionLedger
-from src.approval.queue import ApprovalError, ApprovalQueue
+from src.approval.queue import (
+    DEFAULT_APPROVAL_LIMIT_PCT,
+    DEFAULT_QUEUE_PATH,
+    ApprovalError,
+    ApprovalQueue,
+)
 from src.approval.service import ApprovalRequired, ApprovalService, decision_ref
 
 __all__ = [
@@ -24,6 +29,8 @@ __all__ = [
     "AuditLog",
     "ConcessionEntry",
     "ConcessionLedger",
+    "DEFAULT_APPROVAL_LIMIT_PCT",
+    "DEFAULT_QUEUE_PATH",
     "check_stage4",
     "decision_ref",
 ]
