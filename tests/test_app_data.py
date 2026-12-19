@@ -57,3 +57,6 @@ def test_streamlit_app_renders_if_streamlit_is_installed():
     at = AppTest.from_file(str(ROOT / "src" / "app" / "streamlit_app.py")).run(timeout=30)
     assert not at.exception
     assert at.title[0].value == "Enigroma"
+    for page in ("Memory", "Proposals", "Approvals", "Wave chart"):
+        at.sidebar.radio[0].set_value(page).run(timeout=60)
+        assert not at.exception, page

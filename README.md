@@ -17,7 +17,7 @@ All data is synthetic. The customer behaviors in the simulator are illustrative,
 | 2 | Memory layer, Hindsight (M1 to M5) | Vedha | Stubs in `src/memory/` |
 | 3 | Agent (A1 to A5) | Karthik | A1 prompt and schema in review |
 | 4 | Approval and audit log (B1 to B5) | Samith | B1 to B3 and B5 in review, check passes |
-| 5 | Interface (F1 to F5) | Snehitha | F1 shell in review, reads `data/mock/` |
+| 5 | Interface (F1 to F5) | Snehitha | F1 shell, F2 memory panel, F3 proposal view and approve button, F4 wave chart in review; proposals are still mock until A2 |
 | 6 | Evaluation (E1, E2) | Rishitha | Not started |
 
 ## Setup
@@ -41,6 +41,21 @@ python scripts/stage4_check.py      # stage 4 check: approvals and audit log
 streamlit run src/app/streamlit_app.py   # interface
 python scripts/make_mock_data.py    # rewrite data/mock/ from the simulator
 ```
+
+## Memory layer
+
+Set `HINDSIGHT_API_KEY`, `HINDSIGHT_BASE_URL`, and `HINDSIGHT_BANK_ID` in `.env` (from `.env.example`).
+When `MEMORY_BACKEND` is unset, `HindsightBackend` is active if `HINDSIGHT_API_KEY` or `HINDSIGHT_BASE_URL`
+is set and `hindsight-client` is installed; otherwise `LocalBackend` (`local fallback, not Hindsight`) is used.
+
+```bash
+python scripts/retain_waves.py --backend local          # retain waves 1 and 2
+python scripts/stage2_check.py --backend local          # stage 2 check (local fallback)
+python scripts/stage2_check.py --backend hindsight      # stage 2 check (real Hindsight, requires .env)
+```
+`account_profile(account_id, bank=None) -> str` builds a deterministic plain-text profile from
+`recall_account` (no LLM call) summarizing pushbacks, concessions, trades, and outcomes by wave.
+With `LocalBackend` it is labeled `local fallback, not Hindsight`; with Hindsight it is labeled `from Hindsight`.
 
 ## Layout
 

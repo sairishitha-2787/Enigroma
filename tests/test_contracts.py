@@ -67,14 +67,25 @@ def test_baseline_decisions_are_valid():
         assert validate_decision(d.to_dict()) == []
 
 
-def test_memory_stubs_exist_and_are_not_implemented_yet():
-    ev = run_simulation(waves=(1,)).events[0]
-    with pytest.raises(NotImplementedError):
-        retain_event(ev)
-    with pytest.raises(NotImplementedError):
-        recall_account("A017")
-    with pytest.raises(NotImplementedError):
-        reflect_wave(1)
+def test_memory_functions_exist_with_contract_signatures():
+    import inspect
+    from src.memory import memory_status, retain_events
+
+    assert callable(memory_status)
+
+    def _params(fn):
+        return [(p.name, p.default) for p in inspect.signature(fn).parameters.values()]
+
+    empty = inspect.Parameter.empty
+    assert _params(retain_event) == [("event", empty), ("bank", None)]
+    assert _params(retain_events) == [("events", empty), ("bank", None)]
+    assert _params(recall_account) == [
+        ("account_id", empty),
+        ("query", None),
+        ("limit", 10),
+        ("bank", None),
+    ]
+    assert _params(reflect_wave) == [("wave", empty), ("account_ids", None), ("bank", None)]
 
 
 # --- K5 mock files match the contracts ---------------------------------------
