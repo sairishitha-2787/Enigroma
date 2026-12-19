@@ -1,6 +1,7 @@
-# Stage 1 (simulator, metrics, tests) needs only the standard library and pytest.
+# The simulator, metrics, agent prompt, approval store and all tests need only the
+# standard library and pytest. The interface needs streamlit.
 pytest>=8.0
+streamlit>=1.30         # interface (Snehitha, F1); tests do not need it
 
 # Uncomment when the owning task starts:
 # hindsight-client      # memory layer (Vedha, M2)
-# streamlit             # interface (Snehitha, F1)

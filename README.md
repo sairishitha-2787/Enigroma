@@ -15,9 +15,9 @@ All data is synthetic. The customer behaviors in the simulator are illustrative,
 | Day 1 | Contracts (K1), repo starter (K2), mock data (K5) | Samith, Snehitha | Draft ready, confirm on day 1 |
 | 1 | Simulator and metrics (S1 to S5) | Rishitha | Check passes |
 | 2 | Memory layer, Hindsight (M1 to M5) | Vedha | Stubs in `src/memory/` |
-| 3 | Agent (A1 to A5) | Karthik | Not started |
-| 4 | Approval and audit log (B1 to B5) | Samith | Not started |
-| 5 | Interface (F1 to F5) | Snehitha | Start from `data/mock/` |
+| 3 | Agent (A1 to A5) | Karthik | A1 prompt and schema in review |
+| 4 | Approval and audit log (B1 to B5) | Samith | B1 to B3 and B5 in review, check passes |
+| 5 | Interface (F1 to F5) | Snehitha | F1 shell in review, reads `data/mock/` |
 | 6 | Evaluation (E1, E2) | Rishitha | Not started |
 
 ## Setup
@@ -37,6 +37,8 @@ cp .env.example .env             # then fill in your own keys; .env is never com
 pytest                              # all tests
 python scripts/stage1_check.py      # stage 1 check: baseline metrics, same seed gives same numbers
 python scripts/stage1_check.py --seed 7 --json
+python scripts/stage4_check.py      # stage 4 check: approvals and audit log
+streamlit run src/app/streamlit_app.py   # interface
 python scripts/make_mock_data.py    # rewrite data/mock/ from the simulator
 ```
 
@@ -61,6 +63,7 @@ docs/            # CONTRACTS.md, DEFAULTS.md, later the demo script and drafts
 
 - `docs/CONTRACTS.md`: the shapes every module shares. Draft until the team confirms it.
 - `docs/DEFAULTS.md`: the simulator choices the brief left open.
+- `docs/APPROVAL.md`: the agent prompt, approval workflow and app shell, with open choices.
 - `AGENTS.md`: rules for anyone, person or AI assistant, writing code here.
 
 ## Rules
