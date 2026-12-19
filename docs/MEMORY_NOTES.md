@@ -136,3 +136,7 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
 - **Model 1 (`openai/gpt-oss-120b`)**: Server startup logged `Error code: 400 - service_tier auto is not available for this org`.
 - **Model 2 (`qwen/qwen3-32b`)**: `python scripts/stage2_check.py --backend hindsight --accounts A003,A011,A017` failed on `W1-A003-01` with `HTTP 500`: `NotFoundError: Error code: 404 - The model qwen/qwen3-32b does not exist or you do not have access to it.`
 - **Token/time cost estimate**: Cannot be measured from this run because `retain_events` failed on the first event before any Groq completion succeeded.
+- **Model 1 with `HINDSIGHT_API_LLM_GROQ_SERVICE_TIER=on_demand` (`openai/gpt-oss-120b`)**:
+  - `W1-A003-01` and `W1-A003-02` **succeeded**.
+  - `W1-A003-03` failed with `HTTP 500` wrapping Groq `429` (`Limit 8000 TPM, Used 7378, Requested 3922. Please try again in 24.75s`).
+  - **Cost estimate for 267 events**: ~3,922 tokens/retain × 267 ≈ 1.05M tokens (~5.2× Groq's 200k TPD free daily limit) and ~134 minutes at 2 retains/min (8,000 TPM).
