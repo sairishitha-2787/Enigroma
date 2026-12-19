@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import streamlit as st  # noqa: E402
 
-from src.app import data, views  # noqa: E402
+from src.app import data, live, views  # noqa: E402
 from src.approval.queue import ApprovalError  # noqa: E402
 from src.simulator import config  # noqa: E402
 
@@ -27,18 +27,24 @@ PAGES = ["Accounts", "Memory", "Proposals", "Approvals", "Wave chart"]
 
 @st.cache_data
 def _load():
-    accounts = data.load_accounts()
-    events = data.load_events()
-    return accounts, events
+    return live.load_portfolio()
+
+
+@st.cache_data
+def _pushback_ids():
+    return list(live.wave3_pushbacks())
 
 
 def _proposals():
-    """Saved agent decisions when the evaluation file has them, else the labelled mock ones."""
-    saved, note = views.load_saved_proposals()
-    if saved is not None:
-        return saved, False, note
-    decisions, mock = data.load_decisions()
-    return decisions, mock, note
+    """(source, decisions). Agent decisions are the ones asked for in this session."""
+    source, decisions, note = live.proposal_source()
+    if source == live.MOCK:
+        st.warning(f"Decisions and approvals are MOCK placeholders from data/mock/, not agent output: {note}.")
+    else:
+        st.caption(note)
+    if source == live.AGENT:
+        decisions = list(st.session_state.get("agent_decisions", {}).values())
+    return source, decisions
 
 
 @st.cache_data
@@ -124,8 +130,27 @@ def memory_page(accounts) -> None:
         st.text(panel["profile"] or "No profile.")
 
 
-def proposals_page(accounts, decisions, mock) -> None:
+def _ask_for_proposal(accounts, svc) -> None:
+    """Pick a wave 3 pushback and run the memory agent on it."""
+    asked = st.session_state.setdefault("agent_decisions", {})
+    account_id = _pick_account(accounts, "ask_pick", _pushback_ids())
+    if account_id in asked:
+        return
+    if st.button("Ask the agent", key=f"ask_{account_id}", type="primary"):
+        try:
+            decision = live.ask_agent(account_id)
+            svc.propose(decision, wave=3, actor=views.MEMORY_AGENT)
+        except Exception as exc:  # show a model or memory problem instead of crashing
+            st.error(f"The agent could not make a proposal: {exc}")
+            return
+        asked[account_id] = decision
+        st.rerun()
+
+
+def proposals_page(accounts, decisions, mock, source) -> None:
     st.header("Proposals")
+    if source == live.AGENT:
+        _ask_for_proposal(accounts, _service(decisions, mock))
     if mock:
         st.info("These wave 3 proposals are MOCK placeholders, not agent output.")
     if not decisions:
@@ -133,7 +158,12 @@ def proposals_page(accounts, decisions, mock) -> None:
         return
     svc = _service(decisions, mock)
     ids = [d["account_id"] for d in decisions]
-    account_id = _pick_account(accounts, "proposal_pick", ids)
+    if source == live.AGENT:
+        account_id = st.session_state.get("account")
+        if account_id not in ids:
+            return
+    else:
+        account_id = _pick_account(accounts, "proposal_pick", ids)
     decision = next(d for d in decisions if d["account_id"] == account_id)
     view = views.proposal_view(decision, views.proposal_status(svc, account_id), mock)
 
@@ -212,18 +242,15 @@ def main() -> None:
     st.title("Enigroma")
     st.caption("Price-increase agent with memory, by Artemis 1896. All data is synthetic.")
     accounts, events = _load()
-    decisions, mock, note = _proposals()
-    if mock:
-        st.warning(f"Decisions and approvals are MOCK placeholders from data/mock/, not agent output: {note}.")
-    else:
-        st.caption(note)
+    source, decisions = _proposals()
+    mock = source == live.MOCK
     page = st.sidebar.radio("Page", PAGES)
     if page == "Accounts":
         accounts_page(accounts, events, decisions, mock)
     elif page == "Memory":
         memory_page(accounts)
     elif page == "Proposals":
-        proposals_page(accounts, decisions, mock)
+        proposals_page(accounts, decisions, mock, source)
     elif page == "Approvals":
         approvals_page(decisions, mock)
     else:

@@ -10,15 +10,19 @@ Exit code 0 only when the screens work and the results are loaded. Synthetic dat
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+# The check never calls a model: an empty value also stops .env from filling these in.
+MODEL_SETTINGS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
+
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from src.app import data, views  # noqa: E402
+from src.app import live, views  # noqa: E402
 
 APP = str(ROOT / "src" / "app" / "streamlit_app.py")
 
@@ -37,7 +41,7 @@ def _no_errors(at: AppTest) -> None:
 
 def account_list() -> str:
     at = _page("Accounts")
-    rows, expected = len(at.dataframe[0].value), len(data.load_accounts())
+    rows, expected = len(at.dataframe[0].value), len(live.load_portfolio()[0])
     assert rows == expected, f"table has {rows} rows, expected {expected}"
     return f"{rows} accounts listed"
 
@@ -52,8 +56,7 @@ def memory_panel() -> str:
 
 
 def _decisions() -> list[dict]:
-    saved, _ = views.load_saved_proposals()
-    return saved if saved is not None else data.load_decisions()[0]
+    return live.proposal_source()[1]
 
 
 def proposal_view() -> str:
@@ -112,6 +115,7 @@ def pending_results() -> list[str]:
 
 
 def main() -> int:
+    os.environ.update({name: "" for name in MODEL_SETTINGS})
     failed = 0
     for check in CHECKS:
         name = check.__name__.replace("_", " ")

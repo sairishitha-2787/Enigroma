@@ -8,5 +8,7 @@ from scripts import stage5_check  # noqa: E402
 
 
 @pytest.mark.parametrize("check", stage5_check.CHECKS, ids=lambda c: c.__name__)
-def test_screen_works(check):
+def test_screen_works(check, monkeypatch):
+    for name in stage5_check.MODEL_SETTINGS:
+        monkeypatch.setenv(name, "")
     assert check()
