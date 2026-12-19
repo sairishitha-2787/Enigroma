@@ -10,7 +10,7 @@ Rule: no exception is executed without an approved ApprovalRecord, and every pro
 - checks.py   B5: check_stage4(), used by scripts/stage4_check.py
 """
 
-from src.approval.audit import AuditLog
+from src.approval.audit_log import DEFAULT_AUDIT_LOG_PATH, AuditLog
 from src.approval.checks import check_stage4
 from src.approval.ledger import ConcessionEntry, ConcessionLedger
 from src.approval.queue import (
@@ -30,6 +30,7 @@ __all__ = [
     "ConcessionEntry",
     "ConcessionLedger",
     "DEFAULT_APPROVAL_LIMIT_PCT",
+    "DEFAULT_AUDIT_LOG_PATH",
     "DEFAULT_QUEUE_PATH",
     "check_stage4",
     "decision_ref",
