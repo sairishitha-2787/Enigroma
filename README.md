@@ -57,6 +57,13 @@ python scripts/stage2_check.py --backend hindsight      # stage 2 check (real Hi
 `recall_account` (no LLM call) summarizing pushbacks, concessions, trades, and outcomes by wave.
 With `LocalBackend` it is labeled `local fallback, not Hindsight`; with Hindsight it is labeled `from Hindsight`.
 
+### Known limitations
+- Hindsight Cloud credits were unavailable, so the real Hindsight run used a self-hosted server with Groq's free tier.
+- The free tier limits the number of retains, so 10 accounts (54 events) are retained on real Hindsight and the other 50 accounts are not.
+- The full 60-account evaluation uses the local backend, labelled `"local fallback, not Hindsight"`.
+- `reflect_wave` is implemented but was not verified on real Hindsight and is not used in the live agent path.
+- The real Hindsight bank lives only on the author's machine, and the server must not be exposed to a network because it has no login.
+
 ## Layout
 
 ```
