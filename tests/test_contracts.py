@@ -122,3 +122,43 @@ def test_mock_approvals_and_audit_log_match_contract():
     for e in log:
         if e.action == "executed" and e.exception_pct > 0:
             assert e.approval_id in approved  # stage 4 rule, shown in the mock data too
+
+
+# --- needs_approval must match the approval limit ------------------------------------
+
+@pytest.mark.parametrize(
+    "change, ok",
+    [
+        ({}, True),                                                     # 2.0 points, not above the limit
+        ({"needs_approval": True}, False),                              # 2.0 points flagged for approval
+        ({"exception_pct": 2.5, "increase_pct_offered": 5.5}, False),   # above the limit, not flagged
+        ({"exception_pct": 2.5, "increase_pct_offered": 5.5, "needs_approval": True}, True),
+        ({"action": "hold", "exception_pct": 0.0, "increase_pct_offered": 8.0, "expiry_date": None}, True),
+        ({"action": "hold", "exception_pct": 0.0, "increase_pct_offered": 8.0, "expiry_date": None,
+          "needs_approval": True}, False),
+        ({"action": "trade", "trade_offer": "bundled service", "exception_pct": 0.0,
+          "increase_pct_offered": 8.0, "needs_approval": True}, False),
+    ],
+)
+def test_needs_approval_matches_the_limit(change, ok):
+    problems = validate_decision({**GOOD, **change})
+    assert (problems == []) == ok, problems
+    if not ok:
+        assert any("needs_approval must be" in p for p in problems)
+
+
+def test_needs_approval_limit_is_a_parameter_and_defaults_to_config():
+    from src.simulator import config
+
+    big = {**GOOD, "exception_pct": 3.0, "increase_pct_offered": 5.0, "needs_approval": False}
+    assert validate_decision(big, approval_limit_pts=3.0) == []
+    assert validate_decision(big) != [] and config.APPROVAL_LIMIT_PTS == 2.0
+
+
+def test_every_mock_and_simulated_decision_passes_the_stricter_rule():
+    decisions = json.loads((MOCK / "decisions.json").read_text())["decisions"]
+    decisions += [a["decision"] for a in json.loads((MOCK / "approvals.json").read_text())["approvals"]]
+    decisions += [d.to_dict() for w in run_simulation().waves for d in w.decisions]
+    assert decisions
+    for d in decisions:
+        assert validate_decision(d) == [], d

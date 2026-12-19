@@ -9,7 +9,7 @@ Snehitha (F1). All data is synthetic. Nothing here calls a model or needs a key.
   (and `.messages()`). It refuses an account dict that still has `planted_behavior`.
 - `DECISION_JSON_SCHEMA` is the fixed Decision shape as JSON Schema, for structured output.
 - `parse_decision(reply)` strips a code fence, parses the JSON and lists every problem
-  (`validate_decision()` plus: `needs_approval` must match the 2.0-point limit, `account_id` must match).
+  (`validate_decision()`, which also checks that `needs_approval` matches the 2.0-point limit, plus: `account_id` must match).
 - `build_retry_prompt(reply, problems)` is the follow-up message for the A3 retry loop.
 
 Open for Karthik: default expiry 6 months after the wave and at most 12 (`DEFAULT_EXPIRY_MONTHS`,
@@ -24,10 +24,11 @@ Suggested path: `data/runs/approval_store.json` (git-ignored).
 | --- | --- | --- |
 | hold, or a trade with no exception | executed at once | proposed, executed |
 | exception at or under 2.0 points | approval record approved by `system`, then executed | proposed, approval_requested, approved, executed |
-| exception above 2.0 points (or `needs_approval` true) | waits in the queue | proposed, approval_requested |
+| exception above 2.0 points | waits in the queue | proposed, approval_requested |
 | manager approves | executed, concession added to the ledger | approved, executed |
 | manager rejects | not executed; the agent can propose again (for example a hold) | rejected |
 
+A decision whose `needs_approval` does not match the limit is refused by `propose()`.
 `execute()` raises `ApprovalRequired` for any exception without an approved record. Every executed exception
 or trade gets a ledger entry (`CON-W3-A017`): size in points, trade offer, reason, expiry date, approval id,
 and an outcome (`open`, `accepted`, `account_lost`, `expired`, `renewed`, `withdrawn`) set with `record_outcome()`.

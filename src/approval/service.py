@@ -74,7 +74,8 @@ class ApprovalService:
     # -- workflow ---------------------------------------------------------------
 
     def needs_manager(self, decision: dict[str, Any]) -> bool:
-        return decision["exception_pct"] > self.approval_limit_pts or bool(decision.get("needs_approval"))
+        # validate_decision() already makes needs_approval match this for any proposal.
+        return decision["exception_pct"] > self.approval_limit_pts
 
     def propose(
         self,
@@ -86,11 +87,12 @@ class ApprovalService:
         """Log a proposal and route it. Returns the decision_ref ("W3-A017").
 
         Holds and trades with no exception are executed at once. Exceptions at or under
-        the limit get a system approval and are executed. Exceptions above the limit (or
-        marked needs_approval) wait for approve() or reject().
+        the limit get a system approval and are executed. Exceptions above the limit wait
+        for approve() or reject(). A decision whose needs_approval does not match the limit
+        is refused as invalid.
         """
         d = decision.to_dict() if isinstance(decision, Decision) else dict(decision)
-        problems = validate_decision(d, self.announced_increase_pct)
+        problems = validate_decision(d, self.announced_increase_pct, self.approval_limit_pts)
         if problems:
             raise ValueError(f"invalid decision for {d.get('account_id')}: {problems}")
         actor = POLICY_ACTORS.get(actor, actor)
