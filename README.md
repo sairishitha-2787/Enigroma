@@ -42,6 +42,21 @@ streamlit run src/app/streamlit_app.py   # interface
 python scripts/make_mock_data.py    # rewrite data/mock/ from the simulator
 ```
 
+## Memory layer
+
+Set `HINDSIGHT_API_KEY`, `HINDSIGHT_BASE_URL`, and `HINDSIGHT_BANK_ID` in `.env` (from `.env.example`).
+When `MEMORY_BACKEND` is unset, `HindsightBackend` is active if `HINDSIGHT_API_KEY` or `HINDSIGHT_BASE_URL`
+is set and `hindsight-client` is installed; otherwise `LocalBackend` (`local fallback, not Hindsight`) is used.
+
+```bash
+python scripts/retain_waves.py --backend local          # retain waves 1 and 2
+python scripts/stage2_check.py --backend local          # stage 2 check (local fallback)
+python scripts/stage2_check.py --backend hindsight      # stage 2 check (real Hindsight, requires .env)
+```
+`account_profile(account_id, bank=None) -> str` builds a deterministic plain-text profile from
+`recall_account` (no LLM call) summarizing pushbacks, concessions, trades, and outcomes by wave.
+With `LocalBackend` it is labeled `local fallback, not Hindsight`; with Hindsight it is labeled `from Hindsight`.
+
 ## Layout
 
 ```
