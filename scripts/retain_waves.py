@@ -47,6 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Print counts and first 5 retain texts without calling memory",
     )
+    parser.add_argument(
+        "--accounts",
+        type=str,
+        default=None,
+        help="Comma-separated account IDs to retain (default: all 60)",
+    )
     args = parser.parse_args(argv)
 
     if args.backend is not None:
@@ -55,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         run = run_simulation(seed=args.seed)
         events = run.memory_events()
+        if args.accounts:
+            wanted = {a.strip() for a in args.accounts.split(",") if a.strip()}
+            events = [ev for ev in events if ev.account_id in wanted]
         distinct_accounts = len({ev.account_id for ev in events})
         status = memory_status()
         resolved_bank = args.bank if args.bank is not None else (status["bank_id"] or bank_id())

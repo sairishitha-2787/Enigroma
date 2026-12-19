@@ -128,3 +128,11 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
 - **Other related methods**: `list_mental_models`, `search_mental_models`, `update_mental_model`, `clear_mental_model`, `delete_mental_model`, `dry_run_refresh_mental_model`, `get_mental_model_history`.
 - **Credit usage**: **UNCONFIRMED** — `/billing` on Hindsight Cloud lists Retain (`$10.00 / M`), Recall (`$0.75 / M`), and Reflect (`$0.05 / call`), but does not list mental model pricing/credits separately.
 - **Alternative if mental models are unavailable or blocked by credits**: Build `account_profile(account_id: str, bank: str | None = None) -> str` from `recall_account(account_id, ...)` + `reflect` (or `LocalBackend` summary labeled `"local fallback, not Hindsight"`), which uses only confirmed calls.
+
+### Local Hindsight Server Run (`http://localhost:8888`, `hindsight-all==1.3.3`)
+
+- **Date**: 2026-12-19
+- **Server**: `hindsight-api.exe --host 127.0.0.1 --port 8888` (from `.venv-hindsight`, not in `requirements.txt`), `pg0` embedded PostgreSQL, local embeddings/reranker, `/health` returned `{"status":"healthy","database":"connected"}`.
+- **Model 1 (`openai/gpt-oss-120b`)**: Server startup logged `Error code: 400 - service_tier auto is not available for this org`.
+- **Model 2 (`qwen/qwen3-32b`)**: `python scripts/stage2_check.py --backend hindsight --accounts A003,A011,A017` failed on `W1-A003-01` with `HTTP 500`: `NotFoundError: Error code: 404 - The model qwen/qwen3-32b does not exist or you do not have access to it.`
+- **Token/time cost estimate**: Cannot be measured from this run because `retain_events` failed on the first event before any Groq completion succeeded.
