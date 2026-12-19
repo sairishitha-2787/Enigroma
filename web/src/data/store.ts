@@ -1,9 +1,7 @@
 import accountsRaw from './mock/accounts.json'
 import eventsRaw from './mock/events.json'
-import decisionsRaw from './mock/decisions.json'
-import approvalsRaw from './mock/approvals.json'
-import auditLogRaw from './mock/audit_log.json'
-import metricsRaw from './mock/metrics.json'
+// Saved wave 3 evaluation (scripts/run_eval.py), the same file the Streamlit app reads.
+import evalRaw from '../../../data/eval_wave3.json'
 
 import type {
   AccountPublic,
@@ -22,7 +20,6 @@ import type {
 export const APPROVAL_LIMIT_PTS = 2.0
 export const ANNOUNCED_INCREASE_PCT = 8.0
 export const DATASET_SEED = accountsRaw.seed
-export const IS_MOCK_DECISIONS = Boolean((decisionsRaw as { mock?: boolean }).mock)
 
 /**
  * Deterministic, tastefully-named synthetic company aliases keyed by Account ID.
@@ -109,12 +106,59 @@ assertNoHiddenBehavior(rawAccounts)
 
 export const ACCOUNTS: AccountPublic[] = rawAccounts
 export const EVENTS: NegotiationEvent[] = eventsRaw.events as NegotiationEvent[]
-export const INITIAL_DECISIONS: Decision[] = decisionsRaw.decisions as Decision[]
-export const INITIAL_APPROVALS: ApprovalRecord[] = approvalsRaw.approvals as ApprovalRecord[]
-export const INITIAL_AUDIT_LOG: AuditLogEntry[] = auditLogRaw.entries as AuditLogEntry[]
+export const INITIAL_DECISIONS = evalRaw.memory_agent_decisions as Decision[]
 
-export const BASELINE_METRICS: RunMetrics = metricsRaw.baseline as RunMetrics
-export const MEMORY_PLACEHOLDER_METRICS: RunMetrics = metricsRaw.memory_agent_placeholder as RunMetrics
+/** Proposals above the approval limit wait for a manager; nothing is pre-approved. */
+export const INITIAL_APPROVALS: ApprovalRecord[] = INITIAL_DECISIONS.filter((d) => d.needs_approval).map((d) => ({
+  approval_id: `APR-W3-${d.account_id}`,
+  decision_ref: `W3-${d.account_id}`,
+  account_id: d.account_id,
+  wave: 3,
+  decision: d,
+  status: 'pending',
+  requested_at: evalRaw.generated_at,
+  approver: null,
+  decided_at: null,
+  comment: '',
+}))
+
+/** Same steps as ApprovalService.propose: log, then execute anything within the limit. */
+function buildAuditLog(decisions: Decision[]): AuditLogEntry[] {
+  const entries: AuditLogEntry[] = []
+  for (const d of decisions) {
+    const approvalId = d.exception_pct > 0 ? `APR-W3-${d.account_id}` : null
+    const add = (actor: string, action: string, note: string, approval: string | null = null) =>
+      entries.push({
+        entry_id: `LOG-${String(entries.length + 1).padStart(6, '0')}`,
+        timestamp: evalRaw.generated_at,
+        actor,
+        action,
+        account_id: d.account_id,
+        wave: 3,
+        decision_ref: `W3-${d.account_id}`,
+        increase_pct: d.increase_pct_offered,
+        exception_pct: d.exception_pct,
+        approval_id: approval,
+        note,
+      } as AuditLogEntry)
+    add('memory_agent', 'proposed', d.action)
+    if (d.needs_approval) {
+      add('system', 'approval_requested', `exception above ${APPROVAL_LIMIT_PTS.toFixed(1)} points`, approvalId)
+      continue
+    }
+    if (approvalId) {
+      add('system', 'approval_requested', 'within approval limit', approvalId)
+      add('system', 'approved', 'within approval limit', approvalId)
+    }
+    add('system', 'executed', d.action, approvalId)
+  }
+  return entries
+}
+
+export const INITIAL_AUDIT_LOG: AuditLogEntry[] = buildAuditLog(INITIAL_DECISIONS)
+
+export const BASELINE_METRICS = evalRaw.baseline as RunMetrics
+export const MEMORY_METRICS = evalRaw.memory_agent as RunMetrics
 
 /** Derive observable negotiation behaviour strictly from public Wave 1–2 events. */
 export function deriveObservedBehaviour(events: NegotiationEvent[]): ObservedBehaviour {
@@ -340,7 +384,7 @@ export function buildInitialConcessionLedger(
         approval_id: apr.approval_id,
         outcome: 'open',
         outcome_at: null,
-        note: 'Wave 3 mock approval record',
+        note: 'Wave 3 approval record',
       })
     }
   }

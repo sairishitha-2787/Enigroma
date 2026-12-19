@@ -7,5 +7,7 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    // the saved evaluation lives in ../data
+    fs: { allow: ['..'] },
   },
 })

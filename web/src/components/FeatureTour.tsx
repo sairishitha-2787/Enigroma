@@ -90,7 +90,7 @@ const TOUR_STEPS: TourStep[] = [
     radius: 26,
     maxHeightPct: 0.68,
     description:
-      'Shows the spread between the synthetic simulator baseline (hollow dot) and Wave 3 mock placeholder (filled dot) for each metric.',
+      'Shows the spread between the synthetic simulator baseline (hollow dot) and saved Wave 3 memory-agent run (filled dot) for each metric.',
     tryThis: 'Hover any row to inspect dollar context and metric notes.',
     Icon: IconBento,
   },
@@ -162,7 +162,7 @@ const TOUR_STEPS: TourStep[] = [
     pad: 10,
     radius: 14,
     description:
-      'Filter Wave 3 recommendations by Hold, Trade, or Exception (currently mock placeholders). Each card includes cited memories and Approve/Reject actions.',
+      'Filter Wave 3 recommendations by Hold, Trade, or Exception (from the saved evaluation). Each card includes cited memories and Approve/Reject actions.',
     tryThis: 'Click Exception to isolate proposals needing closer review.',
     Icon: IconProposals,
   },
@@ -190,7 +190,7 @@ const TOUR_STEPS: TourStep[] = [
     pad: 10,
     radius: 12,
     description:
-      'Switch the chart between Realization %, Exceptions %, and Collected $ across Waves 1–3, keeping simulator output separate from mock placeholders.',
+      'Switch the chart between Realization %, Exceptions %, and Collected $ across Waves 1–3, comparing the baseline with the saved memory-agent run.',
     tryThis: 'Toggle between all three tabs to compare the full Wave 3 spread.',
     Icon: IconResults,
   },

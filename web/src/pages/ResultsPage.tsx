@@ -18,7 +18,7 @@ import {
 } from '../components/Icons'
 import {
   BASELINE_METRICS,
-  MEMORY_PLACEHOLDER_METRICS,
+  MEMORY_METRICS,
   formatCurrency,
 } from '../data/store'
 import { BentoCard } from '../components/BentoCard'
@@ -47,7 +47,7 @@ const formatMetricVal = (v: number, lens: ChartLens) => {
 const WaveTooltip: React.FC<WaveTooltipProps> = ({ active, payload, label, lens }) => {
   if (!active || !payload?.length) return null
   const series = payload.filter(
-    (entry) => entry.dataKey === 'Baseline' || entry.dataKey === 'Memory Agent (Mock)'
+    (entry) => entry.dataKey === 'Baseline' || entry.dataKey === 'Memory Agent'
   )
   return (
     <div className="rounded-2xl bg-[#0D0819]/95 px-4 py-3 text-xs shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(244,237,245,0.14)] backdrop-blur-xl">
@@ -102,7 +102,7 @@ interface EndpointLabelProps {
   index?: number
   value?: number
   lens: ChartLens
-  series: 'baseline' | 'mock'
+  series: 'baseline' | 'agent'
   offsetY?: number
 }
 
@@ -117,11 +117,11 @@ const EndpointLabel: React.FC<EndpointLabelProps> = ({
 }) => {
   if (index !== 2) return null
   const text = lens === 'collected' ? formatCurrency(value, true) : `${value.toFixed(1)}%`
-  const prefix = series === 'mock' ? 'Mock ' : 'Base '
+  const prefix = series === 'agent' ? 'Agent ' : 'Base '
   return (
     <g transform={`translate(${x + 12}, ${y + offsetY})`}>
       <text
-        fill={series === 'mock' ? '#FCF9FC' : '#E2D9E5'}
+        fill={series === 'agent' ? '#FCF9FC' : '#E2D9E5'}
         fontSize={12}
         fontFamily="Lora, Georgia, serif"
         dominantBaseline="central"
@@ -129,7 +129,7 @@ const EndpointLabel: React.FC<EndpointLabelProps> = ({
         <tspan fontStyle="italic" opacity={0.78}>
           {prefix}
         </tspan>
-        <tspan fontWeight={series === 'mock' ? 600 : 400}>{text}</tspan>
+        <tspan fontWeight={series === 'agent' ? 600 : 400}>{text}</tspan>
       </text>
     </g>
   )
@@ -142,14 +142,14 @@ export const ResultsPage: React.FC = () => {
   const chartData = useMemo(() => {
     return [0, 1, 2].map((i) => {
       const b = BASELINE_METRICS.waves[i]
-      const m = MEMORY_PLACEHOLDER_METRICS.waves[i]
+      const m = MEMORY_METRICS.waves[i]
       if (lens === 'exception') {
         const bv = Number((b.exception_rate * 100).toFixed(1))
         const mv = Number((m.exception_rate * 100).toFixed(1))
         return {
           wave: `Wave ${b.wave}`,
           Baseline: bv,
-          'Memory Agent (Mock)': mv,
+          'Memory Agent': mv,
           spread: [Math.min(bv, mv), Math.max(bv, mv)],
         }
       }
@@ -159,7 +159,7 @@ export const ResultsPage: React.FC = () => {
         return {
           wave: `Wave ${b.wave}`,
           Baseline: bv,
-          'Memory Agent (Mock)': mv,
+          'Memory Agent': mv,
           spread: [Math.min(bv, mv), Math.max(bv, mv)],
         }
       }
@@ -168,14 +168,14 @@ export const ResultsPage: React.FC = () => {
       return {
         wave: `Wave ${b.wave}`,
         Baseline: bv,
-        'Memory Agent (Mock)': mv,
+        'Memory Agent': mv,
         spread: [Math.min(bv, mv), Math.max(bv, mv)],
       }
     })
   }, [lens])
 
   const b3 = BASELINE_METRICS.waves[2]
-  const m3 = MEMORY_PLACEHOLDER_METRICS.waves[2]
+  const m3 = MEMORY_METRICS.waves[2]
   const deltaPts = (m3.realization_rate - b3.realization_rate) * 100
   const excDeltaPts = (m3.exception_rate - b3.exception_rate) * 100
   const tradeDeltaPts = (m3.trade_rate - b3.trade_rate) * 100
@@ -184,18 +184,18 @@ export const ResultsPage: React.FC = () => {
 
   const lensCopy: Record<ChartLens, { headline: string; sub: string; domain: [number, number]; refValue: number; refLabel: string }> = {
     realization: {
-      headline: 'Wave 3 realization diverges sharply once prior outcomes inform negotiation',
+      headline: 'Wave 3 realization is higher for the memory agent than for the baseline',
       sub: 'Share of the intended 8.0% price increase collected in each annual wave.',
       domain: [65, 102],
       refValue: 100,
       refLabel: '100% of intended 8.0% increase',
     },
     exception: {
-      headline: 'Blanket exceptions climb under baseline policy but drop to zero in mock W3',
-      sub: 'Percentage of pushbacks answered with a 3.0 pt price concession instead of a hold or trade.',
+      headline: 'Exceptions climb under the baseline and fall in the memory agent’s wave 3',
+      sub: 'Share of accounts given a price exception in each wave.',
       domain: [0, 75],
       refValue: 0,
-      refLabel: 'Zero blanket exceptions',
+      refLabel: 'No exceptions',
     },
     collected: {
       headline: 'Incremental revenue collected from the 8.0% increase across all three waves',
@@ -228,7 +228,7 @@ export const ResultsPage: React.FC = () => {
             onChange={(e) => setShowPlaceholder(e.target.checked)}
             className="accent-[#340B01]"
           />
-          <span>Show Wave 3 mock placeholder line</span>
+          <span>Show Wave 3 memory agent</span>
         </label>
       </div>
 
@@ -237,8 +237,9 @@ export const ResultsPage: React.FC = () => {
         <AlertCircle className="h-4 w-4 shrink-0 text-[#D4C3C7]" strokeWidth={1.6} />
         <span>
           <strong className="text-[#FCF9FC]">Baseline</strong> is synthetic simulator output.{' '}
-          <strong className="text-[#FCF9FC]">Memory Agent (Mock)</strong> is placeholder data from{' '}
-          <code className="text-[#D4C3C7]">data/mock/metrics.json</code>, not an evaluation result.
+          <strong className="text-[#FCF9FC]">Memory Agent</strong> is one saved run (local memory fallback, not
+          Hindsight; {m3.accounts_lost} accounts lost vs {b3.accounts_lost}; no memory-off control) from{' '}
+          <code className="text-[#D4C3C7]">data/eval_wave3.json</code>.
         </span>
       </div>
 
@@ -252,7 +253,7 @@ export const ResultsPage: React.FC = () => {
             </div>
             {showPlaceholder && (
               <div className="mt-0.5 text-xs italic text-[#D4C3C7]">
-                Mock placeholder: {(m3.exception_rate * 100).toFixed(1)}%
+                Memory agent: {(m3.exception_rate * 100).toFixed(1)}%
               </div>
             )}
           </div>
@@ -335,7 +336,7 @@ export const ResultsPage: React.FC = () => {
               <>
                 <span className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full border-[1.8px] border-[#FCF9FC] bg-[#340B01]" />
-                  Memory Agent (mock)
+                  Memory Agent (saved run)
                 </span>
                 <span className="flex items-center gap-2 italic text-[#C2B5CA]">
                   <span className="h-2.5 w-4 rounded-sm bg-gradient-to-r from-[#702B7C]/25 to-[#D4C3C7]/25" />
@@ -429,7 +430,7 @@ export const ResultsPage: React.FC = () => {
                 {showPlaceholder && (
                   <Line
                     type="monotone"
-                    dataKey="Memory Agent (Mock)"
+                    dataKey="Memory Agent"
                     stroke="#D4C3C7"
                     strokeWidth={2.4}
                     strokeDasharray="5 5"
@@ -438,7 +439,7 @@ export const ResultsPage: React.FC = () => {
                     label={
                       <EndpointLabel
                         lens={lens}
-                        series="mock"
+                        series="agent"
                         offsetY={lens === 'exception' ? -4 : -2}
                       />
                     }
@@ -482,14 +483,14 @@ export const ResultsPage: React.FC = () => {
             {showPlaceholder && (
               <>
                 <div className="flex justify-between">
-                  <dt className="text-[#C2B5CA]">Mock placeholder collected</dt>
+                  <dt className="text-[#C2B5CA]">Memory agent collected</dt>
                   <dd className="tabular-nums text-[#D4C3C7]">
                     {formatCurrency(m3.increase_collected)}
                   </dd>
                 </div>
                 <div className="soft-rule my-1" />
                 <div className="flex justify-between">
-                  <dt className="italic text-[#E2D9E5]">Realization gap (mock)</dt>
+                  <dt className="italic text-[#E2D9E5]">Difference</dt>
                   <dd className="tabular-nums font-medium text-[#FCF9FC]">
                     +{formatCurrency(m3.increase_collected - b3.increase_collected)}
                   </dd>
@@ -506,7 +507,7 @@ export const ResultsPage: React.FC = () => {
           <div>
             <h2 className="text-lg font-medium text-[#FCF9FC]">Wave-by-Wave Metrics Ledger</h2>
             <p className="mt-0.5 text-xs italic text-[#C2B5CA]">
-              Exact figures from data/mock/metrics.json (seed {BASELINE_METRICS.seed}) · inline bullet bars scaled 0–100%
+              Exact figures from data/eval_wave3.json (seed {BASELINE_METRICS.seed}) · inline bullet bars scaled 0–100%
             </p>
           </div>
           <span className="font-annotation text-xs text-[#C2B5CA]/85">
@@ -601,7 +602,7 @@ export const ResultsPage: React.FC = () => {
                         className="absolute bottom-2 left-0 top-2 w-[2px] rounded-full bg-[#D4C3C7]"
                         aria-hidden="true"
                       />
-                      Memory Agent <span className="italic text-[#D4C3C7]/85">(mock)</span>
+                      Memory Agent <span className="italic text-[#D4C3C7]/85">(saved run)</span>
                     </td>
                     <td className="px-4 py-3.5 tabular-nums text-[#D4C3C7]">Wave 3</td>
                     <td className="px-4 py-3.5 text-right tabular-nums text-[#FCF9FC]">
@@ -657,7 +658,7 @@ export const ResultsPage: React.FC = () => {
                   </tr>
                   <tr className="border-t border-[#FCF9FC]/14 text-[11px] italic text-[#D4C3C7]">
                     <td colSpan={3} className="px-5 py-2.5 text-[#C2B5CA]">
-                      Wave 3 delta (mock vs simulator baseline)
+                      Wave 3 delta (memory agent vs simulator baseline)
                     </td>
                     <td className="px-4 py-2.5 text-right tabular-nums not-italic">
                       +{deltaPts.toFixed(1)} pts
