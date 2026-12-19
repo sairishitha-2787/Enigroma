@@ -219,7 +219,10 @@ def test_memory_page_shows_recall_and_profile(monkeypatch):
 
 
 def test_approve_button_on_the_proposals_page(monkeypatch):
-    decisions, _ = data.load_decisions()
+    # Same source as the Proposals page: saved evaluation results first, else the mock data.
+    decisions, _ = views.load_saved_proposals()
+    if decisions is None:
+        decisions, _ = data.load_decisions()
     account_id = next(d["account_id"] for d in decisions if d["needs_approval"])
     state = {"account": account_id}
     fake = _run_app(monkeypatch, page="Proposals", session_state=state,
