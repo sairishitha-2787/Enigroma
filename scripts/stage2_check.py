@@ -21,6 +21,12 @@ from src.memory.hindsight_memory import (
 from src.simulator import config
 from src.simulator.waves import run_simulation
 
+DEMO_SET_ACCOUNTS: tuple[str, ...] = (
+    "A003", "A005", "A012",  # refused-and-stayed
+    "A011", "A034", "A057",  # refused-and-left
+    "A017", "A002", "A004", "A006",  # conceded
+)
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Stage 2 memory check.")
@@ -43,6 +49,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Skip retain_events and reuse events already in the Hindsight bank",
     )
+    parser.add_argument(
+        "--demo-set",
+        action="store_true",
+        help="Use the fixed 10-account demo set",
+    )
+    parser.add_argument(
+        "--skip-reflect",
+        action="store_true",
+        help="Skip reflect_wave check",
+    )
     args = parser.parse_args(argv)
 
     if args.backend is not None:
@@ -54,7 +70,11 @@ def main(argv: list[str] | None = None) -> int:
     run = run_simulation(seed=args.seed)
     events = run.memory_events()
     wanted_accounts: list[str] | None = None
-    if args.accounts:
+    if args.demo_set:
+        wanted_accounts = list(DEMO_SET_ACCOUNTS)
+        events = [ev for ev in events if ev.account_id in set(wanted_accounts)]
+        print(f"Demo set ({len(DEMO_SET_ACCOUNTS)}): {', '.join(DEMO_SET_ACCOUNTS)}")
+    elif args.accounts:
         wanted_accounts = [a.strip() for a in args.accounts.split(",") if a.strip()]
         events = [ev for ev in events if ev.account_id in set(wanted_accounts)]
     if args.skip_retain and status["backend"] == "hindsight":
@@ -129,29 +149,32 @@ def main(argv: list[str] | None = None) -> int:
     check(f"account_profile works for all {len(all_target_accounts)} accounts", len(bad_profiles) == 0, f"bad={bad_profiles}")
 
     # Reflect on wave 2 (restricted to wanted_accounts if --accounts is set)
-    if status["backend"] == "hindsight":
-        import time
-        print("Waiting 65s before reflect_wave so Groq 8,000 TPM window resets...")
-        time.sleep(65)
-    try:
+    if args.skip_reflect:
+        print("Skipping reflect_wave (--skip-reflect).")
+    else:
+        if status["backend"] == "hindsight":
+            import time
+            print("Waiting 65s before reflect_wave so Groq 8,000 TPM window resets...")
+            time.sleep(65)
         try:
-            reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
-        except Exception as exc:
-            if "429" in str(exc) or "rate limit" in str(exc).lower():
-                import time
-                time.sleep(25)
+            try:
                 reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
+            except Exception as exc:
+                if "429" in str(exc) or "rate limit" in str(exc).lower():
+                    import time
+                    time.sleep(25)
+                    reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
+                else:
+                    raise
+            if "local" in status["backend"].lower():
+                print("reflect from local fallback, not Hindsight:")
             else:
-                raise
-        if "local" in status["backend"].lower():
-            print("reflect from local fallback, not Hindsight:")
-        else:
-            print(f"reflect from {status['backend']}:")
-        print(f"  {reflection}")
-        check("reflect_wave(2) returned non-empty text", bool(reflection.strip()))
-        check("reflect_wave(2) mentions refused accounts", "refused" in reflection.lower())
-    except Exception as exc:
-        check("reflect_wave(2) returned non-empty text", False, str(exc))
+                print(f"reflect from {status['backend']}:")
+            print(f"  {reflection}")
+            check("reflect_wave(2) returned non-empty text", bool(reflection.strip()))
+            check("reflect_wave(2) mentions refused accounts", "refused" in reflection.lower())
+        except Exception as exc:
+            check("reflect_wave(2) returned non-empty text", False, str(exc))
 
     print(f"Stage 2 check: {'PASS' if all_passed else 'FAIL'}")
     return 0 if all_passed else 1

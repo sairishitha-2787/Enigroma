@@ -159,3 +159,7 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
 
 - `reflect_wave` works as a function (and is verified on `LocalBackend` and with a fake `Hindsight` client), but could not be verified on the Groq free tier due to the 8,000 tokens-per-minute (TPM) limit (`reflect_tool_call` exceeds 8,000 TPM even for a single account with `budget="low"`).
 - The live agent path uses `recall_account` and `account_profile` only.
+- **10-account `--demo-set` pre-fill (`A003, A005, A012, A011, A034, A057, A017, A002, A004, A006`)**:
+  - `python scripts/retain_waves.py --backend hindsight --demo-set`: retained **54 events** across **10 accounts** in `artemis-demo-1` (`28m16s` with 30s pacing and `429` retry/backoff).
+  - `python scripts/stage2_check.py --backend hindsight --demo-set --skip-retain --skip-reflect`: all 10 accounts returned exact event counts (`A003`: 6, `A005`: 6, `A012`: 6, `A011`: 3, `A034`: 3, `A057`: 6, `A017`: 6, `A002`: 6, `A004`: 6, `A006`: 6), and `account_profile` parsed 100% of lines (`0 unparsed`) for all 10 accounts.
+  - Remaining 50 accounts (213 events) are not yet retained in `artemis-demo-1`.
