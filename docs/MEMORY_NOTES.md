@@ -146,3 +146,9 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
   - **`account_profile(A017)`**: `Parsed 0 event line(s); 6 unparsed line(s) listed verbatim.` under `Other recalled memory:`.
   - **`reflect_wave(2, account_ids=['A003', 'A011', 'A017'])`**: Failed with `HTTP 500` wrapping Groq `429` (`Limit 8000 TPM, Used 5545, Requested 5118. Please try again in 19.9725s`).
   - **Known limitation (Groq free tier)**: ~3,900 tokens/retain, 8,000 TPM, ~200,000 TPD (~50 retains/day). The full 267-event retain was **NOT** run.
+- **Subset run with `include_chunks=True` and `--skip-retain` (`python scripts/stage2_check.py --backend hindsight --accounts A003,A011,A017 --skip-retain`, elapsed `318.6s`)**:
+  - **Parsing path**: `HindsightBackend.recall` passes `include_chunks=True` and reads `chunks[item.chunk_id].text`, returning the exact original `Event.to_retain_text()` lines.
+  - **Recall**: `A003` (6/6), `A011` (3/3), `A017` (6/6) all passed `non-empty & isolated`.
+  - **`account_profile(A017)`**: `Parsed 6 event line(s); 0 unparsed line(s) listed verbatim.`
+  - **`reflect_wave(2, account_ids=['A003', 'A011', 'A017'])`**: Failed after 7 attempts (`HTTP 500` wrapping Groq `429` rate limit).
+  - **Not verified**: The full 267-event retain was **NOT** run.

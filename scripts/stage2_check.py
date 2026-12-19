@@ -38,6 +38,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Comma-separated account IDs to check (default: all 60)",
     )
+    parser.add_argument(
+        "--skip-retain",
+        action="store_true",
+        help="Skip retain_events and reuse events already in the Hindsight bank",
+    )
     args = parser.parse_args(argv)
 
     if args.backend is not None:
@@ -52,8 +57,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.accounts:
         wanted_accounts = [a.strip() for a in args.accounts.split(",") if a.strip()]
         events = [ev for ev in events if ev.account_id in set(wanted_accounts)]
-    retained = retain_events(events, bank=args.bank)
-    print(f"Retained {retained} events from waves 1 and 2.")
+    if args.skip_retain and status["backend"] == "hindsight":
+        print(f"Skipping retain (--skip-retain); reusing {len(events)} expected events in bank.")
+    else:
+        retained = retain_events(events, bank=args.bank)
+        print(f"Retained {retained} events from waves 1 and 2.")
 
     all_passed = True
 
@@ -121,6 +129,10 @@ def main(argv: list[str] | None = None) -> int:
     check(f"account_profile works for all {len(all_target_accounts)} accounts", len(bad_profiles) == 0, f"bad={bad_profiles}")
 
     # Reflect on wave 2 (restricted to wanted_accounts if --accounts is set)
+    if status["backend"] == "hindsight":
+        import time
+        print("Waiting 65s before reflect_wave so Groq 8,000 TPM window resets...")
+        time.sleep(65)
     try:
         try:
             reflection = reflect_wave(2, account_ids=wanted_accounts, bank=args.bank)
