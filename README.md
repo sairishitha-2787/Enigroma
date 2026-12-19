@@ -18,7 +18,7 @@ All data is synthetic. The customer behaviors in the simulator are illustrative,
 | 3 | Agent (A1 to A5) | Karthik | A1 prompt and schema in review |
 | 4 | Approval and audit log (B1 to B5) | Samith | B1 to B3 and B5 in review, check passes |
 | 5 | Interface (F1 to F5) | Snehitha | F1 shell, F2 memory panel, F3 proposal view and approve button, F4 wave chart in review; proposals are still mock until A2 |
-| 6 | Evaluation (E1, E2) | Rishitha | Not started |
+| 6 | Evaluation (E1, E2) | Rishitha | `scripts/run_eval.py` built and tested; waits on the agent loop (A2) for real results |
 
 ## Setup
 
@@ -63,6 +63,22 @@ With `LocalBackend` it is labeled `local fallback, not Hindsight`; with Hindsigh
 - The full 60-account evaluation uses the local backend, labelled `"local fallback, not Hindsight"`.
 - `reflect_wave` is implemented but was not verified on real Hindsight and is not used in the live agent path.
 - The real Hindsight bank lives only on the author's machine, and the server must not be exposed to a network because it has no login.
+
+## Evaluation (E1, E2)
+
+`scripts/run_eval.py` runs the baseline and the memory agent on the same wave 3 accounts with the same
+announced increase, retaining only waves 1 and 2 into memory first, and saves `data/eval_wave3.json`,
+which the wave chart reads. The agent is passed in: a Policy, or a no-argument function that returns one.
+
+```bash
+python scripts/run_eval.py --agent src.agent.loop:make_agent                 # seed 1896, saves data/eval_wave3.json
+python scripts/run_eval.py --agent src.agent.loop:make_agent --seed 1896 --seed 7 --seed 42   # local fallback only
+python scripts/run_eval.py --agent src.agent.loop:make_agent --no-save       # print, write nothing
+```
+
+Use the module and name of the agent loop as built (`src.agent.loop:make_agent` above is a placeholder).
+Model keys come from `.env`. The results file records the memory backend (Hindsight or local fallback).
+If the agent raises or returns an invalid decision, the run stops and nothing is saved.
 
 ## Layout
 

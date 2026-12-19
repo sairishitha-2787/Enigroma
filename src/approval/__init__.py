@@ -6,14 +6,21 @@ Rule: no exception is executed without an approved ApprovalRecord, and every pro
 - queue.py    B1: ApprovalQueue (pending -> approved or rejected)
 - audit.py    B2: AuditLog (append-only, LOG-000001 ...)
 - ledger.py   B3: ConcessionLedger (size, reason, expiry, outcome)
+- feedback.py B4: decision_to_event, outcome_to_event, record_feedback
 - service.py  ApprovalService: the workflow and the local JSON store
 - checks.py   B5: check_stage4(), used by scripts/stage4_check.py
 """
 
-from src.approval.audit import AuditLog
+from src.approval.audit_log import DEFAULT_AUDIT_LOG_PATH, AuditLog
 from src.approval.checks import check_stage4
-from src.approval.ledger import ConcessionEntry, ConcessionLedger
-from src.approval.queue import ApprovalError, ApprovalQueue
+from src.approval.feedback import decision_to_event, outcome_to_event, record_feedback
+from src.approval.ledger import DEFAULT_LEDGER_PATH, ConcessionEntry, ConcessionLedger
+from src.approval.queue import (
+    DEFAULT_APPROVAL_LIMIT_PCT,
+    DEFAULT_QUEUE_PATH,
+    ApprovalError,
+    ApprovalQueue,
+)
 from src.approval.service import ApprovalRequired, ApprovalService, decision_ref
 
 __all__ = [
@@ -24,6 +31,13 @@ __all__ = [
     "AuditLog",
     "ConcessionEntry",
     "ConcessionLedger",
+    "DEFAULT_APPROVAL_LIMIT_PCT",
+    "DEFAULT_AUDIT_LOG_PATH",
+    "DEFAULT_LEDGER_PATH",
+    "DEFAULT_QUEUE_PATH",
     "check_stage4",
     "decision_ref",
+    "decision_to_event",
+    "outcome_to_event",
+    "record_feedback",
 ]
