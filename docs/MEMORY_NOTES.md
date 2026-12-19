@@ -107,10 +107,10 @@ Verified against the installed `hindsight-client` package (`1.3.3`).
 ## Real Hindsight run
 
 - **Date**: 2026-12-19
-- **Bank**: `artemis-demo-1` (`https://api.hindsight.ai`)
+- **Bank**: `artemis-demo-1` (`https://api.hindsight.vectorize.io`)
 - **Result**: **BLOCKED / FAILED (HTTP 402 Payment Required)**
-  - `retain_events` authenticated successfully and reached `artemis-demo-1`, but failed on the first event (`W1-A001-01`) after 3 attempts with `(402) Payment Required: {"detail":"Insufficient credits. Please add credits to continue."}` (account credit balance is `$0.00`).
-  - `recall_account` and `reflect_wave` were not reached.
+  - `retain_events` authenticated successfully and reached `artemis-demo-1`, but failed fast on the first event (`W1-A001-01`) with `RuntimeError: Retain failed for event W1-A001-01 with HTTP 402 (non-retryable).` (`Insufficient credits. Please add credits to continue.`, balance `$0.00`).
+  - `recall_account`, `account_profile`, and `reflect_wave` were not reached.
   - Differs from `LocalBackend` (`local fallback, not Hindsight`), which runs in-memory without credits or network.
 
 ## M4 research
@@ -128,3 +128,15 @@ Verified against installed `hindsight-client==1.3.3` (`Hindsight` class). All me
 - **Other related methods**: `list_mental_models`, `search_mental_models`, `update_mental_model`, `clear_mental_model`, `delete_mental_model`, `dry_run_refresh_mental_model`, `get_mental_model_history`.
 - **Credit usage**: **UNCONFIRMED** — `/billing` on Hindsight Cloud lists Retain (`$10.00 / M`), Recall (`$0.75 / M`), and Reflect (`$0.05 / call`), but does not list mental model pricing/credits separately.
 - **Alternative if mental models are unavailable or blocked by credits**: Build `account_profile(account_id: str, bank: str | None = None) -> str` from `recall_account(account_id, ...)` + `reflect` (or `LocalBackend` summary labeled `"local fallback, not Hindsight"`), which uses only confirmed calls.
+
+### Local Hindsight Server Run (`http://localhost:8888`, `hindsight-all==1.3.3`)
+
+- **Date**: 2026-12-19
+- **Server**: `hindsight-api.exe --host 127.0.0.1 --port 8888` (from `.venv-hindsight`, not in `requirements.txt`), `pg0` embedded PostgreSQL, local embeddings/reranker, `/health` returned `{"status":"healthy","database":"connected"}`.
+- **Model 1 (`openai/gpt-oss-120b`)**: Server startup logged `Error code: 400 - service_tier auto is not available for this org`.
+- **Model 2 (`qwen/qwen3-32b`)**: `python scripts/stage2_check.py --backend hindsight --accounts A003,A011,A017` failed on `W1-A003-01` with `HTTP 500`: `NotFoundError: Error code: 404 - The model qwen/qwen3-32b does not exist or you do not have access to it.`
+- **Token/time cost estimate**: Cannot be measured from this run because `retain_events` failed on the first event before any Groq completion succeeded.
+- **Model 1 with `HINDSIGHT_API_LLM_GROQ_SERVICE_TIER=on_demand` (`openai/gpt-oss-120b`)**:
+  - `W1-A003-01` and `W1-A003-02` **succeeded**.
+  - `W1-A003-03` failed with `HTTP 500` wrapping Groq `429` (`Limit 8000 TPM, Used 7378, Requested 3922. Please try again in 24.75s`).
+  - **Cost estimate for 267 events**: ~3,922 tokens/retain × 267 ≈ 1.05M tokens (~5.2× Groq's 200k TPD free daily limit) and ~134 minutes at 2 retains/min (8,000 TPM).

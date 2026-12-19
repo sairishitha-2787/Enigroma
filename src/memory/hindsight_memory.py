@@ -361,11 +361,36 @@ def _is_transient_error(exc: Exception) -> bool:
     return any(tok in name for tok in ("timeout", "connection", "network", "clienterror"))
 
 
+def _retry_after_seconds(exc: Exception) -> float | None:
+    """Extract Retry-After seconds from an HTTP 429 exception if present."""
+    headers = getattr(exc, "headers", None) or getattr(exc, "http_resp", None)
+    if headers is not None and hasattr(headers, "get"):
+        val = headers.get("Retry-After") or headers.get("retry-after")
+        if val is not None:
+            try:
+                return max(0.0, float(val))
+            except (TypeError, ValueError):
+                pass
+    return None
+
+
+def _retain_delay_seconds() -> float:
+    raw = os.environ.get("MEMORY_RETAIN_DELAY_SECONDS", "").strip()
+    if not raw:
+        return 0.0
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return 0.0
+
+
 def retain_events(events: list[Event], bank: str | None = None) -> int:
     """Store many events, one retain call each. Returns how many were stored."""
-    for ev in events:
+    pace_delay = _retain_delay_seconds()
+    for idx, ev in enumerate(events):
         last_exc: Exception | None = None
-        for attempt in range(3):
+        attempt = 0
+        while True:
             try:
                 retain_event(ev, bank)
                 last_exc = None
@@ -374,7 +399,17 @@ def retain_events(events: list[Event], bank: str | None = None) -> int:
                 raise
             except Exception as exc:
                 status = _http_status_code(exc)
-                if status is not None and 400 <= status < 500 and status != 429:
+                if status == 429:
+                    if attempt >= 5:
+                        last_exc = exc
+                        break
+                    wait_s = _retry_after_seconds(exc)
+                    if wait_s is None:
+                        wait_s = 0.5 * (2**attempt)
+                    time.sleep(wait_s)
+                    attempt += 1
+                    continue
+                if status is not None and 400 <= status < 500:
                     raise RuntimeError(
                         f"Retain failed for event {ev.event_id} with HTTP {status} (non-retryable)."
                     ) from exc
@@ -382,15 +417,19 @@ def retain_events(events: list[Event], bank: str | None = None) -> int:
                     raise RuntimeError(
                         f"Retain failed for event {ev.event_id}: {type(exc).__name__}"
                     ) from exc
-                last_exc = exc
-                if attempt < 2:
-                    time.sleep(0.05 * (attempt + 1))
+                if attempt >= 2:
+                    last_exc = exc
+                    break
+                time.sleep(0.05 * (attempt + 1))
+                attempt += 1
         if last_exc is not None:
             status = _http_status_code(last_exc)
             detail = f"HTTP {status}" if status is not None else type(last_exc).__name__
             raise RuntimeError(
-                f"Failed to retain event {ev.event_id} after 3 attempts ({detail})."
+                f"Failed to retain event {ev.event_id} after {attempt + 1} attempts ({detail})."
             ) from last_exc
+        if pace_delay > 0 and idx < len(events) - 1:
+            time.sleep(pace_delay)
     return len(events)
 
 

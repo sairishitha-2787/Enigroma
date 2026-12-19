@@ -328,3 +328,33 @@ def test_x2_refusal_profiles_and_reflect_counts(monkeypatch):
     forbidden = set(BEHAVIORS) | {"planted_behavior"}
     for word in forbidden:
         assert word not in r1
+
+
+def test_memory_status_configured_with_empty_api_key(monkeypatch):
+    monkeypatch.delenv("MEMORY_BACKEND", raising=False)
+    monkeypatch.setenv("HINDSIGHT_API_KEY", "")
+    monkeypatch.setenv("HINDSIGHT_BASE_URL", "http://localhost:8888")
+    monkeypatch.setenv("HINDSIGHT_BANK_ID", "artemis-demo-1")
+    monkeypatch.setattr(hm, "_hindsight_package_available", lambda: True)
+
+    status = memory_status()
+    assert status["backend"] == "hindsight"
+    assert status["configured"] is True
+
+
+def test_retain_events_retries_429_with_retry_after_and_pacing(monkeypatch):
+    class _Fake429(Exception):
+        status = 429
+        headers = {"Retry-After": "0.01"}
+
+    fake_client = MagicMock()
+    fake_client.retain.side_effect = [_Fake429("rate limit"), _Fake429("rate limit"), None, None]
+
+    monkeypatch.setenv("MEMORY_BACKEND", "hindsight")
+    monkeypatch.setenv("HINDSIGHT_BANK_ID", "demo-bank")
+    monkeypatch.setenv("MEMORY_RETAIN_DELAY_SECONDS", "0.01")
+    monkeypatch.setattr(hm, "_hindsight_backend", HindsightBackend(client=fake_client))
+
+    evs = [_event("W1-A017-01", "A017"), _event("W1-A017-02", "A017", event_type="increase_held", reason=None)]
+    assert retain_events(evs, bank="demo-bank") == 2
+    assert fake_client.retain.call_count == 4

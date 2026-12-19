@@ -32,6 +32,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Override MEMORY_BACKEND env var",
     )
+    parser.add_argument(
+        "--accounts",
+        type=str,
+        default=None,
+        help="Comma-separated account IDs to check (default: all 60)",
+    )
     args = parser.parse_args(argv)
 
     if args.backend is not None:
@@ -42,6 +48,10 @@ def main(argv: list[str] | None = None) -> int:
 
     run = run_simulation(seed=args.seed)
     events = run.memory_events()
+    wanted_accounts: list[str] | None = None
+    if args.accounts:
+        wanted_accounts = [a.strip() for a in args.accounts.split(",") if a.strip()]
+        events = [ev for ev in events if ev.account_id in set(wanted_accounts)]
     retained = retain_events(events, bank=args.bank)
     print(f"Retained {retained} events from waves 1 and 2.")
 
@@ -56,12 +66,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  [{label}] {name}{suffix}")
 
     # Pick A017 plus two other accounts (at least one that pushed back)
-    pushback_accounts = [
-        ev.account_id for ev in events if ev.event_type == "pushback" and ev.account_id != "A017"
-    ]
-    sample_accounts = ["A017", pushback_accounts[0], "A001"]
-    # Deduplicate while preserving order
-    sample_accounts = list(dict.fromkeys(sample_accounts))
+    if wanted_accounts is not None:
+        sample_accounts = list(dict.fromkeys(wanted_accounts))
+        all_target_accounts = sample_accounts
+    else:
+        pushback_accounts = [
+            ev.account_id for ev in events if ev.event_type == "pushback" and ev.account_id != "A017"
+        ]
+        sample_accounts = ["A017", pushback_accounts[0], "A001"]
+        sample_accounts = list(dict.fromkeys(sample_accounts))
+        all_target_accounts = [f"A{i:03d}" for i in range(1, 61)]
 
     for aid in sample_accounts:
         expected_texts = [ev.to_retain_text() for ev in events if ev.account_id == aid]
@@ -88,23 +102,23 @@ def main(argv: list[str] | None = None) -> int:
                 has_pushback and has_concession,
             )
 
-    # All 60 accounts return non-empty recall
+    # All target accounts return non-empty recall
     empty_accounts = [
-        f"A{i:03d}" for i in range(1, 61) if not recall_account(f"A{i:03d}", limit=5, bank=args.bank)
+        aid for aid in all_target_accounts if not recall_account(aid, limit=5, bank=args.bank)
     ]
-    check("all 60 accounts return non-empty recall", len(empty_accounts) == 0, f"empty={empty_accounts}")
+    check(f"all {len(all_target_accounts)} accounts return non-empty recall", len(empty_accounts) == 0, f"empty={empty_accounts}")
 
-    # Account profile for A017 and all 60 accounts
+    # Account profile for A017 and all target accounts
     prof_a017 = account_profile("A017", bank=args.bank)
     print("account_profile(A017):")
     print(prof_a017)
     check("account_profile(A017) non-empty", "Account A017 profile" in prof_a017)
     bad_profiles = [
-        f"A{i:03d}"
-        for i in range(1, 61)
-        if f"Account A{i:03d} profile" not in account_profile(f"A{i:03d}", bank=args.bank)
+        aid
+        for aid in all_target_accounts
+        if f"Account {aid} profile" not in account_profile(aid, bank=args.bank)
     ]
-    check("account_profile works for all 60 accounts", len(bad_profiles) == 0, f"bad={bad_profiles}")
+    check(f"account_profile works for all {len(all_target_accounts)} accounts", len(bad_profiles) == 0, f"bad={bad_profiles}")
 
     # Reflect on wave 2
     try:
