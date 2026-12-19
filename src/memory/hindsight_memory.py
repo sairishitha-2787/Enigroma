@@ -230,17 +230,24 @@ class HindsightBackend:
         resolved_bank = self._require_bank(bank)
         client = self._get_client()
         account_tag = f"account:{account_id}"
-        response = client.recall(
-            bank_id=resolved_bank,
-            query=query,
-            tags=[account_tag],
-            tags_match="any",
+        response = _call_with_retry(
+            lambda: client.recall(
+                bank_id=resolved_bank,
+                query=query,
+                tags=[account_tag],
+                tags_match="any",
+                include_chunks=True,
+            ),
+            label=f"recall({account_id})",
         )
         results = getattr(response, "results", None) or []
+        chunks = getattr(response, "chunks", None) or {}
         seen: set[str] = set()
         out: list[str] = []
         for item in results:
-            text = getattr(item, "text", None)
+            chunk_id = getattr(item, "chunk_id", None)
+            chunk_obj = chunks.get(chunk_id) if isinstance(chunks, dict) and chunk_id else None
+            text = getattr(chunk_obj, "text", None) or getattr(item, "text", None)
             if not text:
                 continue
             tags = getattr(item, "tags", None) or []
@@ -265,12 +272,18 @@ class HindsightBackend:
         kwargs: dict[str, Any] = {
             "bank_id": resolved_bank,
             "query": query,
+            "budget": "low",
+            "max_tokens": 256,
+            "exclude_mental_models": True,
         }
         if account_ids:
             kwargs["tags"] = [f"account:{aid}" for aid in account_ids]
             kwargs["tags_match"] = "any"
         try:
-            response = client.reflect(**kwargs)
+            response = _call_with_retry(
+                lambda: client.reflect(**kwargs),
+                label=f"reflect(wave={wave})",
+            )
         except Exception as exc:
             raise RuntimeError(f"Hindsight reflect failed for wave {wave}: {exc}") from exc
 
@@ -361,8 +374,23 @@ def _is_transient_error(exc: Exception) -> bool:
     return any(tok in name for tok in ("timeout", "connection", "network", "clienterror"))
 
 
+def _error_text(exc: Exception) -> str:
+    body = getattr(exc, "body", "") or ""
+    return f"{exc} {body}".lower()
+
+
+def _is_rate_limit_error(exc: Exception) -> bool:
+    if _http_status_code(exc) == 429:
+        return True
+    txt = _error_text(exc)
+    return any(
+        tok in txt
+        for tok in ("429", "rate limit", "rate_limit", "tokens per minute", "try again in")
+    )
+
+
 def _retry_after_seconds(exc: Exception) -> float | None:
-    """Extract Retry-After seconds from an HTTP 429 exception if present."""
+    """Extract Retry-After or 'try again in Xs' (+2s) from an exception."""
     headers = getattr(exc, "headers", None) or getattr(exc, "http_resp", None)
     if headers is not None and hasattr(headers, "get"):
         val = headers.get("Retry-After") or headers.get("retry-after")
@@ -371,17 +399,61 @@ def _retry_after_seconds(exc: Exception) -> float | None:
                 return max(0.0, float(val))
             except (TypeError, ValueError):
                 pass
+    m = re.search(r"try again in ([\d.]+)\s*s", _error_text(exc))
+    if m:
+        return max(0.0, float(m.group(1))) + 2.0
     return None
 
 
 def _retain_delay_seconds() -> float:
-    raw = os.environ.get("MEMORY_RETAIN_DELAY_SECONDS", "").strip()
-    if not raw:
-        return 0.0
-    try:
-        return max(0.0, float(raw))
-    except ValueError:
-        return 0.0
+    raw = os.environ.get("MEMORY_RETAIN_DELAY_SECONDS")
+    if raw is not None and raw.strip() != "":
+        try:
+            return max(0.0, float(raw.strip()))
+        except ValueError:
+            return 0.0
+    if _resolve_backend_name() == "hindsight":
+        base_url = os.environ.get(ENV_BASE_URL, "").lower()
+        if "localhost" in base_url or "127.0.0.1" in base_url:
+            return 30.0
+    return 0.0
+
+
+def _call_with_retry(fn: Any, label: str) -> Any:
+    """Call fn() with 429/rate-limit wait-and-retry (max 6) and fail-fast on 4xx."""
+    attempt = 0
+    while True:
+        try:
+            return fn()
+        except ValueError:
+            raise
+        except Exception as exc:
+            status = _http_status_code(exc)
+            if _is_rate_limit_error(exc):
+                if attempt >= 6:
+                    detail = f"HTTP {status}" if status is not None else type(exc).__name__
+                    raise RuntimeError(
+                        f"{label} failed after {attempt + 1} attempts ({detail})."
+                    ) from exc
+                wait_s = _retry_after_seconds(exc)
+                if wait_s is None:
+                    wait_s = 2.0 * (2**attempt)
+                time.sleep(wait_s)
+                attempt += 1
+                continue
+            if status is not None and 400 <= status < 500:
+                raise RuntimeError(
+                    f"{label} failed with HTTP {status} (non-retryable)."
+                ) from exc
+            if not _is_transient_error(exc):
+                raise RuntimeError(f"{label} failed: {type(exc).__name__}") from exc
+            if attempt >= 2:
+                detail = f"HTTP {status}" if status is not None else type(exc).__name__
+                raise RuntimeError(
+                    f"{label} failed after {attempt + 1} attempts ({detail})."
+                ) from exc
+            time.sleep(0.05 * (attempt + 1))
+            attempt += 1
 
 
 def retain_events(events: list[Event], bank: str | None = None) -> int:
@@ -399,13 +471,13 @@ def retain_events(events: list[Event], bank: str | None = None) -> int:
                 raise
             except Exception as exc:
                 status = _http_status_code(exc)
-                if status == 429:
-                    if attempt >= 5:
+                if _is_rate_limit_error(exc):
+                    if attempt >= 6:
                         last_exc = exc
                         break
                     wait_s = _retry_after_seconds(exc)
                     if wait_s is None:
-                        wait_s = 0.5 * (2**attempt)
+                        wait_s = 2.0 * (2**attempt)
                     time.sleep(wait_s)
                     attempt += 1
                     continue

@@ -1,0 +1,16 @@
+Source: self-hosted Hindsight, subset of 10 accounts, 2026-12-19
+
+=== recall_account ===
+Wave 1 (2025-01-15), account A011: pushed back on the announced 8.0% increase and said their budget cannot absorb it this year.
+Wave 1 (2025-01-15), account A011: seller held the full 8.0% increase with no concession (baseline policy).
+Wave 1 (2025-01-15), account A011: left after 20 days after the seller's response to the 8.0% increase.
+
+=== account_profile ===
+Account A011 profile (from Hindsight)
+Parsed 3 event line(s); 0 unparsed line(s) listed verbatim.
+Pushbacks (1): Wave 1: said their budget cannot absorb it this year
+Refusals (1): Wave 1: held full increase
+Concessions: none
+Trades: none
+Response: Wave 1: left after 20 days
+What it did after each: Wave 1: pushback (said their budget cannot absorb it this year) -> refused -> left after 20 days
