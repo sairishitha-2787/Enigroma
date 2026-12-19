@@ -8,7 +8,10 @@ from pathlib import Path
 import pytest
 
 from src.approval import (
+    DEFAULT_APPROVAL_LIMIT_PCT,
+    DEFAULT_QUEUE_PATH,
     ApprovalError,
+    ApprovalQueue,
     ApprovalRequired,
     ApprovalService,
     ConcessionEntry,
@@ -16,6 +19,7 @@ from src.approval import (
     check_stage4,
 )
 from src.approval.ledger import LedgerError
+from src.contracts import Decision
 
 ROOT = Path(__file__).resolve().parent.parent
 MOCK = ROOT / "data" / "mock"
@@ -255,3 +259,124 @@ def test_stage4_script_passes():
                          capture_output=True, text=True, cwd=ROOT)
     assert out.returncode == 0, out.stdout + out.stderr
     assert "Stage 4 check: PASS" in out.stdout
+
+
+# --- B1: standalone ApprovalQueue API ------------------------------------------
+
+def test_queue_exports_defaults():
+    assert DEFAULT_APPROVAL_LIMIT_PCT == 2.0
+    assert DEFAULT_QUEUE_PATH == Path("data/approvals.json")
+
+
+def test_queue_requires_approval():
+    q = ApprovalQueue()
+    assert q.requires_approval(decision(action="hold", exc=0.0)) is False
+    assert q.requires_approval(decision(exc=2.0)) is False
+    assert q.requires_approval(decision(exc=2.5)) is True
+    assert q.requires_approval(Decision.from_dict(decision(exc=2.5))) is True
+    assert q.requires_approval({**decision(exc=1.0), "needs_approval": True}) is True
+
+    strict = ApprovalQueue(approval_limit_pct=1.0)
+    assert strict.requires_approval({**decision(exc=1.5), "needs_approval": False}) is True
+
+
+def test_queue_submit_approve_and_persist(tmp_path):
+    store = tmp_path / "approvals.json"
+    q = ApprovalQueue(path=store)
+    dec = Decision.from_dict(decision("A017", exc=3.0))
+    rec = q.submit_proposal(dec, wave=3, comment="needs review")
+
+    assert rec.approval_id == "APR-W3-A017"
+    assert rec.decision_ref == "W3-A017"
+    assert rec.status == "pending"
+    assert q.list_pending() == [rec]
+    assert q.list_all() == [rec]
+    assert q.get("APR-W3-A017") == rec
+    assert q.get_by_decision_ref("W3-A017") == rec
+    assert q.get_by_decision_ref("W3-A999") is None
+    assert store.exists()
+
+    approved = q.approve("APR-W3-A017", "  Samith  ", "approved for one renewal")
+    assert approved.status == "approved"
+    assert approved.approver == "Samith"
+    assert approved.decided_at is not None
+    assert approved.comment == "approved for one renewal"
+    assert q.list_pending() == []
+
+    reloaded = ApprovalQueue(path=store)
+    assert len(reloaded.list_all()) == 1
+    got = reloaded.get("APR-W3-A017")
+    assert got.status == "approved"
+    assert got.approver == "Samith"
+    assert got.comment == "approved for one renewal"
+
+
+def test_queue_reject_and_persist(tmp_path):
+    store = tmp_path / "approvals.json"
+    q = ApprovalQueue(path=store)
+    q.submit_proposal(decision("A021", exc=3.0), wave=3)
+    rejected = q.reject("APR-W3-A021", "Manager", "hold instead")
+    assert rejected.status == "rejected"
+    assert rejected.approver == "Manager"
+    assert rejected.decided_at is not None
+    assert rejected.comment == "hold instead"
+
+    reloaded = ApprovalQueue(path=store)
+    assert reloaded.list_pending() == []
+    assert reloaded.get_by_decision_ref("W3-A021").status == "rejected"
+
+
+def test_queue_empty_approver_error(tmp_path):
+    q = ApprovalQueue(path=tmp_path / "approvals.json")
+    q.submit_proposal(decision("A017", exc=3.0), wave=3)
+    for bad in ("", "   "):
+        with pytest.raises(ValueError, match="approver"):
+            q.approve("APR-W3-A017", bad, "ok")
+        with pytest.raises(ValueError, match="approver"):
+            q.reject("APR-W3-A017", bad, "no")
+    assert q.get("APR-W3-A017").status == "pending"
+
+
+def test_queue_already_decided_error(tmp_path):
+    q = ApprovalQueue(path=tmp_path / "approvals.json")
+    q.submit_proposal(decision("A001", exc=3.0), wave=3)
+    q.approve("APR-W3-A001", "Manager", "ok")
+    with pytest.raises(ApprovalError, match="already approved"):
+        q.approve("APR-W3-A001", "Manager", "again")
+    with pytest.raises(ApprovalError, match="already approved"):
+        q.reject("APR-W3-A001", "Manager", "undo")
+
+    q.submit_proposal(decision("A002", exc=3.0), wave=3)
+    q.reject("APR-W3-A002", "Manager", "no")
+    with pytest.raises(ApprovalError, match="already rejected"):
+        q.approve("APR-W3-A002", "Manager", "override")
+    with pytest.raises(ApprovalError, match="already rejected"):
+        q.reject("APR-W3-A002", "Manager", "again")
+
+
+def test_queue_invalid_decision_rejected(tmp_path):
+    store = tmp_path / "approvals.json"
+    q = ApprovalQueue(path=store)
+    invalid_cases = [
+        {"account_id": "A017"},                                     # missing keys
+        {**decision(), "increase_pct_offered": 7.0},                # bad sum
+        {**decision(exc=3.0), "needs_approval": False},             # wrong flag
+        {**decision(action="hold", exc=0.0), "exception_pct": 1.0}, # hold with exc
+        {**decision(exc=3.0), "expiry_date": None},                 # missing expiry
+        {**decision(account_id="  ", exc=3.0)},                     # blank account_id
+    ]
+    for bad in invalid_cases:
+        with pytest.raises(ValueError):
+            q.submit_proposal(bad, wave=3)
+    assert q.list_all() == []
+    assert not store.exists()
+
+
+def test_queue_loads_bare_list_format(tmp_path):
+    store = tmp_path / "approvals.json"
+    q = ApprovalQueue()
+    rec = q.submit_proposal(decision("A005", exc=3.0), wave=3)
+    store.write_text(json.dumps([rec.to_dict()]), encoding="utf-8")
+
+    loaded = ApprovalQueue(path=store)
+    assert [r.approval_id for r in loaded.list_all()] == ["APR-W3-A005"]
