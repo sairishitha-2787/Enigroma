@@ -9,6 +9,8 @@ increases and exceptions, so it can decide per account whether to **hold**, offe
 All data is synthetic. The customer behaviors in the simulator are illustrative, not measured. No real customers,
 real users, or real-world results are represented.
 
+**Live demo:** https://enigroma.vercel.app/ (web interface showing the saved wave 3 evaluation; synthetic data, and the memory results come from the local stand-in, not Hindsight).
+
 ## Status
 
 | Stage | What | Owner | State |
